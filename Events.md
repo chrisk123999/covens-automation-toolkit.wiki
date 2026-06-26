@@ -41,7 +41,7 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 
 *Passes:* Called when effects are created/deleted/updated. `DoCreated` and `DoDeleted` allow you to block creation/deletion. `Pre` passes are called synchronously. `actor`, `scene`, `nearby` etc. is how broad a macro will look for effects to apply to. <br>
 *Trigger Data:* Standard data is included. Some passes include raw hook data such as `options, updates`. <br>
-*Return Data:* `DoCreate` and `DoDelete` will cancel the creation/deletion of an effect when the return value is truthy. All other passes do not take return data, `updates` can be modified directly where available.
+*Return Data:* `DoCreate` and `DoDelete` will cancel the creation/deletion of an effect when the return value is truthy. All other passes do not take return data, `updates` can be modified directly where available. <br>
 *Macro Configuration:* No specific requirements. <br>
 *Example:* `actorDoCreate` - **I Survived to Tell the Tale**
 
