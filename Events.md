@@ -18,13 +18,21 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 
 ## Check
 
-*Passes:* Check is called when a skill check is made. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to.
+*Passes:* Check is called when an **ability** check is made. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to.
 - `Situational` is called before a roll is made. 
 - `Context` is called before the roll is made and after `situational`. 
 - `Bonus` is called after the roll is made but before the result.
 - `Post` is called after result is determined. <br>
 
 *Trigger Data:* Standard data is included. All passes include raw hook data such as `config, dialog, message, options, checkId`. `Bonus` and `Post` also contain the roll. <br>
-*Return Data:* `Context` expects specifically formatted return data to generate a dialog for contextual advantage/disadvantage when it cannot be determined programmatically. All other passes do not take return data. <br>
+*Return Data:* `Context` expects specifically formatted return data to generate a dialog for contextual advantage/disadvantage when it cannot be determined programmatically (`{type: 'advantage' | 'disadvantage', label: string}`). All other passes do not take return data, modify the `options` directly. <br>
 *Macro Configuration:* No specific requirements. <br>
-*Example:* `sceneBonus` - **Emboldening Bond**. `actorContext` - **Keen Senses**
+*Example:* `actorContext` - **Keen Senses** <br>
+
+## Combat
+
+*Passes:* Determines when in combat a macro is called. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to. <br>
+*Trigger Data:* Standard data is included. <br>
+*Return Data:* Passes do not take return data, modify documents directly. All passes include raw hook data and context specific data such as `combat, combatant, previousCombatant, context (hook data), round, turn, previousRound, previousTurn`. <br>
+*Macro Configuration:* No specific requirements. <br>
+*Example:* `actorTurnEnd` - **Rage** <br>
