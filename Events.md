@@ -32,7 +32,17 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 ## Combat
 
 *Passes:* Determines when in combat a macro is called. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to. <br>
-*Trigger Data:* Standard data is included. <br>
-*Return Data:* Passes do not take return data, modify documents directly. All passes include raw hook data and context specific data such as `combat, combatant, previousCombatant, context (hook data), round, turn, previousRound, previousTurn`. <br>
+*Trigger Data:* Standard data is included. All passes include raw hook data and context specific data such as `combat, combatant, previousCombatant, context (hook data), round, turn, previousRound, previousTurn`. <br>
+*Return Data:* Passes do not take return data, modify documents directly. <br>
 *Macro Configuration:* No specific requirements. <br>
 *Example:* `actorTurnEnd` - **Rage** <br>
+
+## Effect
+
+*Passes:* Called when effects are created/deleted/updated. `DoCreated` and `DoDeleted` allow you to block creation/deletion. `Pre` passes are called synchronously. `actor`, `scene`, `nearby` etc. is how broad a macro will look for effects to apply to. <br>
+*Trigger Data:* Standard data is included. Some passes include raw hook data such as `options, updates`. <br>
+*Return Data:* `DoCreate` and `DoDelete` will cancel the creation/deletion of an effect when the return value is truthy. All other passes do not take return data, `updates` can be modified directly where available.
+*Macro Configuration:* No specific requirements. <br>
+*Example:* `actorDoCreate` - **I Survived to Tell the Tale**
+
+
