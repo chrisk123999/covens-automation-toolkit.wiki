@@ -45,4 +45,34 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 *Macro Configuration:* No specific requirements. <br>
 *Example:* `actorDoCreate` - **I Survived to Tell the Tale**
 
+## Item
+*Passes:* Called when items are created, modified, or change state on an actor. `actor`, `scene`, `nearby` etc. is how broad a macro will look for items to apply to. <br>
+- `created`, `deleted`, `updated`, `equipped`, `unequipped`, `attuned`, `unattuned` are called when such actions happen to an item.
+- `bulkUpdated` is called when the actor medkit is used.
+- `munched` is called when an actor is imported or updated via D&D Beyond.
+- `medkit` is called when an item is medkited. <br>
 
+*Trigger Data:* Standard data is included. Most passes include raw hook data such as options, and modification passes (like updated, equipped, attuned) include the specific updates object. The munched pass includes ddbCharacter data. <br>
+*Return Data:* Passes do not take return data. Modify the item or actor documents directly. <br>
+*Macro Configuration:* No specific requirements.
+*Example:* actorEquipped - **Dwarven Thrower**
+
+## Move
+*Passes:* Called when a token moves across the canvas, including forced movement and teleportation. `actor`, `scene`, `nearby` etc. determines how broad a macro will look for actors to apply to.
+- `moved` is called after a token completes its final standard movement.
+- `movedNear` is called when a token's movement brings it within proximity of another actor.
+- `aimTeleport` is called before crosshairs are aimed, modify `range` and `animation` to change range or animation. 
+- `preTeleport` and `postTeleport`
+
+displace is called when a token is moved by a macro to an arbitrary point.
+
+slide is called when a token is moved by a macro in a line.
+
+
+Trigger Data: Standard data is included. Passes include the token and raw hook data such as options. (Teleport and displace passes typically include destination coordinates or movement vectors).
+
+
+Return Data: `preTeleport` and `displace` can be returned truthy to cancel movement. `slide` can be returned a Number that will add/reduce from the movement, `0` will cancel the movement.
+
+
+Macro Configuration: No specific requirements.
