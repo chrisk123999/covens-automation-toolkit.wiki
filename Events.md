@@ -82,9 +82,9 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 *Example:* regionEntered - **Spike Growth**
 
 ## Rest
-*Passes:* Called when an actor completes a rest cycle. Long rests trigger short rests as well.
-*Trigger Data:* Standard data is included. Includes raw hook data such as `result` and `config`.
-*Return Data:* Passes do not take return data. Rests *cannot* be interrupted/canceled at this time.
+*Passes:* Called when an actor completes a rest cycle. Long rests trigger short rests as well. <br>
+*Trigger Data:* Standard data is included. Includes raw hook data such as `result` and `config`. <br>
+*Return Data:* Passes do not take return data. Rests *cannot* be interrupted/canceled at this time. <br>
 *Macro Configuration:* No specific requirements. <br>
 *Example:* actorShort - **Arcane Recovery**
 
@@ -115,8 +115,8 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 - `onHit` for retribution-like macros.
 - `cleanup` for other stuff after CAT specific special durations have already been taken into account. <br>
 
-*Trigger Data:* Standard data is included. All passes include the `workflow` and `activity`. Damage application passes also include `token` and `ditem`.
-*Return Data:* Early pre-passes (`preTargeting`, `preItemRoll`, `preambleComplete`) will cancel the workflow if the macro returns a truthy value. Other passes do not expect return data; modify the workflow or ditem directly.
+*Trigger Data:* Standard data is included. All passes include the `workflow` and `activity`. Damage application passes also include `token` and `ditem`. <br>
+*Return Data:* Early pre-passes (`preTargeting`, `preItemRoll`, `preambleComplete`) will cancel the workflow if the macro returns a truthy value. Other passes do not expect return data; modify the workflow or ditem directly. <br>
 *Macro Configuration:* No specific requirements.
 
 ## Summon
@@ -134,5 +134,5 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 *Passes:* Called when the world time is advanced. <br>
 *Trigger Data:* Standard data is included. Includes `worldTime`, `diff`, and `options`. <br>
 *Return Data:* Passes do not take return data. <br>
-*Macro Configuration:* No specific requirements.
+*Macro Configuration:* No specific requirements. <br>
 *Example:* actorTimeUpdated - **Mummy Rot**
