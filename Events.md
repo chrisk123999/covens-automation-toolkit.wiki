@@ -16,9 +16,9 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 *Macro Configuration:* Data must include `passIdentifier` for the pseudo-event that will be called. <br>
 *Example:* **Sneak Attack** with **Cunning Strike** <br>
 
-## Check
+## Check, Save, Skill, and Tool
 
-*Passes:* Check is called when an **ability** check is made. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to.
+*Passes:* Check is called when an **ability** check is made. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to. `save` also has `target` prefixes.
 - `Situational` is called before a roll is made. 
 - `Context` is called before the roll is made and after `situational`. 
 - `Bonus` is called after the roll is made but before the result.
@@ -32,7 +32,7 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 ## Combat
 
 *Passes:* Determines when in combat a macro is called. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to. <br>
-*Trigger Data:* Standard data is included. All passes include raw hook data and context specific data such as `combat, combatant, previousCombatant, context (hook data), round, turn, previousRound, previousTurn`. <br>
+*Trigger Data:* Standard data is included. All passes include raw hook data and context specific data such as `combat`, `combatant`, `previousCombatant`, `context (hook data)`, `round`, `turn`, `previousRound`, `previousTurn`. <br>
 *Return Data:* Passes do not take return data, modify documents directly. <br>
 *Macro Configuration:* No specific requirements. <br>
 *Example:* `actorTurnEnd` - **Rage** <br>
@@ -69,3 +69,70 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 *Return Data:* `preTeleport` and `displace` can be returned truthy to cancel movement. `slide` can be returned a Number that will add/reduce from the movement, `0` will cancel the movement. <br>
 *Macro Configuration:* No specific requirements. <br>
 *Example:* actorMoved - **Booming Blade**
+
+## Region
+*Passes:* Called during scene region creation/modification, or when tokens interact with regions during movement.
+- `created`, `updated`, `deleted` are called during standard region document operations.
+- `enter`, `left`, `stay`, `passedThrough` are when the token moves.
+- `entered`, `exited`, `stayed`, and `passedOver` are when a region itself moves. <br>
+
+*Trigger Data:* Standard data is included. Passes include region and raw hook data such as `options` and `updates`. `workflow` is only available for `created` when the region was made as part of a workflow. <br>
+*Return Data:* Passes do not take return data. <br>
+*Macro Configuration:* No specific requirements. <br>
+*Example:* regionEntered - **Spike Growth**
+
+## Rest
+*Passes:* Called when an actor completes a rest cycle. Long rests trigger short rests as well.
+*Trigger Data:* Standard data is included. Includes raw hook data such as `result` and `config`.
+*Return Data:* Passes do not take return data. Rests *cannot* be interrupted/canceled at this time.
+*Macro Configuration:* No specific requirements. <br>
+*Example:* actorShort - **Arcane Recovery**
+
+## Roll
+*Passes:* The core automation passes extending Midi-QOL's workflow. Determines exactly when a macro is called during an item's entire usage sequence. `actor`, `scene`, `nearby` etc. is how broad a macro will look for actors to apply to.
+- `preTargeting` 
+- `preItemRoll` for changing the activity.
+- `targeting` for editing targets.
+- `preambleComplete` for other stuff.
+- `attackRollConfig` for adjustments to attack roll advantage and disadvantage.
+- `attackRoll` for regular adjustments to attack rolls, such as re-rolling them or editing the formula. **Do not re-roll an attack after this pass**.
+- `attackRollBonuses` for adding bonuses to attack rolls but before target AC checks.
+- `attackRollMissedBonuses` for adding bonuses to attack rolls after checking target AC.
+- `attackRollComplete` for doing stuff after the attack roll has been finalized, like animations. **No adjustments can be made here**.
+- `savesComplete` for adjusting the `hitTargets` and `failedSaves` (not often used).
+- `damageRoll` for regular adjustments to damage rolls, such as re-rolling them or editing the formula. **Do not re-roll damage after this pass**.
+- `damageRollBonuses` for adding bonuses to damage rolls.
+- `damageRollComplete` for doing stuff after the damage roll has been finalized, like animations. **No adjustments can be made here**.
+- `utilityRoll` for regular adjustments to utility rolls, such as re-rolling them or editing the formula. **Do not re-roll after this pass**.
+- `utilityRollBonuses` for adding bonuses to utility rolls.
+- `utilityRollComplete` for doing stuff after finalized utility rolls. **No adjustments can be made here**.
+- `damage` for regular adjustments to target damage item.
+- `damageBonuses` for bonus damage to specific targets.
+- `damageFlatReductions` for flat reductions of damage to specific targets.
+- `damagePercentReductions` for percent reductions of damage to specific targets.
+- `damageComplete` for other edits to damage such as preventing death.
+- `rollFinished` for all other things that don't required workflow edits or adjustments.
+- `onHit` for retribution-like macros.
+- `cleanup` for other stuff after CAT specific special durations have already been taken into account. <br>
+
+*Trigger Data:* Standard data is included. All passes include the `workflow` and `activity`. Damage application passes also include `token` and `ditem`.
+*Return Data:* Early pre-passes (`preTargeting`, `preItemRoll`, `preambleComplete`) will cancel the workflow if the macro returns a truthy value. Other passes do not expect return data; modify the workflow or ditem directly.
+*Macro Configuration:* No specific requirements.
+
+## Summon
+*Passes:* Called during the lifecycle of a summoned token/actor from the CAT API. 
+- `preCreate` is for editing `updates`. 
+- `create` is when a summon actor has been made in the sidebar but before it has been placed.
+- `delete` is when a summon actor has been deleted from the sidebar and the scene. <br>
+
+*Trigger Data:* Standard data is included. Passes include the `summon` class and `updates`. <br>
+*Return Data:* Passes do not take return data. Edit `updates` in `preCreate` directly. <br>
+*Macro Configuration:* No specific requirements. <br>
+*Example:* `actorPreCreate` - **Undead Thralls/Mighty Summoner**
+
+## Time
+*Passes:* Called when the world time is advanced. <br>
+*Trigger Data:* Standard data is included. Includes `worldTime`, `diff`, and `options`. <br>
+*Return Data:* Passes do not take return data. <br>
+*Macro Configuration:* No specific requirements.
+*Example:* actorTimeUpdated - **Mummy Rot**
