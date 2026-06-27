@@ -54,7 +54,7 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 
 *Trigger Data:* Standard data is included. Most passes include raw hook data such as options, and modification passes (like updated, equipped, attuned) include the specific updates object. The munched pass includes ddbCharacter data. <br>
 *Return Data:* Passes do not take return data. Modify the item or actor documents directly. <br>
-*Macro Configuration:* No specific requirements.
+*Macro Configuration:* No specific requirements. <br>
 *Example:* actorEquipped - **Dwarven Thrower**
 
 ## Move
@@ -63,8 +63,9 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 - `aimTeleport` is called before crosshairs are aimed; modify `range` and `animation` to change range or animation. 
 - `preTeleport` and `postTeleport` are called pre/post CAT teleport.
 - `displace` is called when a token is moved by the CAT API to an arbitrary point.
-- `slide` is called when a token is moved by the CAT API in a line.
+- `slide` is called when a token is moved by the CAT API in a line. <br>
 
 *Trigger Data:* Standard data is included. Passes include the token and raw hook data such as `options`, `destination`, `animation`, `range`, `sourceToken`. <br>
 *Return Data:* `preTeleport` and `displace` can be returned truthy to cancel movement. `slide` can be returned a Number that will add/reduce from the movement, `0` will cancel the movement. <br>
-*Macro Configuration:* No specific requirements.
+*Macro Configuration:* No specific requirements. <br>
+*Example:* actorMoved - **Booming Blade**
