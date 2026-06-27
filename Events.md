@@ -59,20 +59,12 @@ An `event` is part of the CAT framework that determines when a macro will run. E
 
 ## Move
 *Passes:* Called when a token moves across the canvas, including forced movement and teleportation. `actor`, `scene`, `nearby` etc. determines how broad a macro will look for actors to apply to.
-- `moved` is called after a token completes its final standard movement.
-- `movedNear` is called when a token's movement brings it within proximity of another actor.
-- `aimTeleport` is called before crosshairs are aimed, modify `range` and `animation` to change range or animation. 
-- `preTeleport` and `postTeleport`
+- `moved` is called after a token moves.
+- `aimTeleport` is called before crosshairs are aimed; modify `range` and `animation` to change range or animation. 
+- `preTeleport` and `postTeleport` are called pre/post CAT teleport.
+- `displace` is called when a token is moved by the CAT API to an arbitrary point.
+- `slide` is called when a token is moved by the CAT API in a line.
 
-displace is called when a token is moved by a macro to an arbitrary point.
-
-slide is called when a token is moved by a macro in a line.
-
-
-Trigger Data: Standard data is included. Passes include the token and raw hook data such as options. (Teleport and displace passes typically include destination coordinates or movement vectors).
-
-
-Return Data: `preTeleport` and `displace` can be returned truthy to cancel movement. `slide` can be returned a Number that will add/reduce from the movement, `0` will cancel the movement.
-
-
-Macro Configuration: No specific requirements.
+*Trigger Data:* Standard data is included. Passes include the token and raw hook data such as `options`, `destination`, `animation`, `range`, `sourceToken`. <br>
+*Return Data:* `preTeleport` and `displace` can be returned truthy to cancel movement. `slide` can be returned a Number that will add/reduce from the movement, `0` will cancel the movement. <br>
+*Macro Configuration:* No specific requirements.
