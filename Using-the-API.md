@@ -10,6 +10,10 @@ There are a few different ways to utilize CAT's API for utility functions and to
 
 # Embedded Macros
 
+Embedded Macros are similar to item macros, in that the macro data is kept in flags on the document itself. Embedded Macros are accessed by opening the [Cat Kit](https://github.com/chrisk123999/covens-automation-toolkit/wiki#the-cat-kit) on any supported document, navigating to the "Embedded Macros" tab, and clicking the `Add Macro` button.
+
+<img width="820" height="620" alt="Embedded Macros" src="https://github.com/user-attachments/assets/0ae629b5-1699-47cb-bbe7-19a082102ea1" />
+
 # Registered Macros
 
 # Module Registration
