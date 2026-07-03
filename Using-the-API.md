@@ -32,3 +32,11 @@ Formatting Macros
 Applying Automation
 
 # Module Registration
+
+To register a premades module and its automations, CAT provides helper functions in the `CAT.api` namespace. Below you can find a description of each of the `api` functions and the required steps for registering a module with CAT.
+
+## API Functions
+
+
+
+## Required Steps
