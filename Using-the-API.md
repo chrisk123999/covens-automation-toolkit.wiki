@@ -37,6 +37,10 @@ To register a premades module and its automations, CAT provides helper functions
 
 ## API Functions
 
+`registerFnMacros([{macroData}, ...], options = {})` - Takes an array of [Macro Data](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Macro-Data) objects, which follow a specific format and provide information about your individual macros. <br>
 
+`registerAutomations([{automationData}, ...], options = {})` - Takes an array of [Automation Data](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Automation-Data) objects, which follow a specific format and provide information about your automations. This is required for an automation to be shown in the CatKit, whether it does or does not have registered macros. <br>
+
+`registerAutomationCompendium(pack, options = {})` - Takes a pack and registers all documents in it. This can be used to bulk register automations on a pack basis, config data can be passed in `options`. See [CAT](https://github.com/chrisk123999/covens-automation-toolkit/blob/62d7d1e70328b6babb7c6edade316b40901c61f7/scripts/lib/automations.mjs#L216) and [CPR](https://github.com/chrisk123999/chris-premades/blob/295458e897cb7bc0aadaec59f86bd7eb00d24b6d/scripts/module.mjs#L60).
 
 ## Required Steps
