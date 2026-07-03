@@ -19,8 +19,16 @@ Embedded Macros are similar to item macros, in that the macro data is kept in fl
 - `Name` can be any string, however it should be unique between macros on a document. One document should not have two macros named "Macro", but an item and an actor can both have a macro named "Macro".
 - `Event` and `Pass` determine when a macro will run. Detailed information is found [here](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Events).
 - `Priority` determines the order that macros on the same pass will run. This generally does not need to be modified, but detailed information is found [here](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Priority).
-- `Macro` is where you put the macro you want to run. Some variables are pre-defined by CAT, details on macro scope are available [here](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Macro-Scope).
+- `Macro` is where you put the macro you want to run. Some variables are pre-defined by CAT, details on macro scope are available [here](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Macro-Scope). All CAT `utils` are provided in the scope data for embedded macros.
 
 # Registered Macros
+
+Registered Macros are a way to have one macro be used by multiple items, so that a macro only has to be changed in one place instead of on each item. This method does not require creating a module as macros are put into a user-specified compendium.
+
+Macro Compendium
+
+Formatting Macros
+
+Applying Automation
 
 # Module Registration
