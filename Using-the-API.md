@@ -41,6 +41,12 @@ To register a premades module and its automations, CAT provides helper functions
 
 `registerAutomations([{automationData}, ...], options = {})` - Takes an array of [Automation Data](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Automation-Data) objects, which follow a specific format and provide information about your automations. This is required for an automation to be shown in the CatKit, whether it does or does not have registered macros. <br>
 
-`registerAutomationCompendium(pack, options = {})` - Takes a pack and registers all documents in it. This can be used to bulk register automations on a pack basis, config data can be passed in `options`. See [CAT](https://github.com/chrisk123999/covens-automation-toolkit/blob/62d7d1e70328b6babb7c6edade316b40901c61f7/scripts/lib/automations.mjs#L216) and [CPR](https://github.com/chrisk123999/chris-premades/blob/295458e897cb7bc0aadaec59f86bd7eb00d24b6d/scripts/module.mjs#L60).
+`registerAutomationCompendium(pack, options = {})` - Takes a pack and registers all documents in it. This can be used to bulk register automations on a pack basis, config data can be passed in `options`. See [CAT](https://github.com/chrisk123999/covens-automation-toolkit/blob/62d7d1e70328b6babb7c6edade316b40901c61f7/scripts/lib/automations.mjs#L216) and [CPR](https://github.com/chrisk123999/chris-premades/blob/295458e897cb7bc0aadaec59f86bd7eb00d24b6d/scripts/module.mjs#L60). <br>
+
+`registerAutomationModule(id, options = {})` - Takes a module id and registers all documents in its associated packs. This can be used to bulk register automations from an entire module, config data can be passed in `options`. See [CAT](https://github.com/chrisk123999/covens-automation-toolkit/blob/84898813fcb64f5db6b8b3723f4c7ca3d6a98d08/scripts/lib/automations.mjs#L281). <br>
+
+`registerSourceName(id, name)` - Adds module as a `source` for automations, instead of individual compendiums being listed. Required for source name to be shown in the CatKit and additional sources menu. <br>
+
+`registerScales([{scaleData}, ...])` - Registers premade scales that can be used by automations that require a scale when none is found on the actor. `scaleData` must be formatted as {source = 'moduleId', rules = '2014' or '2024', identifier = 'scaleIdentifier', classIdentifier = ie 'rogue', data = {}}. `data` should be the object form of a `scaleValueAdvancement` (`.toObject()` the advancement document from the class item). <br>
 
 ## Required Steps
