@@ -37,6 +37,8 @@ To register a premades module and its automations, CAT provides helper functions
 
 ## API Functions
 
+CAT's API functions for registering macros are available in the `globalThis` under `cat.api`.
+
 `registerFnMacros([{macroData}, ...], options = {})` - Takes an array of [Macro Data](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Macro-Data) objects, which follow a specific format and provide information about your individual macros. <br>
 
 `registerAutomations([{automationData}, ...], options = {})` - Takes an array of [Automation Data](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Automation-Data) objects, which follow a specific format and provide information about your automations. This is required for an automation to be shown in the CatKit, whether it does or does not have registered macros. <br>
@@ -51,14 +53,14 @@ To register a premades module and its automations, CAT provides helper functions
 
 > { 
 > >   source = 'moduleId', <br>
->     rules = '2014' or '2024', <br>
+>     rules = '2014' OR '2024' OR 'all', <br>
 >     identifier = 'scaleIdentifier', <br>
 >     classIdentifier = ie 'rogue', <br>
 >     data = {} <br>
 >
 > } 
 
-`data` should be the object form of a `ScaleValueAdvancement` (`.toObject()` the advancement document from the class item). <br>
+- `data` should be the object form of a `ScaleValueAdvancement` (`.toObject()` the advancement document from the class item). <br>
 
 `registerAnimations([{animationData}, ...]})` - Registers animations that can be called from macros and generic automations. `automationData` must be formatted as: <br>
 
@@ -81,3 +83,26 @@ To register a premades module and its automations, CAT provides helper functions
 > } <br>
 
 ## Required Steps
+
+Use the hook `catReady` to call API functions to register your automations. `catReady` is called shortly after `ready`. Example:
+
+```javascript
+Hooks.once('catReady', () = {
+    // Register your module as a source
+    cat.api.registerSourceName('myModuleId', 'My Module Name');
+
+    // Register function macros (if any). These are the macros CAT's API calls when various things happen in game.
+    cat.api.registerFunctionMacros(myArrayOfMacros);
+
+    // Register automations, either individually, by compendium, or by module.
+    cat.api.registerAutomations([automationData, ...], options) // OR
+    cat.api.registerAutomationCompendium(pack, options) // OR
+    cat.api.registerAutomationModulle(id, options)
+
+    // Register scales and animations, if needed.
+    cat.api.registerScales([scaleData, ...])
+    cat.api.registerAutomations([automationData, ...])
+}
+```
+
+### Function Macro Example
