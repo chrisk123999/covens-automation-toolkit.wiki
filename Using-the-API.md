@@ -47,6 +47,37 @@ To register a premades module and its automations, CAT provides helper functions
 
 `registerSourceName(id, name)` - Adds module as a `source` for automations, instead of individual compendiums being listed. Required for source name to be shown in the CatKit and additional sources menu. <br>
 
-`registerScales([{scaleData}, ...])` - Registers premade scales that can be used by automations that require a scale when none is found on the actor. `scaleData` must be formatted as {source = 'moduleId', rules = '2014' or '2024', identifier = 'scaleIdentifier', classIdentifier = ie 'rogue', data = {}}. `data` should be the object form of a `scaleValueAdvancement` (`.toObject()` the advancement document from the class item). <br>
+`registerScales([{scaleData}, ...])` - Registers premade scales that can be used by automations that require a scale when none is found on the actor. `scaleData` must be formatted as: <br>
+
+> { 
+> >   source = 'moduleId', <br>
+>     rules = '2014' or '2024', <br>
+>     identifier = 'scaleIdentifier', <br>
+>     classIdentifier = ie 'rogue', <br>
+>     data = {} <br>
+>
+> } 
+
+`data` should be the object form of a `ScaleValueAdvancement` (`.toObject()` the advancement document from the class item). <br>
+
+`registerAnimations([{animationData}, ...]})` - Registers animations that can be called from macros and generic automations. `automationData` must be formatted as: <br>
+
+> {
+> > source = 'moduleId' <br>
+    identifier = 'animationIdentifier' <br>
+    name = 'Automation Name' <br>
+    macros = {animationFunction, ...} <br>
+    inputs = ie ['sourceToken', 'targetToken'] --- Arbitrary array of strings of keys of required variables for the animation. <br>
+    requirements = ['moduleId'] --- ie 'jb2a_patreon' <br>
+    config = {configOptions} <br>
+    category = String --- Arbitrary categorization of the animation. <br>
+    credits = {
+> > > name <br>
+      discord <br>
+      patreon <br>
+> >
+> > }
+>
+> } <br>
 
 ## Required Steps
