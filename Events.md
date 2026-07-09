@@ -1,5 +1,27 @@
 An `event` is part of the CAT framework that determines when a macro will run. Events have `passes` that further define when a macro will be called. Events are categorized by things that happen in foundry, such as moving a token or rolling an item. All CAT events have different passes and scope data.
 
+### Prefixes
+
+Most passes require prefixes. These determine how broad a macro looks for events to apply to. `actor` prefixed passes will only run when the actor the automation is on is the event, where as `scene` will run when any actor on the scene is the event. <br>
+
+Default prefixes available on most passes:
+- `actor`
+- `scene`
+- `nearby`
+- `region`
+- `level`
+- `group`
+- `vehicle`
+- `encounter` <br>
+
+Additional prefixes available for workflow (roll) passes:
+- `activity`
+- `item`
+- `token`
+- `target`
+- `enchantment`
+- `castEnchantment`
+
 ## Aura
 
 *Passes:* Auras have one pass, other macro configuration data lets the API determine when to call the macro. <br>
