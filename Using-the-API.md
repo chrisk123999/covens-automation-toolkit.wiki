@@ -106,3 +106,67 @@ Hooks.once('catReady', () = {
 ```
 
 ### Function Macro Example
+
+```javascript
+async function use(scope) {
+    console.log(scope);
+}
+const macroFunctionData = {
+    identifier: 'my-macro', // Identifier of the document that runs the macro
+    source: 'my-module',
+    rules: 'all',
+    roll: [
+        {
+            pass: 'activityRollFinished',
+            macro: use,
+            priority: 50,
+        }
+    ]
+};
+cat.api.registerFnMacros([macroFunctionData]);
+```
+
+### Register Automation Example
+
+```javascript
+async function use(scope) {
+    console.log(scope);
+}
+let myAutomation = {
+    source: 'my-module',
+    identifier: 'my-automation',
+    version: '0.0.1',
+    rules: 'all',
+    type: 'feat',
+    config: {
+        myConfigOption: {
+            label: 'My Config Option',
+            type: 'checkbox',
+            default: false,
+            category: 'homebrew'
+        }
+    }
+};
+let pack = game.packs.get('my-module.automations');
+let documents = await pack.getDocuments();
+let uuid = documents.find(i -> i.document.system.identifier === myAutomation.identifier);
+myAutomation.uuid = uuid;
+cat.api.registerAutomations([myAutomation]);
+```
+
+### Bulk Register Automations Example
+
+```javascript
+const myAutomations = [
+    myAutomation
+]
+const configsAll = {};
+myAutomations.map(i => {
+    if (i.config) configsAll[i.identifier] = i.config;
+});
+const pack = game.packs.get('my-module.automations');
+const options = {
+    configsAll
+};
+cat.api.registerAutomationCompendium(pack, options);
+```
