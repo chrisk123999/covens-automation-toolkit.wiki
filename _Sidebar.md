@@ -1,7 +1,7 @@
 ## [Home WIP](https://github.com/chrisk123999/covens-automation-toolkit/wiki)
-## [FAQ WIP](https://github.com/chrisk123999/covens-automation-toolkit/wiki/FAQ)
 ## [Getting Started WIP](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Getting-Started)
 ## [Info WIP](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Info)
+## [Using the API](https://github.com/chrisk123999/covens-automation-toolkit/wiki/Using-the-API)
   
 ## Community Links:
 ### [The Coven's Discord](https://discord.gg/BumxBcQDrT)<br>
