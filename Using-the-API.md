@@ -84,6 +84,10 @@ CAT's API functions for registering macros are available in the `globalThis` und
 
 ## Examples
 
+Below are heavily simplified examples of using the CAT API within a module. You can also look at the CPR repo for more complex examples, specifically for registering functions and automations. <br>
+
+https://github.com/chrisk123999/chris-premades/blob/main/scripts/module.mjs#L60
+
 ### Required Steps
 
 Use the hook `catReady` to call API functions to register your automations. `catReady` is called shortly after `ready`. Example:
@@ -172,3 +176,9 @@ const options = {
 };
 cat.api.registerAutomationCompendium(pack, options);
 ```
+
+## Proxying CAT's helper functions
+
+When using ES Modules, you can proxy CAT's helper functions to use them directly in your scripts without going through the globalThis every time. CPR has a proxy script file, feel free to directly copy the file and use it in your own module. <br>
+
+https://github.com/chrisk123999/chris-premades/blob/main/scripts/proxy.mjs
