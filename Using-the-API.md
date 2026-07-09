@@ -147,9 +147,9 @@ let myAutomation = {
         }
     }
 };
-let pack = game.packs.get('my-module.automations');
-let documents = await pack.getDocuments();
-let uuid = documents.find(i -> i.document.system.identifier === myAutomation.identifier);
+const pack = game.packs.get('my-module.automations');
+const index = await pack.getIndex({fields: ['system.identifier']});
+const uuid = index.find(i -> i.document.system.identifier === myAutomation.identifier).uuid;
 myAutomation.uuid = uuid;
 cat.api.registerAutomations([myAutomation]);
 ```
