@@ -82,7 +82,9 @@ CAT's API functions for registering macros are available in the `globalThis` und
 >
 > } <br>
 
-## Required Steps
+## Examples
+
+### Required Steps
 
 Use the hook `catReady` to call API functions to register your automations. `catReady` is called shortly after `ready`. Example:
 
@@ -95,13 +97,13 @@ Hooks.once('catReady', () = {
     cat.api.registerFunctionMacros(myArrayOfMacros);
 
     // Register automations, either individually, by compendium, or by module.
-    cat.api.registerAutomations([automationData, ...], options) // OR
-    cat.api.registerAutomationCompendium(pack, options) // OR
-    cat.api.registerAutomationModulle(id, options)
+    cat.api.registerAutomations([automationData, ...], options); // OR
+    cat.api.registerAutomationCompendium(pack, options); // OR
+    cat.api.registerAutomationModule(id, options);
 
     // Register scales and animations, if needed.
-    cat.api.registerScales([scaleData, ...])
-    cat.api.registerAutomations([automationData, ...])
+    cat.api.registerScales([scaleData, ...]);
+    cat.api.registerAnimations([automationData, ...]);
 }
 ```
 
