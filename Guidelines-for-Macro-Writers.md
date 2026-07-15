@@ -54,3 +54,8 @@ Most helpers are the same, except they are found in the `cat` namespace instead 
 - `tokenUtils.moveTokenAlongRay(targetToken, origRay, distance)` -> `slideToken(targetToken, {distance, ray: origRay})`.
 - `tokenUtils.pushToken(sourceToken, targetToken, distance)` -> `slideToken(targetToken, {sourceToken, distance})`.
 - `tokenUtils.findNearby(Token, range, disposition, options)` -> `tokenUtils.findNearby(TokenDocument, range, options = {disposition, etc.})`. Uses token placeable and changes to `options`.
+- `workflowUtils.applyDamage(tokens, value, damageType)` -> `workflowUtils.applyWorkflowDamage(sourceToken, damageRoll, damageType, targets, options = {})`. Use `applyWorkflowDamage` when possible, but `applyDamage` is still available. Uses token documents now.
+- `workflowUtils.handleInstantTemplate` -> `workflowUtils.handleInstantRegion`.
+- `workflowUtils.getCastLevel` -> No longer needed, use castData.castLevel.
+- `workflowUtils.swapAttackAbility` -> Use alternate attributes in the feature CatKit.
+- `workflowUtils.addEntityRemoval` -> `workflowUtils.addDocumentRemoval`.
