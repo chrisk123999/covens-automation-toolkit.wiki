@@ -34,6 +34,7 @@ Most helpers are the same, except they are found in the `cat` namespace instead 
 - `genericUtils.update` -> `documentUtils.update`.
 - `genericUtils.setFlag` -> `documentUtils.setFlag`.
 - `genericUtils.unsetFlag` -> Removed, use setFlag with _del.
+- `genericUtils.remove` -> `documentUtils.deleteDocument`.
 - `genericUtils.createEmbeddedDocuments` -> `documentUtils.createEmbeddedDocuments`.
 - `genericUtils.updateEmbeddedDocuments` -> `documentUtils.updateEmbeddedDocuments`.
 - `genericUtils.deleteEmbeddedDocuments` -> `documentUtils.deleteEmbeddedDocuments`.
