@@ -22,6 +22,7 @@ Most helpers are the same, except they are found in the `cat` namespace instead 
 - `activityUtils.getActivityByIdentifier` -> `itemUtils.getActivityByIdentifier`. No longer needs `{strict: true}`, no longer uses module flag.
 - `activityUtils.getIdentifier` -> `documentUtils.getIdentifier`. No longer uses module flag.
 - `activityUtils.withChangedDamage` -> `activityUtils.getDamageModifiedActivityData`.
+- `actorUtils.getCRFromProf` -> `actorUtils.getCR(actor)`.
 - `combatUtils.perTurnCheck` -> `combatUtils.isStampedThisTurn`.
 - `combatUtils.setTurnCheck` -> `combatUtils.addTurnStamp`.
 - `compendiumUtils.getItemFromCompendium(key, name, options)` -> `compendiumUtils.getDocumentByIdentifier(packId, identifier)`.
