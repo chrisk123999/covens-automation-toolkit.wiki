@@ -2,287 +2,265 @@
 
 # dataUtils
 
-Document data builders and formula helpers.
+Builders for document and effect data before creation, metric conversion, and roll data for formulas.
 
 ## Interfaces
 
-### AnimationEntry
-
-Defined in: [utilities/dataUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L35)
+### [AnimationEntry](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L46)
 
 #### Properties
 
-##### identifier
+##### [identifier](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L47)
 
 ```ts
 identifier: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L36)
+Identifier of the registered animation.
 
-##### source
+##### [source](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L48)
 
 ```ts
 source: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L37)
+Module id that registered the animation.
 
 ***
 
-### CatEffectData
-
-Defined in: [utilities/dataUtils.mjs:47](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L47)
+### [CatEffectData](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L58)
 
 #### Properties
 
-##### activityUuid
+##### [activityUuid](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L80)
 
 ```ts
 activityUuid: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:62](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L62)
+The activity this effect came from, so later macros can trace it
+                                                    back.
 
-The activity this effect came from, so later macros can trace it back.
-
-##### copyConfigs
+##### [copyConfigs](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L77)
 
 ```ts
 copyConfigs: object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L60)
+Duplicate macro configurations from another document onto this
+                                                    effect.
 
-Duplicate macro configurations from another document onto this effect.
-
-##### createAnimation
+##### [createAnimation](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L61)
 
 ```ts
 createAnimation: AnimationEntry;
 ```
 
-Defined in: [utilities/dataUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L50)
+Animation played when the effect is created.
 
-##### createAnimationOptions
+##### [createAnimationOptions](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L63)
 
 ```ts
 createAnimationOptions: object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L52)
+Options specific to a particular animation, such as color. If
+                                                    absent, defaults are fetched from the registered animation.
 
-Options specific to a particular animation, such as color. If absent, defaults are fetched from the registered animation.
-
-##### deleteAnimation
+##### [deleteAnimation](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L62)
 
 ```ts
 deleteAnimation: AnimationEntry;
 ```
 
-Defined in: [utilities/dataUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L51)
+Animation played when the effect is deleted.
 
-##### deleteAnimationOptions
+##### [deleteAnimationOptions](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L65)
 
 ```ts
 deleteAnimationOptions: object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L53)
+Options specific to a particular animation, such as color. If
+                                                    absent, defaults are fetched from the registered animation.
 
-Options specific to a particular animation, such as color. If absent, defaults are fetched from the registered animation.
-
-##### disableCondition
+##### [disableCondition](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L69)
 
 ```ts
 disableCondition: string[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L55)
+Disables effect while the actor has one of these statuses or
+                                                    equipment types equipped. `combatTurn` disables it outside the
+                                                    actor's turn.
 
-Disables effect.
-
-##### favoriteActivities
+##### [favoriteActivities](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L74)
 
 ```ts
 favoriteActivities: boolean;
 ```
 
-Defined in: [utilities/dataUtils.mjs:57](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L57)
+Also favorite the activities named by `unhideActivities`.
 
-Also favorite the activities named by [itemUtils.unhideActivities](../wiki/itemUtils#unhideactivities).
-
-##### macros
+##### [macros](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L59)
 
 ```ts
 macros: MacroGroup[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:48](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L48)
-
 Merge the list into existing macros.
 
-##### parentEntity
+##### [parentEntity](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L79)
 
 ```ts
 parentEntity: Document;
 ```
 
-Defined in: [utilities/dataUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L61)
-
 A dependent parent for this effect.
 
-##### removeMacros
+##### [removeMacros](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L60)
 
 ```ts
 removeMacros: MacroGroup[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:49](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L49)
-
 Remove macros that match all provided `MacroEntry` properties.
 
-##### rules
+##### [rules](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L76)
 
 ```ts
 rules: "2014" | "2024" | "all";
 ```
 
-Defined in: [utilities/dataUtils.mjs:59](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L59)
+Rules edition, written with [setRules](../wiki/dataUtils#setrules).
 
-##### specialDuration
+##### [specialDuration](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L67)
 
 ```ts
 specialDuration: string[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L54)
+Deletes effect. Keys registered with DAE, such as midi-qol's
+                                                    `1Attack`, are written to DAE's flag.
 
-Deletes effect. Keys registered with DAE, such as midi-qol's `1Attack`, are written to DAE's flag.
-
-##### unhideActivities
+##### [unhideActivities](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L72)
 
 ```ts
 unhideActivities: string[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L56)
+Identifiers of activities on the origin activity's item, shown
+                                                    while the effect exists.
 
-##### vae
+##### [vae](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L75)
 
 ```ts
 vae: VaeEntry[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:58](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L58)
+Buttons shown on the effect in Visual Active Effects.
 
 ***
 
-### MacroEntry
-
-Defined in: [utilities/dataUtils.mjs:24](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L24)
+### [MacroEntry](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L35)
 
 #### Properties
 
-##### identifier
+##### [identifier](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L36)
 
 ```ts
 identifier: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L25)
+Identifier of the registered macro.
 
-##### rules
+##### [rules](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L37)
 
 ```ts
 rules: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L26)
+Rules edition of the registered macro.
 
-##### source
+##### [source](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L38)
 
 ```ts
 source: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:27](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L27)
+Module id that registered the macro.
 
 ***
 
-### MacroGroup
-
-Defined in: [utilities/dataUtils.mjs:30](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L30)
+### [MacroGroup](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L41)
 
 #### Properties
 
-##### macros
+##### [macros](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L43)
 
 ```ts
 macros: MacroEntry[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L32)
+Macros of this type.
 
-##### type
+##### [type](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L42)
 
 ```ts
 type: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:31](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L31)
+Macro pass type the entries are stored under, such as `effect`.
 
 ***
 
-### VaeEntry
-
-Defined in: [utilities/dataUtils.mjs:40](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L40)
+### [VaeEntry](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L51)
 
 #### Properties
 
-##### activityIdentifier?
+##### [activityIdentifier?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L55)
 
 ```ts
 activityIdentifier?: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:44](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L44)
+Identifier of the activity to use. The item is used when absent.
 
-##### itemIdentifier
+##### [itemIdentifier](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L54)
 
 ```ts
 itemIdentifier: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L43)
+Identifier of the item on the effect's actor to use.
 
-##### name
+##### [name](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L53)
 
 ```ts
 name: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:42](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L42)
+Button label.
 
-##### type
+##### [type](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L52)
 
 ```ts
 type: "use";
 ```
 
-Defined in: [utilities/dataUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L41)
+Button action. `use` uses an item or activity.
 
 ## Functions
 
-### buildEffectData()
+### [buildEffectData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L93)
 
 ```ts
 function buildEffectData(effectData: object, options?: CatEffectData): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L70)
-
-Attach CAT data to an effect before creation.
+Add CAT flags to effect data before creation, in place. An `origin` already on the data is also written to
+`system.origin` with [setOrigin](../wiki/dataUtils#setorigin). With the system's metric setting on, movement and sense changes in feet are
+converted to meters.
 
 #### Parameters
 
@@ -291,23 +269,25 @@ Attach CAT data to an effect before creation.
 | `effectData` | `object` | Effect data to build on, which is mutated and returned. |
 | `options?` | [`CatEffectData`](../wiki/dataUtils#cateffectdata) | CAT effect settings to apply. |
 
-#### Returns
+**Returns:** `object`. The same effect data.
 
-`object`
+#### Example
 
-Modified effectData.
+```ts
+dataUtils.buildEffectData(effectData, {rules: '2024', specialDuration: ['turnStart'], parentEntity: concentrationEffect});
+```
 
 ***
 
-### convertItemToMetric()
+### [convertItemToMetric()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L203)
 
 ```ts
 function convertItemToMetric(itemData: object): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:176](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L176)
-
-Convert an item's ranges, reach, areas and effect lengths to meters when the metric setting is on.
+Convert item data from feet to meters when the system's metric setting is on. Covers the item's range, reach and
+area, each activity's range and area, and movement and sense changes on its effects. Only fields in feet with plain
+numbers are converted, and data already flagged as converted is skipped.
 
 #### Parameters
 
@@ -315,21 +295,24 @@ Convert an item's ranges, reach, areas and effect lengths to meters when the met
 | ------ | ------ | ------ |
 | `itemData` | `object` | Item data, changed in place. |
 
-#### Returns
+**Returns:** `object`. The same item data.
 
-`object`
+#### Example
+
+```ts
+const itemData = dataUtils.convertItemToMetric(item.toObject());
+```
 
 ***
 
-### convertToItemUnits()
+### [convertToItemUnits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L225)
 
 ```ts
 function convertToItemUnits(effectData: object, item: Item5e): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L195)
-
-Convert an enchantment's range changes from feet to the enchanted item's range units.
+Convert an enchantment's range and reach changes from feet to the enchanted item's range units. Other effect types,
+and items using feet or units that aren't lengths, are left alone.
 
 #### Parameters
 
@@ -338,19 +321,21 @@ Convert an enchantment's range changes from feet to the enchanted item's range u
 | `effectData` | `object` | Effect data, changed in place. |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item being enchanted. |
 
-#### Returns
+**Returns:** `object`. The same effect data.
 
-`object`
+#### Example
+
+```ts
+dataUtils.convertToItemUnits(enchantmentData, weapon);
+```
 
 ***
 
-### formulaField()
+### [formulaField()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L344)
 
 ```ts
 function formulaField(options?: object): FormulaField;
 ```
-
-Defined in: [utilities/dataUtils.mjs:301](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L301)
 
 Create the system's formula field.
 
@@ -360,49 +345,59 @@ Create the system's formula field.
 | ------ | ------ | ------ |
 | `options?` | `object` | Field options. |
 
-#### Returns
+**Returns:** [`FormulaField`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/fields/formula-field.mjs)
 
-[`FormulaField`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/fields/formula-field.mjs)
+#### Example
+
+```ts
+const field = dataUtils.formulaField({deterministic: true});
+```
 
 ***
 
-### getFormulaData()
+### [getFormulaData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L287)
 
 ```ts
 function getFormulaData(options?: object): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:246](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L246)
-
-Fetch information for evaluating roll formulas.
-Type `cat.logFormulaData = true` in the console to view the collected data whenever this helper is called.
+Build roll data for evaluating formulas, from midi-qol's condition data. An active effect adds itself under
+`@effect`, with its origin's roll data under `@effect.source` and its cast data under `@effect.castData`. Set
+`cat.logFormulaData = true` in the console to log the data on every call.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `options?` | \{ `document?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); `target?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); `workflow?`: `Workflow`; \} | Data sources. |
-| `options.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document supplying roll data. |
+| `options.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Active effect, activity, item, actor or token supplying roll data. |
 | `options.target?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Adds target data. |
 | `options.workflow?` | `Workflow` | Adds workflow data. |
 
-#### Returns
+**Returns:** `object`
 
-`object`
+#### Example
+
+```ts
+const total = new Roll('1d6 + @mod', dataUtils.getFormulaData({document: activity, workflow})).evaluateSync().total;
+```
 
 ***
 
-### setIdentifier()
+### [setIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L30)
 
 ```ts
-function setIdentifier(documentData: 
+function setIdentifier(
+   documentData: 
   | object
-  | Document, identifier: string): void;
+  | Document, 
+   identifier: string, 
+   options?: object
+): void;
 ```
 
-Defined in: [utilities/dataUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L20)
-
-Set document identifier in the correct location. Does not perform updates.
+Write an identifier onto document data, in place, where [documentUtils.getIdentifier](../wiki/documentUtils#getidentifier) reads it:
+`system.identifier` for an item, `identifier` for an activity, `flags.cat.identifier` otherwise. Nothing is saved.
 
 #### Parameters
 
@@ -410,22 +405,27 @@ Set document identifier in the correct location. Does not perform updates.
 | ------ | ------ | ------ |
 | `documentData` | \| `object` \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document or document data to write the identifier onto. |
 | `identifier` | `string` | Identifier macros will look this document up by. |
+| `options?` | \{ `documentType?`: `string`; \} | Additional options. |
+| `options.documentType?` | `string` | Document type of the data, such as `Item` or `Activity`. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+dataUtils.setIdentifier(effectData, 'hexed');
+```
 
 ***
 
-### setOrigin()
+### [setOrigin()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L240)
 
 ```ts
 function setOrigin(effectData: object, origin: string | object): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:207](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L207)
-
-Point effect data at its origin, writing dnd5e's `system.origin` to match and replacing any copied from another effect.
+Point effect data at its origin. Writes the system's `system.origin` to match, replacing any copied from another
+effect. Conditions only get `origin`.
 
 #### Parameters
 
@@ -434,25 +434,30 @@ Point effect data at its origin, writing dnd5e's `system.origin` to match and re
 | `effectData` | `object` | Effect data to write into, which is mutated. |
 | `origin` | `string` \| `object` | The activity, item, effect or actor the effect comes from, or its uuid. |
 
-#### Returns
+**Returns:** `object`. The same effect data.
 
-`object`
+#### Example
 
-The same effect data.
+```ts
+dataUtils.setOrigin(effectData, workflow.activity);
+```
 
 ***
 
-### setRules()
+### [setRules()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L17)
 
 ```ts
-function setRules(documentData: 
+function setRules(
+   documentData: 
   | object
-  | Document, rules: "2014" | "2024"): void;
+  | Document, 
+   rules: "2014" | "2024", 
+   options?: object
+): void;
 ```
 
-Defined in: [utilities/dataUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L12)
-
-Set document rules in the correct location. Does not perform updates.
+Write a rules edition onto document data, in place, where [documentUtils.getRules](../wiki/documentUtils#getrules) reads it:
+`system.source.rules` for an item, `flags.cat.automation.rules` otherwise. Nothing is saved.
 
 #### Parameters
 
@@ -460,44 +465,52 @@ Set document rules in the correct location. Does not perform updates.
 | ------ | ------ | ------ |
 | `documentData` | \| `object` \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document or document data to write the rules onto. |
 | `rules` | `"2014"` \| `"2024"` | Rules edition to set. |
+| `options?` | \{ `documentType?`: `string`; \} | Additional options. |
+| `options.documentType?` | `string` | Document type of the data, such as `Item`. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+dataUtils.setRules(effectData, '2024');
+```
 
 ***
 
-### toArray()
+### [toArray()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L264)
 
 ```ts
 function toArray(data: any): any[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L227)
-
-Coerce a value into an array. Splits comma-separated strings and unwraps any iterable.
+Coerce a value into an array. Comma-separated strings are split and trimmed, and any other iterable is spread. Arrays
+are returned as they are, and `null` or undefined become an empty array.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `data` | `any` | Value to wrap. Arrays are returned as they are. |
+| `data` | `any` | Value to wrap. |
 
-#### Returns
+**Returns:** `any`[]
 
-`any`[]
+#### Example
+
+```ts
+dataUtils.toArray('fire, cold'); // ['fire', 'cold']
+dataUtils.toArray(undefined); // []
+```
 
 ***
 
-### validateFormula()
+### [validateFormula()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dataUtils.mjs#L355)
 
 ```ts
 function validateFormula(field: DataField, value: string): boolean;
 ```
 
-Defined in: [utilities/dataUtils.mjs:310](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L310)
-
-Validate a value against a formula field, notifying when it does not parse.
+Validate a value against a formula field. An invalid formula shows an error notification.
 
 #### Parameters
 
@@ -506,8 +519,10 @@ Validate a value against a formula field, notifying when it does not parse.
 | `field` | [`DataField`](https://foundryvtt.com/api/v14/classes/foundry.data.fields.DataField.html) | Field to validate against. Non-formula fields always pass. |
 | `value` | `string` | Formula to check. |
 
-#### Returns
+**Returns:** `boolean`. Whether the value is valid.
 
-`boolean`
+#### Example
 
-Whether the value is valid.
+```ts
+if (!dataUtils.validateFormula(field, formula)) return;
+```

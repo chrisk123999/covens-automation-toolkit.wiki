@@ -2,34 +2,38 @@
 
 # itemUtils
 
-Item lookups, creation, activities and descriptions.
+Item lookups, creation, enchantments, hidden activities and CAT description blocks. Ranges come back in feet.
 
 ## Functions
 
-### addDamageBonus()
+### [addDamageBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L516)
 
 ```ts
 function addDamageBonus(itemData: object, bonus: string | number): void;
 ```
 
-Defined in: [utilities/itemUtils.mjs:436](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L436)
-
-Append a bonus to the first damage part of every activity in this item's data, in place.
+Add a bonus to the first damage part of every activity in item data. Modifies `itemData` in place and does not update
+any document.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `itemData` | `object` | Item source data to modify. |
-| `bonus` | `string` \| `number` | Formula appended to each part. |
+| `itemData` | `object` | Item source data, such as from `item.toObject()`. |
+| `bonus` | `string` \| `number` | Formula added to each part's existing bonus. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+const itemData = item.toObject();
+itemUtils.addDamageBonus(itemData, '1d6');
+```
 
 ***
 
-### attachCastActivity()
+### [attachCastActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L538)
 
 ```ts
 function attachCastActivity(
@@ -43,9 +47,8 @@ function attachCastActivity(
 | undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:454](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L454)
-
-Add a copy of a cast activity to an item, casting a chosen spell, removed when its parent effect is deleted.
+Add a copy of a cast activity to an item, set to cast a chosen spell, then update the item. The copy gets a new id
+and no spent uses, is visible, and is removed when `parent` is deleted.
 
 #### Parameters
 
@@ -59,47 +62,51 @@ Add a copy of a cast activity to an item, casting a chosen spell, removed when i
 | `options.caster?` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor whose spell attack bonus and save DC the spell uses. |
 | `options.updates?` | `object` | Merged into the copied activity data. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| `undefined`\>. The new activity.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
-  \| `undefined`\>
+#### Example
+
+```ts
+const activityData = itemUtils.getActivityByIdentifier(item, 'cast').toObject();
+await itemUtils.attachCastActivity(item, activityData, spell, effect, {caster: actor});
+```
 
 ***
 
-### canCast()
+### [canCast()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L453)
 
 ```ts
 function canCast(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:383](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L383)
-
-Whether this spell could be cast right now, accounting for preparation, casting method and anything its linked activity would consume.
+Whether the owner could cast a spell right now. Checks preparation, limited uses and an available spell slot of the
+spell's level or higher. Spells cast through a linked activity count as innate and check the item uses, activity uses
+and materials that activity consumes instead.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Spell to check. |
 
-#### Returns
+**Returns:** `boolean`. False for anything that isn't a spell on an actor.
 
-`boolean`
+#### Example
 
-False for anything that is not a spell.
+```ts
+const castable = actor.items.filter(item => itemUtils.canCast(item));
+```
 
 ***
 
-### canUseMastery()
+### [canUseMastery()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L583)
 
 ```ts
 function canUseMastery(item: Item5e, mastery?: string): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:492](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L492)
-
-Whether a weapon's wielder can use a mastery with it. Characters need it among the weapon's mastery options.
+Whether a weapon's owner can use a mastery with it. Requires a weapon on an actor with mastery enabled. Characters
+need the mastery among the weapon's mastery options, and other actors need it to be the weapon's mastery.
 
 #### Parameters
 
@@ -108,13 +115,17 @@ Whether a weapon's wielder can use a mastery with it. Characters need it among t
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | `undefined` | Weapon to check. |
 | `mastery?` | `string` | `item.system.mastery` | Mastery key. Defaults to the weapon's mastery. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!itemUtils.canUseMastery(workflow.item, 'topple')) return;
+```
 
 ***
 
-### createItems()
+### [createItems()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L129)
 
 ```ts
 function createItems(
@@ -124,27 +135,29 @@ function createItems(
 ): Promise<Item[]>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L104)
-
-Create items on an actor, optionally favoriting them and tying their lifetime to a parent document.
+Create items on an actor through [documentUtils.createEmbeddedDocuments](../wiki/documentUtils#createembeddeddocuments).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the items belong to. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to receive the items. |
 | `itemDatas` | `object`[] | Item data to create. |
 | `options?` | \{ `favorite?`: `boolean`; `parentEntity?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); \} | Additional options. |
-| `options.favorite?` | `boolean` | Add the created items to the actor's favorites. |
+| `options.favorite?` | `boolean` | Add the created items to the actor's favorites. Defaults to false. |
 | `options.parentEntity?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Delete the created items when this document is deleted. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]\>
+#### Example
+
+```ts
+const [created] = await itemUtils.createItems(actor, [itemData], {favorite: true, parentEntity: effect});
+```
 
 ***
 
-### deleteWorldItemsByFlag()
+### [deleteWorldItemsByFlag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L162)
 
 ```ts
 function deleteWorldItemsByFlag(
@@ -154,9 +167,8 @@ function deleteWorldItemsByFlag(
 ): Promise<string[]>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:131](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L131)
-
-Delete every item in the world whose flag matches a value, delegating to a GM when the user is not one.
+Delete every item found by [getWorldItemsByFlag](../wiki/itemUtils#getworlditemsbyflag). Non-GM users route the deletion through a GM query that waits
+up to 30 seconds.
 
 #### Parameters
 
@@ -166,15 +178,17 @@ Delete every item in the world whose flag matches a value, delegating to a GM wh
 | `key` | `string` | Dot-separated flag path inside the scope. |
 | `value` | `any` | Value the flag must equal. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>. Uuids of the deleted items. Empty when the GM query fails.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
+#### Example
 
-Uuids of the deleted items.
+```ts
+await itemUtils.deleteWorldItemsByFlag('cat', 'sourceUuid', item.uuid);
+```
 
 ***
 
-### enchantItem()
+### [enchantItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L90)
 
 ```ts
 function enchantItem(
@@ -186,32 +200,35 @@ function enchantItem(
 | undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L68)
-
-Apply an enchantment to an item. The effect data must carry an origin.
+Create an enchantment on an item through [effectUtils.createEffects](../wiki/effectUtils#createeffects). `effectData` is modified in place into an
+applied enchantment, with `transfer` on and `disabled` off. Logs an error and creates nothing when `effectData` has
+no `origin`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item on which to apply effects. |
-| `effectData` | `object` | Coerced to an applied enchantment (`transfer` on, `disabled` off). |
-| `options?` | \{ `effectOptions?`: `object`; `effects?`: `object`[]; `favoriteItems?`: `boolean`; `forceGM?`: `boolean`; `items?`: `object`[]; \} | Additional options. |
-| `options.effectOptions?` | `object` | Passed to the creation when it goes through a GM. |
-| `options.effects?` | `object`[] | Data for additional effects created on the actor, dependent on the enchantment. |
-| `options.favoriteItems?` | `boolean` | Add created `items` to favorites on the character sheet. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to enchant. |
+| `effectData` | `object` | Enchantment effect data. Must have an `origin`. |
+| `options?` | \{ `effectOptions?`: `object`; `effects?`: (`string` \| `object`)[]; `favoriteItems?`: `boolean`; `forceGM?`: `boolean`; `items?`: (`string` \| `object`)[]; \} | Additional options. |
+| `options.effectOptions?` | `object` | Passed to the enchantment's creation. |
+| `options.effects?` | (`string` \| `object`)[] | Rider effects. Objects are created on `item` and deleted with the enchantment. Strings are stored as dnd5e enchantment effect riders. |
+| `options.favoriteItems?` | `boolean` | Add created rider items to the actor's favorites. |
 | `options.forceGM?` | `boolean` | Create through a GM even when the user has permission. |
-| `options.items?` | `object`[] | Data for additional items created on the actor, dependent on the enchantment. |
+| `options.items?` | (`string` \| `object`)[] | Rider items. Objects are created on the item's actor and deleted with the enchantment. Strings are stored as dnd5e enchantment item riders. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) \| `undefined`\>. The enchantment, or undefined when nothing was created.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
-  \| `undefined`\>
+#### Example
+
+```ts
+const effectData = {name: item.name, img: item.img, origin: item.uuid, system: {changes: [{key: 'name', type: 'override', value: 'Flaming Sword'}]}};
+await itemUtils.enchantItem(weapon, effectData);
+```
 
 ***
 
-### getActivityByIdentifier()
+### [getActivityByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L49)
 
 ```ts
 function getActivityByIdentifier(item: Item5e, identifier: string): 
@@ -219,10 +236,8 @@ function getActivityByIdentifier(item: Item5e, identifier: string):
   | undefined;
 ```
 
-Defined in: [utilities/itemUtils.mjs:40](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L40)
-
-Find one of this item's activities by its identifier, which midi derives from
-`midiProperties.identifier`, falling back to a slug of the activity name.
+Find one of an item's activities by its identifier. Midi-qol reads the identifier from `midiProperties.identifier`,
+falling back to a slug of the activity name.
 
 #### Parameters
 
@@ -231,46 +246,53 @@ Find one of this item's activities by its identifier, which midi derives from
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 | `identifier` | `string` | Activity identifier to match. |
 
-#### Returns
+**Returns:** [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| `undefined`
 
-  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
-  \| `undefined`
+#### Example
+
+```ts
+const activity = itemUtils.getActivityByIdentifier(item, 'dismiss');
+```
 
 ***
 
-### getAdvancementSourceItem()
+### [getAdvancementSourceItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L317)
 
 ```ts
 function getAdvancementSourceItem(item: Item5e, options?: object): any;
 ```
 
-Defined in: [utilities/itemUtils.mjs:266](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L266)
-
-Fetch the class, race, feat, etc. that granted an item. Works on actor items only.
+Get the item on the same actor that granted this one, found from [getAdvancementSourceKey](../wiki/itemUtils#getadvancementsourcekey). A subclass source
+returns its class unless `subclass` is true.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
-| `options?` | \{ `subclass?`: `boolean`; \} | Passed through to dnd5e's advancement lookup. |
-| `options.subclass?` | `boolean` | If true and the advancement source resolves to a subclass, return the base class instead. Default false. |
+| `options?` | \{ `subclass?`: `boolean`; \} | Additional options. |
+| `options.subclass?` | `boolean` | Return a subclass source as the subclass rather than its class. Defaults to false. |
 
-#### Returns
+**Returns:** `any`. Undefined for items not on an actor or with no source found.
 
-`any`
+#### Example
+
+```ts
+const classItem = itemUtils.getAdvancementSourceItem(item);
+const subclassItem = itemUtils.getAdvancementSourceItem(item, {subclass: true});
+```
 
 ***
 
-### getAdvancementSourceKey()
+### [getAdvancementSourceKey()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L299)
 
 ```ts
 function getAdvancementSourceKey(item: Item5e): string | undefined;
 ```
 
-Defined in: [utilities/itemUtils.mjs:253](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L253)
-
-Fetch a key representing the class, race, feat, etc. that granted an item ('type:identifier').
+Get a `type:identifier` key for the item that granted this one, such as `class:wizard`. Reads `system.sourceItem`
+first, then the root of the item's advancement origin. Items not on an actor return their
+`flags.cat.automation.sourceType` instead.
 
 #### Parameters
 
@@ -278,43 +300,47 @@ Fetch a key representing the class, race, feat, etc. that granted an item ('type
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
+**Returns:** `string` \| `undefined`. Undefined when no source is found.
 
-`string` \| `undefined`
+#### Example
+
+```ts
+if (itemUtils.getAdvancementSourceKey(item) !== 'class:wizard') return;
+```
 
 ***
 
-### getBaseWeaponLabel()
+### [getBaseWeaponLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L561)
 
 ```ts
 function getBaseWeaponLabel(key: string): string | undefined;
 ```
 
-Defined in: [utilities/itemUtils.mjs:475](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L475)
-
-Label of a system base weapon.
+Get the label of a system base weapon.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `key` | `string` | Base weapon key, such as 'longsword'. |
+| `key` | `string` | Base weapon key, such as `longsword`. |
 
-#### Returns
+**Returns:** `string` \| `undefined`. Undefined for unknown keys.
 
-`string` \| `undefined`
+#### Example
+
+```ts
+const label = itemUtils.getBaseWeaponLabel(item.system.type.baseItem);
+```
 
 ***
 
-### getDependencies()
+### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L438)
 
 ```ts
 function getDependencies(item: Item5e): Set<string>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:372](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L372)
-
-Collect the ids every activity on this item depends on.
+Collect the dependency ids of every activity on an item from [activityUtils.getDependencies](../wiki/activityUtils#getdependencies).
 
 #### Parameters
 
@@ -322,21 +348,18 @@ Collect the ids every activity on this item depends on.
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
-
-[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
+**Returns:** [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>. Empty for items without activities.
 
 ***
 
-### getEquipmentState()
+### [getEquipmentState()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L339)
 
 ```ts
 function getEquipmentState(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L285)
-
-Whether this item is currently active: equipped, attuned when attunement is required, and with its magic available when it is magical.
+Whether an item is in effect. It must be equipped, attuned when attunement is required, and have its magic available
+when it has the magical property.
 
 #### Parameters
 
@@ -344,23 +367,24 @@ Whether this item is currently active: equipped, attuned when attunement is requ
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
+**Returns:** `boolean`. True for item types that can't be equipped.
 
-`boolean`
+#### Example
 
-True for items that cannot be equipped at all.
+```ts
+if (!itemUtils.getEquipmentState(item)) return;
+```
 
 ***
 
-### getItemDamageTypes()
+### [getItemDamageTypes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L354)
 
 ```ts
 function getItemDamageTypes(item: Item5e): Set<string>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:297](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L297)
-
-Get every damage type an item can deal across its attack, damage and save activities, including flavor-declared types.
+Get every damage type in the damage parts of an item's attack, damage and save activities. Includes types written as
+roll flavor in a formula, such as `1d6[fire]`.
 
 #### Parameters
 
@@ -368,43 +392,48 @@ Get every damage type an item can deal across its attack, damage and save activi
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
+**Returns:** [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>. Empty for items without activities.
 
-[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
+#### Example
+
+```ts
+if (itemUtils.getItemDamageTypes(item).has('fire')) return;
+```
 
 ***
 
-### getMasteryLabel()
+### [getMasteryLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L571)
 
 ```ts
 function getMasteryLabel(mastery: string): string;
 ```
 
-Defined in: [utilities/itemUtils.mjs:483](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L483)
-
-Localized label of a weapon mastery.
+Get the localized label of a weapon mastery.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `mastery` | `string` | Mastery key. |
+| `mastery` | `string` | Mastery key, such as `topple`. |
 
-#### Returns
+**Returns:** `string`. The key itself for unknown masteries.
 
-`string`
+#### Example
+
+```ts
+const label = itemUtils.getMasteryLabel(item.system.mastery);
+```
 
 ***
 
-### getRange()
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L597)
 
 ```ts
 function getRange(item: Item5e): object;
 ```
 
-Defined in: [utilities/itemUtils.mjs:502](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L502)
-
-Get the item's range, long range and reach in feet.
+Get an item's range, long range and reach in feet, converted from the item's range units with
+[distanceUtils.lengthToFeet](../wiki/distanceUtils#lengthtofeet).
 
 #### Parameters
 
@@ -412,9 +441,7 @@ Get the item's range, long range and reach in feet.
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
-
-`object`
+**Returns:** `object`. Each is undefined when empty or when the units aren't a length, such as `touch` or `self`.
 
 ##### long
 
@@ -434,17 +461,22 @@ reach: number | undefined;
 value: number | undefined;
 ```
 
+#### Example
+
+```ts
+const {value, long} = itemUtils.getRange(item);
+```
+
 ***
 
-### getSaveDC()
+### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L19)
 
 ```ts
 function getSaveDC(item: Item5e): number;
 ```
 
-Defined in: [utilities/itemUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L16)
-
-Returns the DC of the first Save activity on an item, otherwise the save DC of the appropriate ability on the item, otherwise 10
+Get an item's save DC. Uses the DC of its first save activity, then the owner's DC for the item's ability, then the
+owner's spell save DC, then `10`.
 
 #### Parameters
 
@@ -452,21 +484,24 @@ Returns the DC of the first Save activity on an item, otherwise the save DC of t
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
+**Returns:** `number`
 
-`number`
+#### Example
+
+```ts
+const dc = itemUtils.getSaveDC(item);
+```
 
 ***
 
-### getSavedCastData()
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L32)
 
 ```ts
 function getSavedCastData(item: Item5e): object;
 ```
 
-Defined in: [utilities/itemUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L25)
-
-Get the cast data stashed on this item, with its current save DC.
+Read the cast data CAT stored in the item's `flags.cat.castData`, with the item's current save DC from
+[getSaveDC](../wiki/itemUtils#getsavedc).
 
 #### Parameters
 
@@ -474,11 +509,7 @@ Get the cast data stashed on this item, with its current save DC.
 | ------ | ------ | ------ |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
 
-#### Returns
-
-`object`
-
-Levels are -1 when nothing is stashed.
+**Returns:** `object`. Levels are `-1` when nothing is stored.
 
 ##### baseLevel
 
@@ -504,31 +535,41 @@ saveDC: number;
 school: string | undefined;
 ```
 
-***
-
-### getSpellAttackBonus()
+#### Example
 
 ```ts
-function getSpellAttackBonus(item: Item5e): number;
+const {castLevel, saveDC} = itemUtils.getSavedCastData(item);
 ```
 
-Defined in: [utilities/itemUtils.mjs:422](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L422)
+***
 
-The spell attack bonus this item's owner rolls with, including their ranged spell attack bonus.
+### [getSpellAttackBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L496)
+
+```ts
+function getSpellAttackBonus(item: Item5e): number | undefined;
+```
+
+Get the spell attack bonus the item's owner rolls with: proficiency, the ability modifier and attack bonuses. Uses
+the item's ability, then the actor's spellcasting ability, then Intelligence. Adds the melee spell attack bonus when
+the item's first attack is a melee attack, otherwise the ranged one. Undefined for an item without an actor.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item on an actor. |
 
-#### Returns
+**Returns:** `number` \| `undefined`
 
-`number`
+#### Example
+
+```ts
+const attackBonus = itemUtils.getSpellAttackBonus(item);
+```
 
 ***
 
-### getWorldItemsByFlag()
+### [getWorldItemsByFlag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L145)
 
 ```ts
 function getWorldItemsByFlag(
@@ -538,9 +579,8 @@ function getWorldItemsByFlag(
 ): Item5e[];
 ```
 
-Defined in: [utilities/itemUtils.mjs:117](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L117)
-
-Every item stored in the world whose flag matches a value: sidebar items, actor items and items on unlinked token deltas.
+Find every item in the world whose flag strictly equals a value. Searches sidebar items, items on world actors and
+items added to unlinked tokens. Compendium items are not searched.
 
 #### Parameters
 
@@ -550,21 +590,23 @@ Every item stored in the world whose flag matches a value: sidebar items, actor 
 | `key` | `string` | Dot-separated flag path inside the scope. |
 | `value` | `any` | Value the flag must equal. |
 
-#### Returns
+**Returns:** [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)[]
 
-[`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)[]
+#### Example
+
+```ts
+const copies = itemUtils.getWorldItemsByFlag('cat', 'sourceUuid', item.uuid);
+```
 
 ***
 
-### isMagical()
+### [isMagical()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L608)
 
 ```ts
 function isMagical(item?: any): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:511](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L511)
-
-Whether the item counts as magical: a spell or an item with the magical property.
+Whether an item counts as magical: a spell, or an item with the magical property.
 
 #### Parameters
 
@@ -572,134 +614,158 @@ Whether the item counts as magical: a spell or an item with the magical property
 | ------ | ------ | ------ |
 | `item?` | `any` | Item to check. |
 
-#### Returns
+**Returns:** `boolean`. False when `item` is undefined.
 
-`boolean`
+#### Example
+
+```ts
+if (itemUtils.isMagical(workflow.item)) return;
+```
 
 ***
 
-### rehideActivities()
+### [rehideActivities()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L254)
 
 ```ts
 function rehideActivities(
    item: Item5e, 
    identifiers?: string[], 
    options?: object
-): Promise<void>;
+): Promise<
+  | ActiveEffect
+| undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:212](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L212)
-
-Undo [unhideActivities](../wiki/itemUtils#unhideactivities), dropping the whole enchantment once nothing is left revealed.
+Hide activities revealed by [unhideActivities](../wiki/itemUtils#unhideactivities) again. The `catHiddenActivities` enchantment is deleted once
+nothing is left revealed. Calls for the same item run one at a time.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | `undefined` | Item to read from. |
-| `identifiers?` | `string`[] | `[]` | Activity identifiers to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | `undefined` | Item with the revealed activities. |
+| `identifiers?` | `string`[] | `[]` | Activity identifiers to hide. |
 | `options?` | \{ `all?`: `boolean`; `favorite?`: `boolean`; \} | `{}` | Additional options. |
-| `options.all?` | `boolean` | `false` | Re-hide everything, ignoring `identifiers`. |
-| `options.favorite?` | `boolean` | `false` | Also drop the re-hidden activities from the actor's favorites. |
+| `options.all?` | `boolean` | `false` | Delete the enchantment, hiding everything and ignoring `identifiers`. Defaults to false. |
+| `options.favorite?` | `boolean` | `false` | Also remove the hidden activities from the actor's favorites. Ignored with `all`. Defaults to false. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) \| `undefined`\>. The remaining enchantment, or undefined when it was deleted or never
+                                            existed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await itemUtils.rehideActivities(item, ['dismiss'], {favorite: true});
+```
 
 ***
 
-### resolveDescriptionEnrichers()
+### [resolveDescriptionEnrichers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L384)
 
 ```ts
 function resolveDescriptionEnrichers(html: string, item: Item5e): string;
 ```
 
-Defined in: [utilities/itemUtils.mjs:321](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L321)
-
-Bake an item's damage and save data into bare enrichers so a kept description still resolves after its activities are replaced.
+Fill bare `[[/damage]]` and `[[/save]]` enrichers in description HTML with the item's damage parts and save ability
+and DC. A kept description then still resolves after the item's activities are replaced. Uses the first activity with
+damage parts and the first with a save ability.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `html` | `string` | Description html to work on. |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item the description currently belongs to. |
+| `html` | `string` | Description HTML. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item the description belongs to. |
 
-#### Returns
+**Returns:** `string`. The updated HTML. Does not update any document.
 
-`string`
+#### Example
+
+```ts
+const description = itemUtils.resolveDescriptionEnrichers(item.system.description.value, item);
+```
 
 ***
 
-### setDescriptionBlock()
+### [setDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L418)
 
 ```ts
 function setDescriptionBlock(item: Item5e, content: string): Promise<void>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:352](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L352)
-
-Replace CAT's generated description block on an item, skipping the update when nothing changed.
+Replace CAT's generated `cat-description` block at the end of an item's description, then update the item. Skips the
+update when nothing changed.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
-| `content` | `string` | Empty removes the block. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to update. |
+| `content` | `string` | HTML for the block. Empty removes the block. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await itemUtils.setDescriptionBlock(item, '<p>Automated by CAT.</p>');
+```
 
 ***
 
-### stripDescriptionBlock()
+### [stripDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L367)
 
 ```ts
 function stripDescriptionBlock(html: string): string;
 ```
 
-Defined in: [utilities/itemUtils.mjs:308](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L308)
-
-Remove CAT's generated description block from an item description.
+Remove CAT's generated `cat-description` blocks from description HTML. Does not update any document.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `html` | `string` | Description html to work on. |
+| `html` | `string` | Description HTML. |
 
-#### Returns
+**Returns:** `string`. The HTML without the blocks, or `html` unchanged when it has none.
 
-`string`
+#### Example
+
+```ts
+const description = itemUtils.stripDescriptionBlock(item.system.description.value);
+```
 
 ***
 
-### syntheticItem()
+### [syntheticItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L63)
 
 ```ts
 function syntheticItem(itemData: object, actor: Actor): Item5e;
 ```
 
-Defined in: [utilities/itemUtils.mjs:49](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L49)
-
-Build a prepared, unsaved item owned by an actor, for handing a modified copy to a workflow.
+Build an unsaved item owned by an actor, with its data prepared and active effects applied. Nothing is created in the
+world.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `itemData` | `object` | Item data to build an in-memory item from. |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the items belong to. |
+| `itemData` | `object` | Item data to build from. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor that owns the item. |
 
-#### Returns
+**Returns:** [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)
 
-[`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)
+#### Example
+
+```ts
+const itemData = item.toObject();
+itemData.system.damage.base.number = 2;
+const modifiedItem = itemUtils.syntheticItem(itemData, actor);
+```
 
 ***
 
-### unhideActivities()
+### [unhideActivities()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/itemUtils.mjs#L185)
 
 ```ts
 function unhideActivities(
@@ -711,24 +777,24 @@ function unhideActivities(
 | undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L149)
-
-Reveal activities hidden by `flags.cat.hidden`, through a `catHiddenActivities` enchantment on the item.
+Reveal activities hidden by `flags.cat.hidden`. The overrides live on one `catHiddenActivities` enchantment on the
+item, created through [enchantItem](../wiki/itemUtils#enchantitem) or updated when it exists. Calls for the same item run one at a time.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to read from. |
-| `identifiers` | `string`[] | Activity identifiers to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item with the hidden activities. |
+| `identifiers` | `string`[] | Activity identifiers to reveal. Unknown ones are skipped. |
 | `options?` | \{ `favorite?`: `boolean`; `ids?`: `boolean`; \} | Additional options. |
-| `options.favorite?` | `boolean` | Also add the revealed activities to the actor's favorites. |
-| `options.ids?` | `boolean` | Treat `identifiers` as activity ids rather than identifiers. |
+| `options.favorite?` | `boolean` | Also add the revealed activities to the actor's favorites. Defaults to false. |
+| `options.ids?` | `boolean` | Treat `identifiers` as activity ids. Defaults to false. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) \| `undefined`\>. The enchantment holding the overrides, or undefined when no activity
+                                            matched.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
-  \| `undefined`\>
+#### Example
 
-The enchantment holding the overrides.
+```ts
+await itemUtils.unhideActivities(item, ['dismiss'], {favorite: true});
+```

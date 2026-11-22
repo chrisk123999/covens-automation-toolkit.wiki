@@ -2,11 +2,11 @@
 
 # tokenUtils
 
-Token distance, vision, movement and grapples.
+Token measurement, vision, light, forced movement and grapples. Distances in and out of these functions are in feet.
 
 ## Type Aliases
 
-### MovementAction
+### [MovementAction](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L10)
 
 ```ts
 type MovementAction = 
@@ -22,8 +22,6 @@ type MovementAction =
   | "walk";
 ```
 
-Defined in: [utilities/tokenUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L10)
-
 #### Type Parameters
 
 | Type Parameter |
@@ -31,38 +29,42 @@ Defined in: [utilities/tokenUtils.mjs:10](https://github.com/chrisk123999/covens
 
 ## Functions
 
-### aimDestination()
+### [aimDestination()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L366)
 
 ```ts
 function aimDestination(token: TokenDocument, options?: object): Promise<object | undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:312](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L312)
-
-Aim a destination, offering other levels with a floor in range.
+Prompt the current user with a crosshair to pick a destination for a token. When floors on other levels are in range,
+a dialog first asks which level to aim on and the canvas switches to it. The view returns to the starting level
+afterward.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token the range is measured from. |
-| `options?` | \{ `allowedPoints?`: `object`[]; `centerpoint?`: `object`; `crosshairsConfig?`: `object`; `ignoreWalls?`: `boolean`; `range?`: `number`; `requireSight?`: `boolean`; \} | Additional options. |
-| `options.allowedPoints?` | `object`[] | Only allow these token centers, highlighted while aiming. |
-| `options.centerpoint?` | `object` | Measure from here instead of the token's center. |
-| `options.crosshairsConfig?` | `object` | Crosshair config. |
-| `options.ignoreWalls?` | `boolean` | Allow spaces that walls block from the token. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being moved. |
+| `options?` | \{ `allowedPoints?`: [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html)[]; `centerpoint?`: [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html); `crosshairsConfig?`: `object`; `ignoreWalls?`: `boolean`; `range?`: `number`; `requireSight?`: `boolean`; \} | Additional options. |
+| `options.allowedPoints?` | [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html)[] | Only allow these token centers, highlighted while aiming. |
+| `options.centerpoint?` | [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html) | Measure the crosshair range from here instead of the token's center. |
+| `options.crosshairsConfig?` | `object` | Passed to [crosshairUtils.aimCrosshair](../wiki/crosshairUtils#aimcrosshair). |
+| `options.ignoreWalls?` | `boolean` | Allow spaces that walls block from the token. Defaults to false. |
 | `options.range?` | `number` | Maximum distance in feet. |
-| `options.requireSight?` | `boolean` | Only allow spaces the token can see. |
+| `options.requireSight?` | `boolean` | Only allow spaces the token can see. Defaults to true. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `undefined`\>. Crosshair result with rounded `x` and `y`, `elevation` and `level`.
+                                                Undefined if cancelled.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `undefined`\>
+#### Example
 
-Crosshair result with `level` and `elevation`; undefined if cancelled.
+```ts
+const destination = await tokenUtils.aimDestination(token, {range: 30});
+if (!destination) return;
+```
 
 ***
 
-### aimDestinationAs()
+### [aimDestinationAs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L419)
 
 ```ts
 function aimDestinationAs(
@@ -72,81 +74,90 @@ function aimDestinationAs(
 ): Promise<object | undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:361](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L361)
-
-Prompt a destination crosshair on another user's client, or locally when the user is the current one.
+Run [aimDestination](../wiki/tokenUtils#aimdestination) on another user's client through a query, or locally when `userId` is empty or the current
+user. The query waits up to five minutes.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `userId?` | `string` | User who aims the crosshair. |
-| `token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | The token being moved. |
-| `options?` | `object` | Options passed to [aimDestination](../wiki/tokenUtils#aimdestination). |
+| `userId?` | `string` | Id of the user who aims the crosshair. |
+| `token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being moved. |
+| `options?` | `object` | Passed to [aimDestination](../wiki/tokenUtils#aimdestination). |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `undefined`\>. Crosshair result, or undefined if cancelled.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `undefined`\>
+#### Example
+
+```ts
+const userId = queryUtils.firstOwner(target, true);
+const destination = await tokenUtils.aimDestinationAs(userId, target, {range: 10});
+```
 
 ***
 
-### canSee()
+### [canSee()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L659)
 
 ```ts
 function canSee(sourceToken: TokenDocument, targetToken: TokenDocument): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:567](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L567)
-
-Whether this token can see the target, by any means.
+Whether a token can see the target, using midi-qol's `canSee`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token acting. |
-| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being acted on. |
+| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token looking. |
+| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being looked at. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!tokenUtils.canSee(token, target)) return;
+```
 
 ***
 
-### canSeePoint()
+### [canSeePoint()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L220)
 
 ```ts
 function canSeePoint(
    token: TokenDocument, 
-   point: object, 
+   point: 
+  | Point
+  | ElevatedPoint, 
    options?: object
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:190](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L190)
-
-Whether a token can see a point.
+Whether a token can see a point through basic sight or light perception. Returns true when the scene has token vision
+off or the token has no sight.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token looking. |
-| `point` | \{ `elevation?`: `number`; `x`: `number`; `y`: `number`; \} | Point being looked at. |
-| `point.elevation?` | `number` | Elevation in feet. |
-| `point.x` | `number` | Canvas x in pixels. |
-| `point.y` | `number` | Canvas y in pixels. |
+| `point` | \| [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html) \| [`ElevatedPoint`](https://foundryvtt.com/api/v14/interfaces/foundry.types.ElevatedPoint.html) | Point being looked at, in canvas pixels. Elevation is optional. |
 | `options?` | \{ `level?`: `string`; `source?`: [`PointVisionSource`](https://foundryvtt.com/api/v14/classes/foundry.canvas.sources.PointVisionSource.html); \} | Additional options. |
 | `options.level?` | `string` | Level id of the point. |
-| `options.source?` | [`PointVisionSource`](https://foundryvtt.com/api/v14/classes/foundry.canvas.sources.PointVisionSource.html) | Vision source to test with. |
+| `options.source?` | [`PointVisionSource`](https://foundryvtt.com/api/v14/classes/foundry.canvas.sources.PointVisionSource.html) | Vision source to test with. Defaults to the token's own, built temporarily when core has none. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+const center = target.getCenterPoint();
+if (!tokenUtils.canSeePoint(token, center, {level: target.level})) return;
+```
 
 ***
 
-### canSense()
+### [canSense()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L684)
 
 ```ts
 function canSense(
@@ -156,25 +167,28 @@ function canSense(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:586](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L586)
-
-Can this token perceive the target through the given detection modes?
+Whether a token can perceive the target through any of the given detection modes, using midi-qol's `canSenseModes`.
+An empty list returns false.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token acting. |
-| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being acted on. |
-| `senseModes?` | `string`[] | Detection mode ids to test, or `['all']` for any. |
+| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token perceiving. |
+| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being perceived. |
+| `senseModes?` | `string`[] | Detection mode ids to test, or `['all']` for any mode. Defaults to `['all']`. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!tokenUtils.canSense(token, target, ['blindsight', 'seeInvisibility'])) return;
+```
 
 ***
 
-### checkCover()
+### [checkCover()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L76)
 
 ```ts
 function checkCover(
@@ -184,9 +198,8 @@ function checkCover(
 ): string | number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L60)
-
-Get the target's cover from the source, taking the greater of its cover condition and its calculated cover.
+Get the target's cover against the source as an AC bonus. Takes the greater of the target's cover status and
+midi-qol's calculated cover. Total cover is `999`.
 
 #### Parameters
 
@@ -195,49 +208,57 @@ Get the target's cover from the source, taking the greater of its cover conditio
 | `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token acting. |
 | `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being acted on. |
 | `options?` | \{ `activity?`: [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs); `displayName?`: `boolean`; \} | Additional options. |
-| `options.activity?` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Used to ignore cover the activity is configured to bypass. |
-| `options.displayName?` | `boolean` | Return a localized label rather than the numeric bonus. |
+| `options.activity?` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Passed to midi-qol so cover the activity ignores is skipped. |
+| `options.displayName?` | `boolean` | Return a localized label rather than the bonus. |
 
-#### Returns
+**Returns:** `string` \| `number`. The bonus, such as `2`, `5` or `999`, or the localized label.
 
-`string` \| `number`
+#### Example
+
+```ts
+const cover = tokenUtils.checkCover(token, target, {activity});
+if (cover >= 999) return;
+```
 
 ***
 
-### displaceToken()
+### [displaceToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L520)
 
 ```ts
 function displaceToken(token: TokenDocument, options?: object): Promise<undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:444](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L444)
-
-Move a token to a chosen position.
+Force a token to a new position, prompting a destination crosshair through [aimDestinationAs](../wiki/tokenUtils#aimdestinationas) when none is
+given. Runs the `displace` movement pass, and a truthy result cancels the move. Walls still block the movement.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | The token document to move. |
-| `options?` | \{ `action?`: [`MovementAction`](../wiki/tokenUtils#movementaction); `animation?`: *typeof* `Animation`; `centerpoint?`: `object`; `destination?`: `Crosshairs`; `elevation?`: `number`; `level?`: `string`; `range?`: `number`; `requireSight?`: `boolean`; `sourceToken?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); `userId?`: `string`; \} | Additional options. |
-| `options.action?` | [`MovementAction`](../wiki/tokenUtils#movementaction) | See `MovementAction`. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to move. |
+| `options?` | \{ `action?`: [`MovementAction`](../wiki/tokenUtils#movementaction); `animation?`: *typeof* `Animation`; `centerpoint?`: [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html); `destination?`: `Crosshairs`; `elevation?`: `number`; `level?`: `string`; `range?`: `number`; `requireSight?`: `boolean`; `sourceToken?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); `userId?`: `string`; \} | Additional options. |
+| `options.action?` | [`MovementAction`](../wiki/tokenUtils#movementaction) | Movement action. Defaults to `catForce`, which does not spend movement. |
 | `options.animation?` | *typeof* `Animation` | Animation data (see `Animations.Animation`). |
-| `options.centerpoint?` | `object` | If `destination` is not provided, the crosshair range will be measured from this point rather than from `token`. |
-| `options.destination?` | `Crosshairs` | Data for crosshair result (see `Crosshairs.prototype.toObject`). A new crosshair is prompted if `destination` is undefined. |
-| `options.elevation?` | `number` | Destination elevation. |
-| `options.level?` | `string` | Destination Level id. |
-| `options.range?` | `number` | Maximum distance in feet. |
-| `options.requireSight?` | `boolean` | Only allow spaces the token can see. |
-| `options.sourceToken?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Origin of the movement. |
-| `options.userId?` | `string` | User who aims the destination crosshair. Defaults to the current user. |
+| `options.centerpoint?` | [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html) | Measure the crosshair range from here instead of from `token`. |
+| `options.destination?` | `Crosshairs` | Crosshair result or top-left point to move to (see `Crosshairs.prototype.toObject`). Skips the crosshair prompt. |
+| `options.elevation?` | `number` | Destination elevation. Defaults to the crosshair's. |
+| `options.level?` | `string` | Destination Level id. Defaults to the crosshair's. |
+| `options.range?` | `number` | Maximum crosshair distance in feet. Defaults to 5. |
+| `options.requireSight?` | `boolean` | Only allow spaces the token can see. Defaults to false. |
+| `options.sourceToken?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token causing the movement. |
+| `options.userId?` | `string` | Id of the user who aims the crosshair. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined`\>
+#### Example
+
+```ts
+await tokenUtils.displaceToken(target, {sourceToken: token, range: 5});
+```
 
 ***
 
-### findNearby()
+### [findNearby()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L141)
 
 ```ts
 function findNearby(
@@ -247,36 +268,38 @@ function findNearby(
 ): TokenDocument[];
 ```
 
-Defined in: [utilities/tokenUtils.mjs:113](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L113)
-
-Find tokens within range of this one, excluding hidden tokens.
+Find tokens with actors within range of a token through midi-qol. Searches the tokens on the viewed canvas, skips
+tokens behind walls and drops hidden tokens. The range is rounded to whole grid spaces on gridded scenes.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to read from. |
-| `range` | `number` | Range in feet, counted in whole grid spaces on gridded scenes. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measured from. |
+| `range` | `number` | Range in feet. |
 | `options?` | \{ `disposition?`: `"all"` \| `"ally"` \| `"neutral"` \| `"enemy"`; `includeIncapacitated?`: `boolean`; `includeToken?`: `boolean`; \} | Additional options. |
-| `options.disposition?` | `"all"` \| `"ally"` \| `"neutral"` \| `"enemy"` | Dispositions relative to the scene, not to `token`. |
-| `options.includeIncapacitated?` | `boolean` | Include tokens that are incapacitated. |
-| `options.includeToken?` | `boolean` | Include `token` itself. |
+| `options.disposition?` | `"all"` \| `"ally"` \| `"neutral"` \| `"enemy"` | Disposition relative to `token`, so `enemy` finds hostile tokens for a friendly `token`. Defaults to `all`. |
+| `options.includeIncapacitated?` | `boolean` | Include incapacitated tokens. Defaults to true. |
+| `options.includeToken?` | `boolean` | Include `token` itself. Defaults to false. |
 
-#### Returns
+**Returns:** [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]
 
-[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]
+#### Example
+
+```ts
+const enemies = tokenUtils.findNearby(token, 30, {disposition: 'enemy', includeIncapacitated: false});
+```
 
 ***
 
-### floorBelow()
+### [floorBelow()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L305)
 
 ```ts
 function floorBelow(token: TokenDocument): object;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:259](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L259)
-
-The floor a token would land on if it fell straight down from its center.
+Find the floor a token would land on if it fell straight down from its center. Falls back to the bottom of the
+scene's lowest level, or `0` on a scene with no levels.
 
 #### Parameters
 
@@ -284,9 +307,8 @@ The floor a token would land on if it fell straight down from its center.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token falling. |
 
-#### Returns
-
-`object`
+**Returns:** `object`. Elevation in scene units and the id of the level the floor belongs
+                                                to.
 
 ##### elevation
 
@@ -300,17 +322,23 @@ elevation: number;
 level: string;
 ```
 
+#### Example
+
+```ts
+const {elevation, level} = tokenUtils.floorBelow(token);
+await token.move([{x: token.x, y: token.y, elevation, level, action: 'displace'}]);
+```
+
 ***
 
-### getCombatData()
+### [getCombatData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L116)
 
 ```ts
 function getCombatData(token: TokenDocument): object;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:93](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L93)
-
-Snapshot this token's combat position, for stamping an effect to a particular turn.
+Snapshot the round and turn of the combat the token is in. Every field but `inCombat` is null when the token has no
+combatant.
 
 #### Parameters
 
@@ -318,9 +346,8 @@ Snapshot this token's combat position, for stamping an effect to a particular tu
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to read from. |
 
-#### Returns
-
-`object`
+**Returns:** `object`. `currentCombatantId` is the combatant whose turn it is, not
+                                                necessarily the token's.
 
 ##### combatId
 
@@ -352,9 +379,15 @@ currentTurn: number | null;
 inCombat: boolean;
 ```
 
+#### Example
+
+```ts
+genericUtils.setProperty(effectData, 'flags.cat.combatData', tokenUtils.getCombatData(token));
+```
+
 ***
 
-### getDistance()
+### [getDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L40)
 
 ```ts
 function getDistance(
@@ -364,37 +397,38 @@ function getDistance(
 ): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L32)
-
-Measure between two tokens, accounting for their size.
+Measure the distance between two tokens in feet through midi-qol, accounting for their size. The result is rounded to
+two decimals.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to read from. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measured from. |
 | `target` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measured to. |
 | `options?` | \{ `checkCover?`: `boolean`; `wallsBlock?`: `boolean`; \} | Additional options. |
-| `options.checkCover?` | `boolean` | Include cover in the measurement. |
-| `options.wallsBlock?` | `boolean` | Return -1 when a wall lies between them. |
+| `options.checkCover?` | `boolean` | Pass cover to midi-qol's measurement. |
+| `options.wallsBlock?` | `boolean` | Return `-1` when a wall lies between them. |
 
-#### Returns
+**Returns:** `number`. Distance in feet, `-1` when walls block, or `Infinity` when the
+                                                 tokens can't be measured, such as on different scenes or levels.
 
-`number`
+#### Example
 
-Feet, -1 when walls block, or Infinity when the tokens can't be measured, such as on different scenes or levels.
+```ts
+const distance = tokenUtils.getDistance(token, target, {wallsBlock: true});
+if (distance < 0 || distance > 30) return;
+```
 
 ***
 
-### getGrappled()
+### [getGrappled()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L725)
 
 ```ts
 function getGrappled(token: TokenDocument): TokenDocument[];
 ```
 
-Defined in: [utilities/tokenUtils.mjs:614](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L614)
-
-Get the tokens this token is currently grappling.
+Get the tokens on the same scene that a token is grappling, read from its `grappleSource` effects.
 
 #### Parameters
 
@@ -402,21 +436,25 @@ Get the tokens this token is currently grappling.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Grappling token. |
 
-#### Returns
+**Returns:** [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]. Empty when the token has no actor or grapples nothing.
 
-[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]
+#### Example
+
+```ts
+const grappled = tokenUtils.getGrappled(token);
+if (!grappled.length) return;
+```
 
 ***
 
-### getLightLevel()
+### [getLightLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L752)
 
 ```ts
 function getLightLevel(token: TokenDocument): "bright" | "dim" | "dark";
 ```
 
-Defined in: [utilities/tokenUtils.mjs:634](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L634)
-
-Get the ambient light level at this token's position.
+Get the light level at a token's center on the viewed canvas. Darkness sources make it dark, global illumination
+within its darkness range makes it bright, and otherwise active light sources decide.
 
 #### Parameters
 
@@ -424,37 +462,41 @@ Get the ambient light level at this token's position.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to read from. |
 
-#### Returns
+**Returns:** `"bright"` \| `"dim"` \| `"dark"`
 
-`"bright"` \| `"dim"` \| `"dark"`
+#### Example
+
+```ts
+if (tokenUtils.getLightLevel(token) === 'bright') return;
+```
 
 ***
 
-### getNonSightModes()
+### [getNonSightModes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L668)
 
 ```ts
 function getNonSightModes(): string[];
 ```
 
-Defined in: [utilities/tokenUtils.mjs:574](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L574)
+List the ids of every configured detection mode whose type is not sight.
 
-Ids of every detection mode that does not rely on sight.
+**Returns:** `string`[]
 
-#### Returns
+#### Example
 
-`string`[]
+```ts
+const sensed = tokenUtils.canSense(token, target, tokenUtils.getNonSightModes());
+```
 
 ***
 
-### getSavedCastData()
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L23)
 
 ```ts
 function getSavedCastData(token: TokenDocument): object | undefined;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L20)
-
-Get the cast data stashed on this token.
+Read the cast data CAT stored in the token's `flags.cat.castData`.
 
 #### Parameters
 
@@ -462,13 +504,18 @@ Get the cast data stashed on this token.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to read from. |
 
-#### Returns
+**Returns:** `object` \| `undefined`. Undefined when nothing is stored.
 
-`object` \| `undefined`
+#### Example
+
+```ts
+const castData = tokenUtils.getSavedCastData(token);
+const castLevel = castData?.castLevel ?? 1;
+```
 
 ***
 
-### grapple()
+### [grapple()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L714)
 
 ```ts
 function grapple(
@@ -478,70 +525,75 @@ function grapple(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:606](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L606)
-
-Run a grapple attempt between two tokens, applying the condition on success.
+Attempt to grapple the target. On success, both tokens get linked grappling and grappled effects that are removed
+together, and the target gets an escape item. Fails with a warning when the target is immune to grappled or, with
+`checkSize`, too large. Runs the `preGrapple` and `postGrapple` grapple passes.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token acting. |
-| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being acted on. |
+| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token grappling. |
+| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being grappled. |
 | `options?` | \{ `activity?`: [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs); `bonus?`: `number`; `checkSize?`: `boolean`; `conditions?`: `string`[]; `contest?`: `boolean`; `flatDC?`: `number`; `rules?`: `"2014"` \| `"2024"`; \} | Additional options. |
-| `options.activity?` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | The initiating activity. Provides effect icons, name, rules, and roll DC. |
-| `options.bonus?` | `number` | Added to `sourceToken`'s skill check total when no DC is given. |
-| `options.checkSize?` | `boolean` | Enforce size limits. |
-| `options.conditions?` | `string`[] | Extra conditions applied with the grapple. |
-| `options.contest?` | `boolean` | Roll dice before applying effects. |
-| `options.flatDC?` | `number` | Escape DC. If undefined, instead uses the DC from the save on `activity`, or prompts `sourceToken` for a skill check. |
-| `options.rules?` | `"2014"` \| `"2024"` | 2014 for skill checks or 2024 for saving throws. If undefined, uses the rules from `activity` or defaults to 2014. |
+| `options.activity?` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | Initiating activity. Provides the effect icon, rules, reach and default DC. |
+| `options.bonus?` | `number` | Added to `sourceToken`'s Athletics total when it sets the DC. |
+| `options.checkSize?` | `boolean` | Enforce the size limit with [grappleShoveSizeCheck](../wiki/tokenUtils#grappleshovesizecheck). Defaults to true. |
+| `options.conditions?` | `string`[] | Extra conditions applied to the target with the grapple. |
+| `options.contest?` | `boolean` | Roll the target's save or check before applying effects. False applies them directly. Defaults to true. |
+| `options.flatDC?` | `number` | Escape DC. Defaults to the save DC on `activity`. Without either, `sourceToken` rolls Athletics to set it. |
+| `options.rules?` | `"2014"` \| `"2024"` | Rules version for the effects and roll. Defaults to the rules of `activity`'s item, or `2014` without an activity. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await tokenUtils.grapple(workflow.token.document, target, {activity: workflow.activity});
+```
 
 ***
 
-### grappleShoveSizeCheck()
+### [grappleShoveSizeCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L741)
 
 ```ts
 function grappleShoveSizeCheck(
    sourceToken: TokenDocument, 
-   targetToken: TokenDocument[], 
+   targetToken: TokenDocument, 
    identifier?: "grapple" | "shove-push" | "shove-prone", 
    warning?: boolean
 ): Promise<boolean>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:626](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L626)
-
-Whether the target is small enough to be grappled or shoved by this token.
+Whether a token can grapple or shove the target. The target must be no more than one size larger, after size bonuses
+from the `sizeCheck` grapple pass. A target immune to grappled or prone fails the matching check.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | `undefined` | Token acting. |
-| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `undefined` | Token being acted on. |
-| `identifier?` | `"grapple"` \| `"shove-push"` \| `"shove-prone"` | `'grapple'` | Used to check condition immunities and change the warning message. |
-| `warning?` | `boolean` | `true` | False hides warnings from a failed size requirement. |
+| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | `undefined` | Token grappling or shoving. |
+| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | `undefined` | Token being grappled or shoved. |
+| `identifier?` | `"grapple"` \| `"shove-push"` \| `"shove-prone"` | `'grapple'` | Picks the condition immunity to check and the warning message. Defaults to `grapple`. |
+| `warning?` | `boolean` | `true` | False hides the warning on failure. Defaults to true. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
+#### Example
+
+```ts
+if (!await tokenUtils.grappleShoveSizeCheck(token, target, 'shove-prone')) return;
+```
 
 ***
 
-### heightAboveFloor()
+### [heightAboveFloor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L327)
 
 ```ts
 function heightAboveFloor(token: TokenDocument): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:279](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L279)
-
-Get the token's height above the floor below it in feet.
+Get a token's height above the floor below it, found with [floorBelow](../wiki/tokenUtils#floorbelow).
 
 #### Parameters
 
@@ -549,13 +601,17 @@ Get the token's height above the floor below it in feet.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to measure. |
 
-#### Returns
+**Returns:** `number`. Height in feet.
 
-`number`
+#### Example
+
+```ts
+const fallDistance = tokenUtils.heightAboveFloor(token);
+```
 
 ***
 
-### isEnemy()
+### [isEnemy()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L101)
 
 ```ts
 function isEnemy(
@@ -565,27 +621,29 @@ function isEnemy(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:83](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L83)
-
-Whether two tokens are hostile to one another.
+Whether two tokens are on opposite sides. Neutral tokens count as friendly, and secret tokens count as hostile.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `source` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token whose disposition is compared. |
-| `target` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measured to. |
+| `source` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | First token. |
+| `target` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Second token. |
 | `options?` | \{ `dispositionA?`: `number`; `dispositionB?`: `number`; \} | Additional options. |
-| `options.dispositionA?` | `number` | Override the source's disposition. |
-| `options.dispositionB?` | `number` | Override the target's disposition. |
+| `options.dispositionA?` | `number` | Use this disposition for `source`. |
+| `options.dispositionB?` | `number` | Use this disposition for `target`. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+const enemies = tokenUtils.findNearby(token, 10).filter(nearby => tokenUtils.isEnemy(token, nearby));
+```
 
 ***
 
-### isWithinDistance()
+### [isWithinDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L59)
 
 ```ts
 function isWithinDistance(
@@ -596,9 +654,9 @@ function isWithinDistance(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:47](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L47)
-
-Whether a target is within a range of this token, counted in whole grid spaces on gridded scenes.
+Whether a target is within a range of a token. Measures with [getDistance](../wiki/tokenUtils#getdistance) and compares with
+[distanceUtils.isWithinRange](../wiki/distanceUtils#iswithinrange), so the range is rounded to whole grid spaces on gridded scenes. Tokens that
+can't be measured are out of range.
 
 #### Parameters
 
@@ -608,83 +666,95 @@ Whether a target is within a range of this token, counted in whole grid spaces o
 | `target` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measured to. |
 | `range` | `number` | Range in feet. |
 | `options?` | \{ `checkCover?`: `boolean`; `wallsBlock?`: `boolean`; \} | Passed to [getDistance](../wiki/tokenUtils#getdistance). |
-| `options.checkCover?` | `boolean` | Include cover in the measurement. |
+| `options.checkCover?` | `boolean` | Pass cover to midi-qol's measurement. |
 | `options.wallsBlock?` | `boolean` | Out of range when a wall lies between them. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!tokenUtils.isWithinDistance(token, target, 5)) return;
+```
 
 ***
 
-### measureMovement()
+### [measureMovement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L788)
 
 ```ts
-function measureMovement(token: TokenDocument, waypoints: object[]): number;
+function measureMovement(token: TokenDocument, waypoints: Point[]): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:665](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L665)
-
-Measure the movement cost of a path for a token in feet.
+Measure the movement cost of a path for a token with core's `measureMovementPath`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token that moves. |
-| `waypoints` | `object`[] | Points along the path. |
+| `waypoints` | [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html)[] | Points along the path, in canvas pixels. |
 
-#### Returns
+**Returns:** `number`. Cost in feet, or `0` when the path can't be measured.
 
-`number`
+#### Example
+
+```ts
+const cost = tokenUtils.measureMovement(token, [{x: token.x, y: token.y}, destination]);
+```
 
 ***
 
-### movementSpent()
+### [movementSpent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L775)
 
 ```ts
 function movementSpent(token: TokenDocument, getRemaining?: boolean): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L654)
-
-Get the movement spent by this token since the start of the current turn in combat.
+Get the movement cost of a token's movement history. Core clears that history at the start of each combat turn.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | `undefined` | Token to check. |
-| `getRemaining?` | `boolean` | `false` | Return spent movement subtracted from max speed. |
+| `getRemaining?` | `boolean` | `false` | Return the actor's highest speed minus the movement spent, never below `0`. Defaults to false. |
 
-#### Returns
+**Returns:** `number`. Distance in feet.
 
-`number`
+#### Example
 
-Feet.
+```ts
+const remaining = tokenUtils.movementSpent(token, true);
+```
 
 ***
 
-### reachableSurfaces()
+### [reachableSurfaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L273)
 
 ```ts
-function reachableSurfaces(token: TokenDocument, range: number): Map<string, {
+function reachableSurfaces(
+   token: TokenDocument, 
+   range?: number, 
+   options?: object
+): Map<string, {
   ground?: number;
   level: Level;
   surfaces: object[];
 }>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:235](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L235)
-
-Floors on other levels within a token's range.
+Find the floors on other levels that a token could reach within a range of its center. The token's own level is
+skipped. The lowest level also reports its ground elevation when that is in range. Without a range, every level and
+floor counts as reachable.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token moving. |
-| `range` | `number` | Range in feet. |
+| `range?` | `number` | Range in feet. |
+| `options?` | \{ `origin?`: [`ElevatedPoint`](https://foundryvtt.com/api/v14/interfaces/foundry.types.ElevatedPoint.html); \} | Additional options. |
+| `options.origin?` | [`ElevatedPoint`](https://foundryvtt.com/api/v14/interfaces/foundry.types.ElevatedPoint.html) | Measure from here instead of the token's center. |
 
 #### Returns
 
@@ -694,38 +764,50 @@ Floors on other levels within a token's range.
   `surfaces`: `object`[];
 \}\>
 
-Keyed by level id.
+Keyed by level id. Empty when no other level is in reach.
+
+#### Example
+
+```ts
+const reachable = tokenUtils.reachableSurfaces(token, 30);
+if (!reachable.size) return;
+```
 
 ***
 
-### slideToken()
+### [slideToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L607)
 
 ```ts
 function slideToken(token: TokenDocument, options?: object): Promise<undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:517](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L517)
-
-Push a token in a given direction.
+Push a token in a straight line, or pull it with a negative distance. Runs the `slide` movement pass first: a `0`
+result cancels the push and other numeric results are added to the distance in feet. The token stops at the farthest
+space along the line that no other visible token occupies, and walls still block the movement.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | The token document to push. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to push. |
 | `options?` | \{ `action?`: [`MovementAction`](../wiki/tokenUtils#movementaction); `distance?`: `number`; `ray?`: [`Ray`](https://foundryvtt.com/api/v14/classes/foundry.canvas.geometry.Ray.html); `sourceToken?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); \} | Additional options. |
-| `options.action?` | [`MovementAction`](../wiki/tokenUtils#movementaction) | See `MovementAction`. |
-| `options.distance?` | `number` | Push distance in feet, rounded to whole grid spaces with at least one. |
-| `options.ray?` | [`Ray`](https://foundryvtt.com/api/v14/classes/foundry.canvas.geometry.Ray.html) | Direction for the push. If not provided, `sourceToken` is used to create a ray directly away from `token`. |
-| `options.sourceToken?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Origin of the push. Must be provided if `ray` is undefined. |
+| `options.action?` | [`MovementAction`](../wiki/tokenUtils#movementaction) | Movement action. Defaults to `catForce`, which does not spend movement. |
+| `options.distance?` | `number` | Push distance in feet, rounded to whole grid spaces with at least one. Defaults to 5. |
+| `options.ray?` | [`Ray`](https://foundryvtt.com/api/v14/classes/foundry.canvas.geometry.Ray.html) | Direction of the push. Takes priority over `sourceToken`. |
+| `options.sourceToken?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token pushing, used to push directly away from its center. Nothing happens when neither `ray` nor `sourceToken` is given. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined`\>
+#### Example
+
+```ts
+await tokenUtils.slideToken(target, {sourceToken: token, distance: 10});
+await tokenUtils.slideToken(target, {sourceToken: token, distance: -10}); // pull 10 ft toward token
+```
 
 ***
 
-### swapTokens()
+### [swapTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L558)
 
 ```ts
 function swapTokens(
@@ -735,10 +817,10 @@ function swapTokens(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:477](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L477)
-
-Swap the positions of two tokens, centering each where the other stood. Always uses `MovementAction` displace.
-With an animation, both tokens run the teleport events and the animation's pre and post macros.
+Swap the positions of two tokens with the `displace` movement action, centering each where the other stood. Each
+token also takes the other's elevation and level. With an `animation`, both tokens run the `preTeleport` and
+`postTeleport` movement passes and the animation's pre and post macros, and a truthy `preTeleport` result cancels the
+swap.
 
 #### Parameters
 
@@ -747,45 +829,55 @@ With an animation, both tokens run the teleport events and the animation's pre a
 | `tokenA` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token moved to `tokenB`'s position. |
 | `tokenB` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token moved to `tokenA`'s position. |
 | `options?` | \{ `animate?`: `boolean`; `animation?`: *typeof* `Animation`; `options?`: `object`; \} | Additional options. |
-| `options.animate?` | `boolean` | False moves both tokens without animating. |
+| `options.animate?` | `boolean` | False moves both tokens without the core movement animation. Defaults to true. |
 | `options.animation?` | *typeof* `Animation` | Teleport animation data (see `Animations.Animation`). |
-| `options.options?` | `object` | Options passed to the animation macros. |
+| `options.options?` | `object` | Passed to the animation's pre and post macros. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await tokenUtils.swapTokens(token, target);
+```
 
 ***
 
-### teleportToken()
+### [teleportToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/tokenUtils.mjs#L452)
 
 ```ts
 function teleportToken(token: TokenDocument, options?: object): Promise<undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:383](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L383)
-
-Teleport a token to a chosen position. Always uses `MovementAction` displace.
+Teleport a token with the `displace` movement action, prompting a destination crosshair through
+[aimDestinationAs](../wiki/tokenUtils#aimdestinationas) when none is given. Runs the `aimTeleport`, `preTeleport` and `postTeleport` movement
+passes, and a truthy result from the first two cancels the teleport. Each follower keeps its offset from the token
+unless a wall or the token's sight blocks that space, in which case it gets its own crosshair.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | The token document to teleport. |
-| `options?` | \{ `allowedPoints?`: `object`[]; `animation?`: *typeof* `Animation`; `centerpoint?`: `object`; `destination?`: `Crosshairs`; `elevation?`: `number`; `followerRange?`: `number`; `followers?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]; `ignoreWalls?`: `boolean`; `level?`: `string`; `range?`: `number`; `requireSight?`: `boolean`; `userId?`: `string`; \} | Additional options. |
-| `options.allowedPoints?` | `object`[] | Only allow these token centers when aiming. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to teleport. |
+| `options?` | \{ `allowedPoints?`: [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html)[]; `animation?`: *typeof* `Animation`; `centerpoint?`: [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html); `destination?`: `Crosshairs`; `elevation?`: `number`; `followerRange?`: `number`; `followers?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]; `ignoreWalls?`: `boolean`; `level?`: `string`; `options?`: `object`; `range?`: `number`; `requireSight?`: `boolean`; `userId?`: `string`; \} | Additional options. |
+| `options.allowedPoints?` | [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html)[] | Only allow these token centers when aiming. |
 | `options.animation?` | *typeof* `Animation` | Animation data (see `Animations.Animation`). |
-| `options.centerpoint?` | `object` | If `destination` is not provided, the crosshair range will be measured from this point rather than from `token`. |
-| `options.destination?` | `Crosshairs` | Data for crosshair result (see `Crosshairs.prototype.toObject`). A new crosshair is prompted if `destination` is undefined. |
-| `options.elevation?` | `number` | Destination elevation. |
-| `options.followerRange?` | `number` | Crosshair range in feet for a follower that can't keep its position. |
+| `options.centerpoint?` | [`Point`](https://foundryvtt.com/api/v14/interfaces/foundry.types.Point.html) | Measure the crosshair range from here instead of from `token`. |
+| `options.destination?` | `Crosshairs` | Crosshair result to teleport to (see `Crosshairs.prototype.toObject`). Skips the crosshair prompt. |
+| `options.elevation?` | `number` | Destination elevation. Defaults to the crosshair's. |
+| `options.followerRange?` | `number` | Crosshair range in feet for a follower that can't keep its offset. Defaults to 10. |
 | `options.followers?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | Tokens teleported along with this one. |
-| `options.ignoreWalls?` | `boolean` | Allow destinations that walls block from the token. |
-| `options.level?` | `string` | Destination Level id. |
-| `options.range?` | `number` | Maximum distance in feet. |
-| `options.requireSight?` | `boolean` | Only allow spaces the token can see. |
-| `options.userId?` | `string` | User who aims the destination crosshair. Defaults to the current user. |
+| `options.ignoreWalls?` | `boolean` | Allow destinations that walls block from the token. Defaults to false. |
+| `options.level?` | `string` | Destination Level id. Defaults to the crosshair's. |
+| `options.options?` | `object` | Passed to the animation's pre and post macros. |
+| `options.range?` | `number` | Maximum distance in feet. Defaults to 30. |
+| `options.requireSight?` | `boolean` | Only allow spaces the token can see. Defaults to true. |
+| `options.userId?` | `string` | Id of the user who aims the crosshair. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined`\>
+#### Example
+
+```ts
+await tokenUtils.teleportToken(workflow.token.document, {range: 30, requireSight: false, ignoreWalls: true});
+```

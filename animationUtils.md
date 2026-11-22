@@ -2,146 +2,178 @@
 
 # animationUtils
 
-Animation lookups, Sequencer helpers and animation module checks.
+Registered animation lookups, simple Sequencer effects and checks for animation modules. Covers Sequencer, JB2A,
+Animated Spell Effects: Cartoon, AA and BLFX.
 
 ## Functions
 
-### aseCheck()
+### [aseCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L172)
 
 ```ts
 function aseCheck(): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:141](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L141)
-
 Whether Animated Spell Effects: Cartoon is active.
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!animationUtils.aseCheck()) return;
+```
 
 ***
 
-### buildColorOptions()
+### [buildColorOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L110)
 
 ```ts
 function buildColorOptions(colorMap: Record<string, string>, options?: object): Record<string, object>;
 ```
 
-Defined in: [utilities/animationUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L89)
-
-Build animation config colour options, gating non-free colours behind requirements.
+Build the choices for an animation's color config. Colors not in `freeColors` carry `requirements`, as do the
+optional random and cycle choices.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `colorMap` | `Record`\<`string`, `string`\> | Colour keys mapped to their labels. |
+| `colorMap` | `Record`\<`string`, `string`\> | Color keys mapped to their labels. |
 | `options?` | \{ `cycle?`: `boolean`; `freeColors?`: `string`[]; `labelPrefix?`: `string`; `random?`: `boolean`; `requirements?`: `string`[]; \} | Additional options. |
-| `options.cycle?` | `boolean` | Offer a cycling colour option. |
-| `options.freeColors?` | `string`[] | Colours offered without requirements. |
-| `options.labelPrefix?` | `string` | Localization prefix the colour labels are appended to. |
-| `options.random?` | `boolean` | Offer a random colour option. |
-| `options.requirements?` | `string`[] | Modules required by the gated colours. |
+| `options.cycle?` | `boolean` | Add a `cycle` choice. |
+| `options.freeColors?` | `string`[] | Colors offered without requirements. |
+| `options.labelPrefix?` | `string` | Prefix added to every label, such as a localization key path. |
+| `options.random?` | `boolean` | Add a `random` choice. |
+| `options.requirements?` | `string`[] | Requirements attached to the gated choices. |
 
-#### Returns
+**Returns:** `Record`\<`string`, `object`\>. Choices keyed by color, each with a `label` and, when gated,
+                                          `requirements`.
 
-`Record`\<`string`, `object`\>
+#### Example
+
+```ts
+const options = animationUtils.buildColorOptions({orange: 'Orange', blue: 'Blue'}, {freeColors: ['orange'], random: true, requirements: ['jb2a_patreon']});
+// {orange: {label: 'Orange'}, blue: {label: 'Blue', requirements: ['jb2a_patreon']}, random: {label: 'Random', requirements: ['jb2a_patreon']}}
+```
 
 ***
 
-### colorMatrix()
+### [colorMatrix()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L186)
 
 ```ts
 function colorMatrix(animation: string, color: string): object;
 ```
 
-Defined in: [utilities/animationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L151)
-
-Colour matrix filter values recolouring an animation, or the default matrix if either key is unknown.
+Color matrix filter values that recolor a known animation to a known color. Returns the default matrix when either
+key is unknown.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `animation` | `string` | A key of ColorMatrix.animations. |
-| `color` | `string` | A key of ColorMatrix.colors. |
+| `animation` | `string` | A key of `ColorMatrix.animations`. |
+| `color` | `string` | A key of `ColorMatrix.colors`: a spell school abbreviation such as `evo`, or a damage type. |
 
-#### Returns
+**Returns:** `object`
 
-`object`
+##### brightness
+
+```ts
+brightness: number;
+```
+
+##### hue
+
+```ts
+hue: number;
+```
+
+##### saturate
+
+```ts
+saturate: number;
+```
+
+#### Example
+
+```ts
+const matrix = animationUtils.colorMatrix('jb2a.impact.010.orange', 'cold');
+new Sequence().effect().file('jb2a.impact.010.orange').atLocation(token).filter('ColorMatrix', matrix).play();
+```
 
 ***
 
-### deferredToAABLFX()
+### [deferredToAABLFX()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L235)
 
 ```ts
 function deferredToAABLFX(item?: Item5e): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:193](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L193)
-
-Whether CAT Animations defers to AA/BLFX for this item.
+Whether CAT Animations skips the item so AA or BLFX can animate it instead. Only true when the Animation Priority
+setting is `module` and AA or BLFX has an animation for the item.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
+| `item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to check. False when missing or not an item. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (animationUtils.deferredToAABLFX(workflow.item)) return;
+```
 
 ***
 
-### getAnimation()
+### [getAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L31)
 
 ```ts
 function getAnimation(reference: object, options?: object): object | undefined;
 ```
 
-Defined in: [utilities/animationUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L25)
-
-Look up a registered animation, treating 'none' as unset.
+Look up a registered animation from a config selection. Returns undefined when the selection is empty or `none`,
+[sequencerCheck](../wiki/animationUtils#sequencercheck) fails, or CAT Animations defers to AA/BLFX for the item. Also returns undefined, with a
+warning, when a requirement of the animation is not met.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `reference` | \{ `identifier`: `string`; `source`: `string`; \} | Animation selection. |
+| `reference` | \{ `identifier`: `string`; `source`: `string`; \} | Animation selection, as stored in config. |
 | `reference.identifier` | `string` | Animation identifier. |
 | `reference.source` | `string` | Module that registered the animation. |
 | `options?` | \{ `item?`: [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs); \} | Additional options. |
-| `options.item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item the animation belongs to, skipped when CAT Animations defers to AA/BLFX for it. |
+| `options.item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item the animation plays for, checked with [deferredToAABLFX](../wiki/animationUtils#deferredtoaablfx). |
 
-#### Returns
+**Returns:** `object` \| `undefined`. The registered animation.
 
-`object` \| `undefined`
+#### Example
+
+```ts
+const animation = animationUtils.getAnimation(automationUtils.getConfigValue(item, 'animation'), {item});
+if (animation?.macros?.play) await animation.macros.play(token.document, target);
+```
 
 ***
 
-### getCredits()
+### [getCredits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L128)
 
 ```ts
 function getCredits(author?: string): object;
 ```
 
-Defined in: [utilities/animationUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L104)
-
-Credit details for an animation's author.
+Credit details for an animation author. Known authors are `eskie` and `tyler`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `author?` | `string` | Author key, such as 'eskie'. |
+| `author?` | `string` | Author key. |
 
-#### Returns
-
-`object`
-
-The Coven when the author is missing or unknown.
+**Returns:** `object`. `{name: 'The Coven'}` when the author is missing or unknown.
 
 ##### discord?
 
@@ -161,99 +193,114 @@ name: string;
 patreon?: string;
 ```
 
+#### Example
+
+```ts
+animationUtils.getCredits('eskie').name; // 'Eskie'
+```
+
 ***
 
-### getModuleAnimationNotices()
+### [getModuleAnimationNotices()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L247)
 
 ```ts
 function getModuleAnimationNotices(item: Item5e): string[];
 ```
 
-Defined in: [utilities/animationUtils.mjs:202](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L202)
-
-Notices for AA/BLFX animations that still play alongside the item's CAT animation.
+Localized notices for AA or BLFX animations that still play alongside the item's CAT animation. AA is only reported
+when the Animation Priority setting is `both`. Returns an empty array when the setting is `module` or `off`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to check. |
 
-#### Returns
+**Returns:** `string`[]
 
-`string`[]
+#### Example
+
+```ts
+const notices = animationUtils.getModuleAnimationNotices(item);
+```
 
 ***
 
-### hasAutomatedAnimation()
+### [hasAutomatedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L203)
 
 ```ts
 function hasAutomatedAnimation(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:166](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L166)
-
-Whether Automated Animations would animate the item, from its own flags or its Automatic Recognition menus.
+Whether AA would animate the item. Checks the item's own AA flags first, then the Automatic Recognition menus matched
+against the item name. False when AA is inactive.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (animationUtils.hasAutomatedAnimation(item)) return;
+```
 
 ***
 
-### hasBossLootAnimation()
+### [hasBossLootAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L224)
 
 ```ts
 function hasBossLootAnimation(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:185](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L185)
-
-Whether an active Boss Loot FX module has an animation macro assigned to the item.
+Whether an active BLFX module has an animation macro assigned to the item.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (animationUtils.hasBossLootAnimation(item)) return;
+```
 
 ***
 
-### jb2aCheck()
+### [jb2aCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L159)
 
 ```ts
 function jb2aCheck(): false | "patreon" | "free";
 ```
 
-Defined in: [utilities/animationUtils.mjs:130](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L130)
+Which JB2A module is active, preferring Patreon when both are.
 
-Which JB2A module is active, preferring patreon.
+**Returns:** `false` \| `"patreon"` \| `"free"`. False when neither is active.
 
-#### Returns
+#### Example
 
-`false` \| `"patreon"` \| `"free"`
+```ts
+const path = animationUtils.jb2aCheck() === 'patreon' ? 'jb2a.fireball.explosion.purple' : 'jb2a.fireball.explosion.orange';
+```
 
 ***
 
-### meetsRequirement()
+### [meetsRequirement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L50)
 
 ```ts
 function meetsRequirement(requirement: string): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L41)
-
-Whether an animation requirement is met: a known asset tier or an active module.
+Whether an animation requirement is met. `jb2a_patreon` needs the JB2A Patreon module, `JB2A_DnD5e` accepts either
+JB2A module, and any other value must be an active module id.
 
 #### Parameters
 
@@ -261,53 +308,63 @@ Whether an animation requirement is met: a known asset tier or an active module.
 | ------ | ------ | ------ |
 | `requirement` | `string` | Requirement key or module id. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+animationUtils.meetsRequirement('JB2A_DnD5e'); // true with free or Patreon JB2A active
+```
 
 ***
 
-### preloadAnimations()
+### [preloadAnimations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L63)
 
 ```ts
-function preloadAnimations(animations: string[], options?: object): Promise<boolean>;
+function preloadAnimations(animations: string[], options?: object): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/animationUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L51)
-
-Preload animation files for all clients.
+Preload animation files on every connected client through Sequencer's preloader. Does nothing when
+[sequencerCheck](../wiki/animationUtils#sequencercheck) fails.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `animations` | `string`[] | Sequencer database paths to preload. |
+| `animations` | `string`[] | Sequencer database paths or file paths to preload. |
 | `options?` | \{ `showProgressBar?`: `boolean`; \} | Additional options. |
-| `options.showProgressBar?` | `boolean` | Show Sequencer’s preload progress bar. |
+| `options.showProgressBar?` | `boolean` | Show Sequencer's preload progress bar. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>. Sequencer's preload result, or undefined when Sequencer is unavailable.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
+#### Example
+
+```ts
+await animationUtils.preloadAnimations(['jb2a.fireball.explosion.orange']);
+```
 
 ***
 
-### sequencerCheck()
+### [sequencerCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L142)
 
 ```ts
 function sequencerCheck(): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:115](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L115)
+Whether CAT animations can play. False when the Animation Priority setting is `off`, or when Sequencer is missing or
+older than 3.6.0. The missing or outdated Sequencer warning shows once per session.
 
-Whether animations can play, warning once per session when Sequencer is missing or outdated.
+**Returns:** `boolean`
 
-#### Returns
+#### Example
 
-`boolean`
+```ts
+if (!animationUtils.sequencerCheck()) return;
+```
 
 ***
 
-### simpleAttack()
+### [simpleAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/animationUtils.mjs#L79)
 
 ```ts
 function simpleAttack(
@@ -318,9 +375,8 @@ function simpleAttack(
 ): void;
 ```
 
-Defined in: [utilities/animationUtils.mjs:63](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L63)
-
-Play a ranged attack effect stretched from one token to another.
+Play an effect stretched from one token to another, with an optional sound. Does nothing when [sequencerCheck](../wiki/animationUtils#sequencercheck)
+fails. The sequence is not awaited.
 
 #### Parameters
 
@@ -330,9 +386,13 @@ Play a ranged attack effect stretched from one token to another.
 | `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being attacked. |
 | `animation` | `string` | Sequencer database path or file path. |
 | `options?` | \{ `missed?`: `boolean`; `sound?`: `string`; \} | Additional options. |
-| `options.missed?` | `boolean` | Play the miss variant. |
+| `options.missed?` | `boolean` | Offset the effect so it misses the target. |
 | `options.sound?` | `string` | Sound file played with the animation. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+animationUtils.simpleAttack(workflow.token.document, target.document, 'jb2a.arrow.physical.white', {missed: !workflow.hitTargets.has(target)});
+```

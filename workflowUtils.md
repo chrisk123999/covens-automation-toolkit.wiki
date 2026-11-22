@@ -2,105 +2,100 @@
 
 # workflowUtils
 
-Midi workflow use, rolls and properties.
+Midi-qol workflows (`MidiQOL.Workflow`): using items and activities through midi, and changing a workflow's targets,
+rolls and damage while it runs.
 
 ## Interfaces
 
-### HitData
-
-Defined in: [events/workflow.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L51)
+### [HitData](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/events/workflow.mjs#L51)
 
 #### Properties
 
-##### ac
+##### [ac](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/events/workflow.mjs#L54)
 
 ```ts
 ac: number;
 ```
 
-Defined in: [events/workflow.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L54)
-
-##### hitOverriden
+##### [hitOverriden](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/events/workflow.mjs#L53)
 
 ```ts
 hitOverriden: boolean;
 ```
 
-Defined in: [events/workflow.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L53)
-
-##### isHit
+##### [isHit](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/events/workflow.mjs#L55)
 
 ```ts
 isHit: boolean;
 ```
 
-Defined in: [events/workflow.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L55)
-
-##### isHitEC
+##### [isHitEC](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/events/workflow.mjs#L56)
 
 ```ts
 isHitEC: boolean;
 ```
 
-Defined in: [events/workflow.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L56)
-
-##### target
+##### [target](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/events/workflow.mjs#L52)
 
 ```ts
 target: TokenDocument;
 ```
 
-Defined in: [events/workflow.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L52)
-
 ## Functions
 
-### addAttackRollPart()
+### [addAttackRollPart()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L731)
 
 ```ts
-function addAttackRollPart(workflow: Workflow, formula: string | number): void;
+function addAttackRollPart(workflow: object | Workflow, formula: string | number): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:598](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L598)
-
-Add a part to the workflow's attack roll formula before it is rolled.
+Queue a part for the workflow's attack roll formula, applied when the attack is rolled. Use before the attack roll;
+[bonusAttack](../wiki/workflowUtils#bonusattack) changes a roll already made.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `workflow` | `Workflow` | Workflow in progress. |
-| `formula` | `string` \| `number` | Formula to add, such as '-1d4'. |
+| `workflow` | `object` \| `Workflow` | Workflow in progress, or an options object for a synthetic roll. |
+| `formula` | `string` \| `number` | Formula to add, such as `'-1d4'`. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.addAttackRollPart(workflow, '-1d4');
+```
 
 ***
 
-### addMacroConditions()
+### [addMacroConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L562)
 
 ```ts
-function addMacroConditions(workflow: Workflow, conditions: string | string[]): void;
+function addMacroConditions(workflow: object | Workflow, conditions: string | string[]): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:471](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L471)
-
-Mark the workflow with conditions that may be applied programmatically. Used for condition resistance and vulnerability.
+Flag conditions a macro may apply during the workflow. CAT reads the flags for condition resistance and
+vulnerability. Adds to any conditions already flagged.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `workflow` | `Workflow` | Workflow in progress. |
+| `workflow` | `object` \| `Workflow` | Workflow in progress, or an options object for a synthetic roll. |
 | `conditions` | `string` \| `string`[] | Condition ids to flag. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.addMacroConditions(workflow, ['prone', 'restrained']);
+```
 
 ***
 
-### addTargetAC()
+### [addTargetAC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L845)
 
 ```ts
 function addTargetAC(
@@ -110,9 +105,8 @@ function addTargetAC(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:699](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L699)
-
-Raise a target's AC against the workflow's attack roll only. Use before midi checks hits.
+Raise a target's AC against the workflow's attack only, by editing the AC stored on the usage card's targets in
+memory. Use before midi checks hits. Does nothing when the card has no AC for that actor.
 
 #### Parameters
 
@@ -120,15 +114,19 @@ Raise a target's AC against the workflow's attack roll only. Use before midi che
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Targeted actor. |
-| `amount` | `number` | AC to add. |
+| `amount` | `number` | AC to add. Negative to lower it. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.addTargetAC(workflow, target.actor, 5);
+```
 
 ***
 
-### applyDamage()
+### [applyDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L917)
 
 ```ts
 function applyDamage(
@@ -141,9 +139,7 @@ function applyDamage(
 ): Promise<string[]>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:757](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L757)
-
-Apply damage directly to tokens, without a workflow.
+Apply a flat amount of damage to tokens through `MidiQOL.applyTokenDamage`, without a workflow or roll.
 
 #### Parameters
 
@@ -153,52 +149,59 @@ Apply damage directly to tokens, without a workflow.
 | `value` | `number` | Damage to apply. |
 | `damageType` | `string` | Damage type to apply it as. |
 | `options?` | \{ `properties?`: `string`[]; \} | Additional options. |
-| `options.properties?` | `string`[] | Damage properties, such as falling. |
+| `options.properties?` | `string`[] | Damage properties, such as `mgc`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>. ChatMessage uuids.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
+#### Example
 
-ChatMessage uuids
+```ts
+await workflowUtils.applyDamage([target.document], 10, 'bludgeoning');
+```
 
 ***
 
-### applyWorkflowDamage()
+### [applyWorkflowDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L881)
 
 ```ts
 function applyWorkflowDamage(
    sourceToken: TokenDocument, 
    damageRoll: Roll, 
    damageType: string, 
-   targets: TokenDocument[], 
+   targets: 
+  | TokenDocument[]
+  | Set<TokenDocument>, 
    options?: object
 ): DamageOnlyWorkflow;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:727](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L727)
-
-Apply an already-evaluated roll as damage from a source token, with its own chat card.
+Apply an evaluated roll as damage from a token through a midi `DamageOnlyWorkflow`, outside any item use.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token dealing the damage. |
-| `damageRoll` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html) | Evaluated roll to apply. |
+| `damageRoll` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html) | Evaluated roll to apply. Its total is the damage. |
 | `damageType` | `string` | Damage type to apply it as. |
-| `targets` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | Tokens the use is aimed at. |
+| `targets` | \| [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] \| [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)\> | Tokens taking the damage. |
 | `options?` | \{ `flavor?`: `string`; `itemCardUuid?`: `string`; `sourceItem?`: [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs); \} | Additional options. |
-| `options.flavor?` | `string` | Flavour text for the chat card. |
-| `options.itemCardUuid?` | `string` | 'new' posts a fresh card. |
-| `options.sourceItem?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Names and illustrates the card. |
+| `options.flavor?` | `string` | Flavor text for the chat card. |
+| `options.itemCardUuid?` | `string` | Chat card to add the damage to. Defaults to `'new'`, which posts a fresh card. |
+| `options.sourceItem?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item whose name, image and type the card shows. |
 
-#### Returns
+**Returns:** `DamageOnlyWorkflow`
 
-`DamageOnlyWorkflow`
+#### Example
+
+```ts
+const roll = await new CONFIG.Dice.DamageRoll('2d6', {}, {type: 'fire'}).evaluate();
+workflowUtils.applyWorkflowDamage(token, roll, 'fire', [target.document], {sourceItem: item});
+```
 
 ***
 
-### bonusAC()
+### [bonusAC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L1047)
 
 ```ts
 function bonusAC(
@@ -209,54 +212,60 @@ function bonusAC(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:868](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L868)
-
-Change the AC for a target with optional attribution in the chat card.
-Use within `bonusAC` or `changeHit` macro passes only.
+Change a target's AC against the attack, with an optional icon on the chat card. Use only in the `bonusAC` or
+`changeHit` macro passes. No icon is added when no `document`, `icon`, `img` or `tooltip` is given; a tooltip alone
+gets a bolt icon.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
-| `hitData` | [`HitData`](../wiki/workflowUtils#hitdata) | Token hit data provided by the `bonusAC` and `changeHit` macro passes. |
-| `value` | `number` | Added to target AC. |
+| `hitData` | [`HitData`](../wiki/workflowUtils#hitdata) | Hit data for one target, from the `bonusAC` or `changeHit` macro pass. |
+| `value` | `number` | Amount added to the target's AC. Negative to lower it. |
 | `attribution?` | \{ `document?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); `icon?`: `string`; `img?`: `string`; `tooltip?`: `string`; \} | Chat card attribution. |
-| `attribution.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | `tooltip` and `img` are taken from this document unless overrides are provided. |
-| `attribution.icon?` | `string` | CSS class for a font awesome icon. |
-| `attribution.img?` | `string` | Filepath for an image icon. |
-| `attribution.tooltip?` | `string` | Localized string tooltip on the icon. |
+| `attribution.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Supplies `img` and a tooltip of its name and the bonus, unless those are given. |
+| `attribution.icon?` | `string` | CSS class of a Font Awesome icon. |
+| `attribution.img?` | `string` | Image path for the icon. |
+| `attribution.tooltip?` | `string` | Localized tooltip on the icon. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.bonusAC(workflow, hitData, 5, {document: item});
+```
 
 ***
 
-### bonusAttack()
+### [bonusAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L719)
 
 ```ts
 function bonusAttack(workflow: Workflow, formula: string | number): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:589](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L589)
-
-Add a term to the workflow's attack roll.
+Add a formula to the workflow's attack roll after it has been rolled, through [rollUtils.addToRoll](../wiki/rollUtils#addtoroll). Any dice
+in the formula are rolled.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
-| `formula` | `string` \| `number` | Formula to roll. |
+| `formula` | `string` \| `number` | Formula to add, using the activity's roll data. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await workflowUtils.bonusAttack(workflow, '1d4');
+```
 
 ***
 
-### bonusDamage()
+### [bonusDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L633)
 
 ```ts
 function bonusDamage(
@@ -266,28 +275,32 @@ function bonusDamage(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:526](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L526)
-
-Append an extra damage roll to a workflow after its damage has been rolled.
+Roll an extra damage roll and append it to the workflow's damage rolls. Use after the workflow's damage has been
+rolled. On a critical hit the formula is made critical with [rollUtils.getCriticalFormula](../wiki/rollUtils#getcriticalformula) unless `ignoreCrit`
+is set.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
-| `formula` | `string` \| `number` | Formula to roll. |
+| `formula` | `string` \| `number` | Formula to roll, using the activity's roll data. |
 | `options?` | \{ `damageType?`: `string`; `ignoreCrit?`: `boolean`; `source?`: `string`; \} | Additional options. |
-| `options.damageType?` | `string` | Defaults to the workflow's own damage type. |
-| `options.ignoreCrit?` | `boolean` | Do not double the dice on a critical hit. |
+| `options.damageType?` | `string` | Damage type of the roll. Defaults to the workflow's default damage type. |
+| `options.ignoreCrit?` | `boolean` | Skip the critical formula on a critical hit. |
 | `options.source?` | `string` | What granted this damage, shown as attribution on manual rolls. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await workflowUtils.bonusDamage(workflow, '2d8', {damageType: 'radiant', source: item.name});
+```
 
 ***
 
-### changeHit()
+### [changeHit()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L1080)
 
 ```ts
 function changeHit(
@@ -298,31 +311,34 @@ function changeHit(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:896](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L896)
-
-Change the hit state for a target with optional attribution in the chat card.
-Use within `bonusAC` or `changeHit` macro passes only.
+Force the attack to hit or miss a target, with an optional icon on the chat card. Use only in the `bonusAC` or
+`changeHit` macro passes. No icon is added when no `document`, `icon`, `img` or `tooltip` is given; a tooltip alone
+gets a bolt icon.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
-| `hitData` | [`HitData`](../wiki/workflowUtils#hitdata) | Token hit data provided by the `bonusAC` and `changeHit` macro passes. |
-| `value` | `boolean` | The hit is set to this value. |
+| `hitData` | [`HitData`](../wiki/workflowUtils#hitdata) | Hit data for one target, from the `bonusAC` or `changeHit` macro pass. |
+| `value` | `boolean` | True for a hit, false for a miss. |
 | `attribution?` | \{ `document?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); `icon?`: `string`; `img?`: `string`; `tooltip?`: `string`; \} | Chat card attribution. |
-| `attribution.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | `tooltip` and `img` are taken from this document unless overrides are provided. |
-| `attribution.icon?` | `string` | CSS class for a font awesome icon. |
-| `attribution.img?` | `string` | Filepath for an image icon. |
-| `attribution.tooltip?` | `string` | Localized string tooltip on the icon. |
+| `attribution.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Supplies `img` and a tooltip of its name and the result, unless those are given. |
+| `attribution.icon?` | `string` | CSS class of a Font Awesome icon. |
+| `attribution.img?` | `string` | Image path for the icon. |
+| `attribution.tooltip?` | `string` | Localized tooltip on the icon. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.changeHit(workflow, hitData, false, {document: item});
+```
 
 ***
 
-### completeActivityUse()
+### [completeActivityUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L80)
 
 ```ts
 function completeActivityUse(
@@ -332,9 +348,9 @@ function completeActivityUse(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L64)
-
-Use an activity through midi, rolling as the actor's owner when the current user lacks permission.
+Use an activity through `MidiQOL.completeActivityUse` without the usage dialog. The roll runs as `userId`, or as the
+actor's first active player owner with the GM as fallback. Unless `consumeResources` is given, every consumption
+target is spent except combat-only ones outside combat; cast activities skip this default.
 
 #### Parameters
 
@@ -342,27 +358,29 @@ Use an activity through midi, rolling as the actor's owner when the current user
 | ------ | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | `undefined` | Activity to use. |
 | `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `[]` | Tokens the use is aimed at. |
-| `options?` | \{ `atLevel?`: `number`; `autoDamage?`: `boolean`; `config?`: `object`; `consumeResources?`: `boolean`; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
-| `options.atLevel?` | `number` | `undefined` | Cast at this spell level, if the actor has an equivalent slot. |
-| `options.autoDamage?` | `boolean` | `true` | Roll damage by midi's autoRollDamage setting, or on hit when it is off. |
+| `options?` | \{ `atLevel?`: `number`; `autoDamage?`: `boolean`; `config?`: `object`; `consumeResources?`: `boolean` \| `number`[]; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
+| `options.atLevel?` | `number` | `undefined` | Spell level to cast at. Ignored when the actor has no equivalent slot. |
+| `options.autoDamage?` | `boolean` | `true` | Roll damage by midi's autoRollDamage setting, or on hit when that setting is off. Defaults to true. |
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
-| `options.consumeResources?` | `boolean` | `undefined` | `true` spends the resources the activity consumes. An array of indices uses those specific consumption targets only. |
+| `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` or `false` spends all or none of the activity's consumption. An array of indices spends only those consumption targets. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `false` | Skip the attack and damage prompts. |
+| `options.fast?` | `boolean` | `false` | Skip the attack and damage prompts. Defaults to false. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
-| `options.options?` | `object` | `{}` | Merged over midi's workflow options. |
-| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. |
-| `options.userId?` | `string` | `undefined` | User the roll is performed as. Defaults to the actor's first owner. |
+| `options.options?` | `object` | `{}` | Merged over midi's options. Its `asUser` is filled in when missing. |
+| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
+| `options.userId?` | `string` | `undefined` | Id of the user the roll runs as. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>. Undefined when midi declines the use.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
 
-Undefined when midi declines the use.
+```ts
+const workflow = await workflowUtils.completeActivityUse(activity, [target.document], {consumeResources: false});
+```
 
 ***
 
-### completeItemUse()
+### [completeItemUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L237)
 
 ```ts
 function completeItemUse(
@@ -372,9 +390,8 @@ function completeItemUse(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L195)
-
-Use an item through midi, rolling as the actor's owner when the current user lacks permission. Sets returned by midi across clients are rebuilt, since they arrive as arrays.
+Use an item through `MidiQOL.completeItemUse` without the usage dialog. The roll runs as `userId`, or as the actor's
+first active player owner with the GM as fallback.
 
 #### Parameters
 
@@ -383,57 +400,60 @@ Use an item through midi, rolling as the actor's owner when the current user lac
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | `undefined` | Item to use. |
 | `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `[]` | Tokens the use is aimed at. |
 | `options?` | \{ `atLevel?`: `number`; `autoDamage?`: `boolean`; `config?`: `object`; `consumeResources?`: `boolean`; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
-| `options.atLevel?` | `number` | `undefined` | Cast at this spell level, if the actor has an equivalent slot. |
-| `options.autoDamage?` | `boolean` | `true` | Roll damage by midi's autoRollDamage setting, or on hit when it is off. |
+| `options.atLevel?` | `number` | `undefined` | Spell level to cast at. Ignored when the actor has no equivalent slot. |
+| `options.autoDamage?` | `boolean` | `true` | Roll damage by midi's autoRollDamage setting, or on hit when that setting is off. Defaults to true. |
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
-| `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. |
+| `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. Defaults to true. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `false` | Skip the attack and damage prompts. |
+| `options.fast?` | `boolean` | `false` | Skip the attack and damage prompts. Defaults to false. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
-| `options.options?` | `object` | `{}` | Merged over midi's workflow options. |
-| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. |
-| `options.userId?` | `string` | `undefined` | User the roll is performed as. Defaults to the actor's first owner. |
+| `options.options?` | `object` | `{}` | Merged over midi's options. Its `asUser` is filled in when missing. |
+| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
+| `options.userId?` | `string` | `undefined` | Id of the user the roll runs as. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>. Undefined when midi declines the use.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
 
-Undefined when midi declines the use.
+```ts
+await workflowUtils.completeItemUse(item, [target.document], {consumeResources: false, spellSlot: false});
+```
 
 ***
 
-### expandAttackCriticalRange()
+### [expandAttackCriticalRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L861)
 
 ```ts
-function expandAttackCriticalRange(workflow: Workflow, amount?: number): void;
+function expandAttackCriticalRange(workflow: object | Workflow, amount?: number): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:712](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L712)
-
-Lower the critical threshold of the workflow's attack roll before it is rolled.
+Lower the critical threshold of the workflow's attack roll. Use before the attack is rolled. Repeated calls stack.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `workflow` | `Workflow` | `undefined` | Workflow in progress. |
-| `amount?` | `number` | `1` | How far to lower the threshold. |
+| `workflow` | `object` \| `Workflow` | `undefined` | Workflow in progress, or an options object for a synthetic roll. |
+| `amount?` | `number` | `1` | How far to lower the threshold. Defaults to 1. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+// Crit on 19 or 20
+workflowUtils.expandAttackCriticalRange(workflow);
+```
 
 ***
 
-### getActionType()
+### [getActionType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L23)
 
 ```ts
 function getActionType(workflow: Workflow): string | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L20)
-
-The activity's action type for the attack mode in play, such as mwak or rsak.
+The activity's action type for the workflow's attack mode, such as `mwak` or `rsak`.
 
 #### Parameters
 
@@ -441,23 +461,24 @@ The activity's action type for the attack mode in play, such as mwak or rsak.
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
 
-#### Returns
+**Returns:** `string` \| `undefined`. Undefined when the workflow has no activity.
 
-`string` \| `undefined`
+#### Example
 
-Undefined when the workflow has no activity.
+```ts
+if (workflowUtils.getActionType(workflow) !== 'mwak') return;
+```
 
 ***
 
-### getCastLevel()
+### [getCastLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L658)
 
 ```ts
 function getCastLevel(workflow: Workflow): number | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:546](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L546)
-
-The level this was cast at, falling back to the item's base level.
+The spell level the workflow's item was cast at, from the workflow's cast data or the item's saved cast data. Returns
+the higher of the cast level and the base level.
 
 #### Parameters
 
@@ -465,15 +486,17 @@ The level this was cast at, falling back to the item's base level.
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
 
-#### Returns
+**Returns:** `number` \| `undefined`. Undefined when no cast data or cast level is available.
 
-`number` \| `undefined`
+#### Example
 
-Undefined when no cast data is available.
+```ts
+const extraDice = workflowUtils.getCastLevel(workflow) - 1;
+```
 
 ***
 
-### getConfigActivity()
+### [getConfigActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L616)
 
 ```ts
 function getConfigActivity(config: object): Promise<
@@ -481,9 +504,7 @@ function getConfigActivity(config: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:513](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L513)
-
-The activity a roll was requested by, from CAT's workflow data or midi-qol's save request.
+The activity that requested a roll, loaded by uuid from CAT's stored `activityUuid` or midi's `saveActivityUuid`.
 
 #### Parameters
 
@@ -491,46 +512,49 @@ The activity a roll was requested by, from CAT's workflow data or midi-qol's sav
 | ------ | ------ | ------ |
 | `config` | `object` | Roll configuration. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| `undefined`\>. Undefined when the config holds neither uuid.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
-  \| `undefined`\>
+#### Example
+
+```ts
+const activity = await workflowUtils.getConfigActivity(config);
+```
 
 ***
 
-### getDamageDealt()
+### [getDamageDealt()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L901)
 
 ```ts
-function getDamageDealt(workflow: Workflow, token?: Token): number;
+function getDamageDealt(workflow: Workflow, token?: TokenDocument): number;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:744](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L744)
-
-Hit points and temporary hit points the workflow's damage actually removed.
+Hit points and temporary hit points the workflow's damage removed, summed across its damage list. Healing counts as
+zero.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow whose damage has been applied. |
-| `token?` | [`Token`](https://foundryvtt.com/api/v14/classes/foundry.canvas.placeables.Token.html) | Only count damage to this token's actor. |
+| `token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Only count damage to this token's actor. |
 
-#### Returns
+**Returns:** `number`. `0` when the workflow has no damage list.
 
-`number`
+#### Example
+
+```ts
+const dealt = workflowUtils.getDamageDealt(workflow, target.document);
+```
 
 ***
 
-### getDamageTypes()
+### [getDamageTypes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L647)
 
 ```ts
 function getDamageTypes(damageRolls: Roll[]): Set<string>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:538](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L538)
-
-Every damage type present across these rolls.
+Every damage type across a set of damage rolls, read from each roll's `options.type`.
 
 #### Parameters
 
@@ -538,43 +562,48 @@ Every damage type present across these rolls.
 | ------ | ------ | ------ |
 | `damageRolls` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[] | Rolls to read the types from. |
 
-#### Returns
+**Returns:** [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
 
-[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
+#### Example
+
+```ts
+if (!workflowUtils.getDamageTypes(workflow.damageRolls).has('fire')) return;
+```
 
 ***
 
-### getMacroConditions()
+### [getMacroConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L575)
 
 ```ts
-function getMacroConditions(workflow: Workflow): Set<string>;
+function getMacroConditions(workflow: object | Workflow): Set<string>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:482](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L482)
-
-Conditions flagged by [addMacroConditions](../wiki/workflowUtils#addmacroconditions) as applied programmatically.
+Conditions flagged by [addMacroConditions](../wiki/workflowUtils#addmacroconditions).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `workflow` | `Workflow` | Workflow in progress. |
+| `workflow` | `object` \| `Workflow` | Workflow in progress, or a roll config carrying `workflowOptions`. |
 
-#### Returns
+**Returns:** [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>. Condition ids. Empty when none are flagged.
 
-[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
+#### Example
+
+```ts
+if (workflowUtils.getMacroConditions(workflow).has('frightened')) return;
+```
 
 ***
 
-### getPreTargetingTargets()
+### [getPreTargetingTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L604)
 
 ```ts
 function getPreTargetingTargets(config: object): TokenDocument[];
 ```
 
-Defined in: [utilities/workflowUtils.mjs:503](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L503)
-
-The tokens an activity is about to target, read in a pre-targeting pass: midi-qol's requested targets, else the user's targets.
+The tokens an activity is about to target, for use in a pre-targeting pass. Returns midi's requested `targetUuids`
+when the config has any, otherwise the current user's targets.
 
 #### Parameters
 
@@ -582,21 +611,24 @@ The tokens an activity is about to target, read in a pre-targeting pass: midi-qo
 | ------ | ------ | ------ |
 | `config` | `object` | Activity use config. |
 
-#### Returns
+**Returns:** [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]. Uuids that no longer resolve are dropped.
 
-[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]
+#### Example
+
+```ts
+const targets = workflowUtils.getPreTargetingTargets(config);
+```
 
 ***
 
-### getRange()
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L674)
 
 ```ts
 function getRange(workflow: Workflow): number | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:556](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L556)
-
-Get midi-qol's measured range for the workflow in feet.
+The workflow's range in feet, converted from midi's `rangeDetails.range` using the activity's range units. Touch
+activities return the item's reach.
 
 #### Parameters
 
@@ -604,13 +636,19 @@ Get midi-qol's measured range for the workflow in feet.
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
 
-#### Returns
+**Returns:** `number` \| `undefined`. Range in feet. Midi's value is returned unconverted when the workflow has no
+                                    activity, and undefined when midi measured no range.
 
-`number` \| `undefined`
+#### Example
+
+```ts
+const range = workflowUtils.getRange(workflow);
+const nearby = tokenUtils.findNearby(workflow.token.document, range, {disposition: 'enemy'});
+```
 
 ***
 
-### getSaveSource()
+### [getSaveSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L588)
 
 ```ts
 function getSaveSource(config: object): 
@@ -623,9 +661,8 @@ function getSaveSource(config: object):
   | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:490](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L490)
-
-The activity, item and actor that forced this saving throw, read from the save config.
+The activity, item and actor that requested a saving throw, read from the save roll config. Checks CAT's stored
+activity, then midi's workflow, then midi's save activity and item uuids.
 
 #### Parameters
 
@@ -635,27 +672,32 @@ The activity, item and actor that forced this saving throw, read from the save c
 
 #### Returns
 
-  \| \{
+\{
   `activity`:   \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
      \| `undefined`;
   `actor`: [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html);
   `item`: [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs);
-\}
-  \| `undefined`
+\} \| `undefined`
 
 Undefined when no source actor is found.
 
+#### Example
+
+```ts
+const source = workflowUtils.getSaveSource(config);
+if (source?.item.type !== 'spell') return;
+```
+
 ***
 
-### getScaledDuration()
+### [getScaledDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L1105)
 
 ```ts
 function getScaledDuration(workflow: Workflow): number;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:917](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L917)
-
-How long a spell lasts once scaled by the level it was cast at, capped at a day.
+A spell duration that grows with cast level: one hour per unit at levels 1 and 2, eight hours at levels 3 and 4, and
+24 hours above. The unit count is the item's `system.duration.value`, and the result is capped at 24 hours.
 
 #### Parameters
 
@@ -663,42 +705,47 @@ How long a spell lasts once scaled by the level it was cast at, capped at a day.
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
 
-#### Returns
+**Returns:** `number`. Duration in seconds.
 
-`number`
+#### Example
 
-Duration in seconds.
+```ts
+// Cast at level 3 with a duration value of 1
+workflowUtils.getScaledDuration(workflow); // 28800
+```
 
 ***
 
-### getWorkflowProperty()
+### [getWorkflowProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L551)
 
 ```ts
 function getWorkflowProperty(workflow: object | Workflow, path: string): any;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:463](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L463)
-
-Read a value stashed by [setWorkflowProperty](../wiki/workflowUtils#setworkflowproperty).
+Read a value stored by [setWorkflowProperty](../wiki/workflowUtils#setworkflowproperty).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `workflow` | `object` \| `Workflow` | Workflow in progress. |
-| `path` | `string` | Dot path below workflowOptions.cat. |
+| `workflow` | `object` \| `Workflow` | Workflow in progress, or a roll config carrying `workflowOptions`. |
+| `path` | `string` | Dot path below `workflowOptions.cat`. |
 
-#### Returns
+**Returns:** `any`. Undefined when nothing is stored at the path.
 
-`any`
+#### Example
+
+```ts
+if (workflowUtils.getWorkflowProperty(workflow, 'divineSmite.used')) return;
+```
 
 ***
 
-### grantRollModifier()
+### [grantRollModifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L1023)
 
 ```ts
 function grantRollModifier(
-   options: object, 
+   options: object | Workflow, 
    type: "adv" | "dis" | "succeed" | "fail", 
    tokenID: string, 
    attributionID: string, 
@@ -706,38 +753,35 @@ function grantRollModifier(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:849](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L849)
-
-Grant a target the given modifier for their D20 roll. This is useful: - for passing this information into synthetic item rolls - for setting modifers on particular targets during a workflow
+Give one target a modifier on the d20 roll it makes during the workflow, with attribution shown on the chat card.
+Pass an options object to carry the modifier into a synthetic roll.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `options` | `object` | `undefined` | Options object for synthetic item rolls, or MidiQOL Workflow. |
-| `type` | `"adv"` \| `"dis"` \| `"succeed"` \| `"fail"` | `undefined` | Attack category to test for. |
-| `tokenID` | `string` | `undefined` | Token the modifier applies to. |
-| `attributionID` | `string` | `undefined` | Identifier for MidiQOL's roll attribution system. |
-| `attributionDisplay?` | `string` | `attributionID` | Localized label for display on the chat card. |
+| `options` | `object` \| `Workflow` | `undefined` | Workflow in progress, or an options object for a synthetic roll. |
+| `type` | `"adv"` \| `"dis"` \| `"succeed"` \| `"fail"` | `undefined` | Modifier to grant. |
+| `tokenID` | `string` | `undefined` | Id of the token the modifier applies to. |
+| `attributionID` | `string` | `undefined` | Key for midi's roll attribution. |
+| `attributionDisplay?` | `string` | `attributionID` | Localized label shown on the chat card. Defaults to `attributionID`. |
 
-#### Returns
-
-`void`
+**Returns:** `void`
 
 #### Example
 
 ```ts
-// Modern Blight Spell
+// Blight on a plant creature
 workflowUtils.grantRollModifier(workflow, 'fail', workflow.targets.documents[0].id, 'creature-type', 'Plant Creature');
 // Grapple an incapacitated target
 const options = {};
 workflowUtils.grantRollModifier(options, 'fail', target.id, 'incapacitated', 'Incapacitated');
-await workflowUtils.syntheticItemRoll(grappleItem, actor, [target], {options});
+await workflowUtils.syntheticItemRoll(grappleItem, [target], {options});
 ```
 
 ***
 
-### isAttackType()
+### [isAttackType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L37)
 
 ```ts
 function isAttackType(workflow: Workflow, type?: 
@@ -752,32 +796,34 @@ function isAttackType(workflow: Workflow, type?:
   | "meleeSpellAttack"): boolean;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:30](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L30)
-
-Whether this workflow is an attack of the given category.
+Whether the workflow's action type, from [getActionType](../wiki/workflowUtils#getactiontype), falls in an attack category. False when the workflow
+has no activity or the category is unknown.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `workflow` | `Workflow` | `undefined` | Workflow in progress. |
-| `type?` | \| `"attack"` \| `"meleeAttack"` \| `"rangedAttack"` \| `"weaponAttack"` \| `"spellAttack"` \| `"rangedWeaponAttack"` \| `"meleeWeaponAttack"` \| `"rangedSpellAttack"` \| `"meleeSpellAttack"` | `'attack'` | Attack category to test for. |
+| `type?` | \| `"attack"` \| `"meleeAttack"` \| `"rangedAttack"` \| `"weaponAttack"` \| `"spellAttack"` \| `"rangedWeaponAttack"` \| `"meleeWeaponAttack"` \| `"rangedSpellAttack"` \| `"meleeSpellAttack"` | `'attack'` | Attack category to test for. Defaults to `attack`, which matches any attack. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!workflowUtils.isAttackType(workflow, 'meleeWeaponAttack')) return;
+```
 
 ***
 
-### isSustainedRoll()
+### [isSustainedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L498)
 
 ```ts
 function isSustainedRoll(workflow: Workflow): boolean;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:423](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L423)
-
-Whether this roll is a continuation rather than a fresh use: over time effects, automation-only activities, and spells cast without spending a slot.
+Whether the workflow continues an earlier use rather than starting a fresh one. True for over time rolls,
+automation-only activities and spell activities that spend no slot. Always false after [setNotSustainedRoll](../wiki/workflowUtils#setnotsustainedroll).
 
 #### Parameters
 
@@ -785,13 +831,17 @@ Whether this roll is a continuation rather than a fresh use: over time effects, 
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (workflowUtils.isSustainedRoll(workflow)) return;
+```
 
 ***
 
-### modifyDamageAppliedFlat()
+### [modifyDamageAppliedFlat()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L414)
 
 ```ts
 function modifyDamageAppliedFlat(
@@ -801,84 +851,98 @@ function modifyDamageAppliedFlat(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:346](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L346)
-
-Add or subtract a flat amount of damage on one target, recalculating the resulting hit points. Use in the `damageFlatReductions` or `damagePercentReductions` macro passes.
+Add or subtract a flat amount of damage on one target and recalculate its resulting hit points. Use in the
+`damageFlatReductions` or `damagePercentReductions` macro passes. A reduction with no `type` is spread across the
+damage types the target actually takes, in order, and never drops below zero.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `ditem` | `object` | Midi damage item, from `workflow.damageList`. |
-| `modificationAmount` | `number` | Negative to reduce damage. Reductions are capped at the damage dealt. |
+| `modificationAmount` | `number` | Damage to add. Negative to reduce damage. |
 | `options?` | \{ `multiplier?`: `number` \| `"auto"`; `type?`: `string`; \} | Additional options. |
-| `options.multiplier?` | `number` \| `"auto"` | 'auto' applies the target's immunity, resistance and vulnerability. |
-| `options.type?` | `string` | Damage type of the modification. |
+| `options.multiplier?` | `number` \| `"auto"` | Multiplier for the modification. `'auto'` applies the target's save multiplier, immunity, resistance and vulnerability. Defaults to 1. |
+| `options.type?` | `string` | Damage type of the modification. Defaults to `none`. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+// Reduce the damage by 3
+workflowUtils.modifyDamageAppliedFlat(ditem, -3);
+// Add radiant damage, adjusted by the target's defenses
+workflowUtils.modifyDamageAppliedFlat(ditem, roll.total, {type: 'radiant', multiplier: 'auto'});
+```
 
 ***
 
-### negateDamageItemDamage()
+### [negateDamageItemDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L393)
 
 ```ts
 function negateDamageItemDamage(ditem: object): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:333](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L333)
-
-Zero every damage total on a damage item, leaving hit points untouched.
+Zero every damage entry on a damage item and recalculate it, so the target takes no damage.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `ditem` | `object` | Midi damage item, from workflow.damageList. |
+| `ditem` | `object` | Midi damage item, from `workflow.damageList`. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+const ditem = workflow.damageList.find(i => i.actorUuid === actor.uuid);
+workflowUtils.negateDamageItemDamage(ditem);
+```
 
 ***
 
-### preventZeroHP()
+### [preventZeroHP()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L963)
 
 ```ts
 function preventZeroHP(ditem: object, options?: object): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:790](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L790)
-
-Rewrite a damage item so the target survives on the given hit points.
+Rewrite a damage item so the target ends on `targetHP` hit points. A target above `targetHP` also loses all its
+temporary hit points. A target below `targetHP` is healed up to it. Killing outright means the damage leaves the
+target at or below its negative maximum hit points.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `ditem` | `object` | Midi damage item, from workflow.damageList. |
+| `ditem` | `object` | Midi damage item, from `workflow.damageList`. |
 | `options?` | \{ `actor?`: [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs); `deathOnly?`: `boolean`; `killedOutright?`: `boolean`; `targetHP?`: `number`; \} | Additional options. |
-| `options.actor?` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Required by deathOnly and killedOutright. |
+| `options.actor?` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Damaged actor. Required by `deathOnly` and `killedOutright`; without it nothing changes. |
 | `options.deathOnly?` | `boolean` | Only intervene when the damage would kill outright. |
 | `options.killedOutright?` | `boolean` | Only intervene when the damage would not kill outright. |
-| `options.targetHP?` | `number` | Hit points the target is left on. |
+| `options.targetHP?` | `number` | Hit points the target is left on. Defaults to 1. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+if (ditem.newHP > 0) return;
+workflowUtils.preventZeroHP(ditem);
+```
 
 ***
 
-### refundUse()
+### [refundUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L482)
 
 ```ts
 function refundUse(workflow: Workflow): Promise<boolean>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:410](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L410)
-
-Refund what a use consumed, from the deltas the system recorded on its usage card.
+Refund what a use consumed, from the deltas the system recorded on its usage card. The deltas are then cleared from
+the card so the refund cannot repeat.
 
 #### Parameters
 
@@ -886,38 +950,43 @@ Refund what a use consumed, from the deltas the system recorded on its usage car
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow whose use is refunded. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>. False when the card has no deltas or the workflow has no activity.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
+#### Example
 
-Whether anything was refunded.
+```ts
+if (!workflow.targets.size) await workflowUtils.refundUse(workflow);
+```
 
 ***
 
-### removeAttackDisadvantage()
+### [removeAttackDisadvantage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L828)
 
 ```ts
 function removeAttackDisadvantage(workflow: Workflow, source: string): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:685](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L685)
-
-Remove one source of disadvantage midi added to the workflow's attack roll, such as 'range' or 'nearbyFoe'.
+Remove one source of disadvantage midi added to the workflow's attack roll, such as `range` or `nearbyFoe`. Does
+nothing when that source is not present. Use before the attack is rolled.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
-| `source` | `string` | Midi's source key. |
+| `source` | `string` | Midi's attribution key for the source. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.removeAttackDisadvantage(workflow, 'nearbyFoe');
+```
 
 ***
 
-### removeTargets()
+### [removeTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L945)
 
 ```ts
 function removeTargets(
@@ -927,9 +996,7 @@ function removeTargets(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:778](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L778)
-
-Drop tokens from the workflow's targets, and from the user's own targeting.
+Drop tokens from the workflow's targets through [updateTargets](../wiki/workflowUtils#updatetargets), which also resets the user's canvas targets.
 
 #### Parameters
 
@@ -937,15 +1004,19 @@ Drop tokens from the workflow's targets, and from the user's own targeting.
 | ------ | ------ | ------ | ------ |
 | `workflow` | `Workflow` | `undefined` | Workflow in progress. |
 | `tokens` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `undefined` | Tokens to drop. |
-| `userId?` | `string` | `game.user.id` | User whose targets are set. Defaults to the current user. |
+| `userId?` | `string` | `game.user.id` | Id of the user whose canvas targets are set. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await workflowUtils.removeTargets(workflow, [workflow.token.document]);
+```
 
 ***
 
-### rerollDamageDice()
+### [rerollDamageDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L746)
 
 ```ts
 function rerollDamageDice(
@@ -955,25 +1026,29 @@ function rerollDamageDice(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:609](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L609)
-
-Reroll the chosen damage dice of a workflow in place and post the new results.
+Reroll chosen damage dice of the workflow in place and post the new results to chat. Each chosen die keeps its new
+result. Manual rolls are resolved through [rollUtils.resolveManualRolls](../wiki/rollUtils#resolvemanualrolls).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow whose damage rolls change. |
-| `selection` | `string`[] | Die keys from [dialogUtils.selectDie](../wiki/dialogUtils#selectdie). |
+| `selection` | `string`[] | Die keys from [dialogUtils.selectDie](../wiki/dialogUtils#selectdie). Keys that don't resolve are skipped. |
 | `document` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item that supplies roll data and names the reroll. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+const selection = await dialogUtils.selectDie(workflow.damageRolls, item.name, 'Reroll which dice?', {max: 2});
+if (selection) await workflowUtils.rerollDamageDice(workflow, selection, item);
+```
 
 ***
 
-### rerollKeepDamage()
+### [rerollKeepDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L794)
 
 ```ts
 function rerollKeepDamage(
@@ -983,80 +1058,90 @@ function rerollKeepDamage(
 ): Promise<boolean>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L654)
-
-Roll the workflow's damage rolls a second time and keep one set.
+Roll the workflow's damage rolls a second time and keep one set. With `keep` empty, the current user picks a set in a
+dialog. The discarded dice stay on the kept rolls, marked as discarded.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow whose damage rolls change. |
-| `document` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item that names the reroll. |
+| `document` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item that names the reroll and the dialog. |
 | `options?` | \{ `count?`: `number`; `keep?`: `""` \| `"higher"`; \} | Additional options. |
-| `options.count?` | `number` | Only reroll this many rolls from the start of the damage rolls. |
-| `options.keep?` | `""` \| `"higher"` | Keep the higher total, or ask which to keep. |
+| `options.count?` | `number` | Only reroll this many rolls from the start of the damage rolls. Defaults to all. |
+| `options.keep?` | `""` \| `"higher"` | `'higher'` keeps the higher total without asking. Defaults to `''`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>. True when the second set was kept. False when the rolls have no dice.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
+#### Example
 
-True when the second set was kept.
+```ts
+await workflowUtils.rerollKeepDamage(workflow, item, {keep: 'higher'});
+```
 
 ***
 
-### rollConfiguredSource()
+### [rollConfiguredSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L1122)
 
 ```ts
 function rollConfiguredSource(
    bonus: RollBonus, 
    config: object, 
    targets?: Token5e[]
-): Promise<void | Workflow>;
+): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:929](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L929)
-
-Use the item or activity a bonus is configured to roll.
+Use the item or activity a roll bonus is configured to roll. `config.rollItem` uses the whole item through
+[completeItemUse](../wiki/workflowUtils#completeitemuse). Otherwise `config.rollActivity` names an activity id on the item, used through
+[completeActivityUse](../wiki/workflowUtils#completeactivityuse) with `config.consume` as `consumeResources`.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `bonus` | `RollBonus` | `undefined` | Bonus carrying the source document. |
-| `config` | `object` | `undefined` | Generic macro config, supplying rollItem, rollActivity and consume. |
+| `bonus` | `RollBonus` | `undefined` | Bonus carrying the source document or activity. |
+| `config` | `object` | `undefined` | Generic macro config, supplying `rollItem`, `rollActivity` and `consume`. |
 | `targets?` | [`Token5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/canvas/token.mjs)[] | `[]` | Targets the use is rolled against. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>. The workflow, or undefined when nothing was rolled.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void` \| `Workflow`\>
+#### Example
+
+```ts
+await workflowUtils.rollConfiguredSource(bonus, config, [token]);
+```
 
 ***
 
-### setActivity()
+### [setActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L708)
 
 ```ts
 function setActivity(workflow: Workflow, activityData: object): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:581](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L581)
-
-Swap the workflow's activity for a modified copy, by cloning its item in memory.
+Swap the workflow's activity for a modified copy. The item is cloned in memory with the new activity data and passed
+to [setItem](../wiki/workflowUtils#setitem).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `workflow` | `Workflow` | Workflow in progress. |
-| `activityData` | `object` | Replacement data for the activity currently in use. |
+| `activityData` | `object` | Replacement data for the activity in use. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+const activityData = workflow.activity.toObject();
+activityData.damage.parts[0].types = ['force'];
+workflowUtils.setActivity(workflow, activityData);
+```
 
 ***
 
-### setDamageItemDamage()
+### [setDamageItemDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L523)
 
 ```ts
 function setDamageItemDamage(
@@ -1066,33 +1151,35 @@ function setDamageItemDamage(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:441](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L441)
-
-Replace a damage item's total, splitting it across temporary and real hit points.
+Replace the damage a target takes with a single total, then recalculate its resulting hit points and temporary hit
+points. The total goes on the first damage entry and every other entry is zeroed.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `ditem` | `object` | `undefined` | Midi damage item, from workflow.damageList. |
+| `ditem` | `object` | `undefined` | Midi damage item, from `workflow.damageList`. |
 | `damageAmount` | `number` | `undefined` | Replacement damage total. |
-| `adjustRaw?` | `boolean` | `true` | Also overwrite the raw damage detail, which drives the damage card. |
+| `adjustRaw?` | `boolean` | `true` | Also overwrite the raw damage entries shown on the damage card. Defaults to true. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.setDamageItemDamage(ditem, Math.floor(ditem.totalDamage / 2));
+```
 
 ***
 
-### setItem()
+### [setItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L694)
 
 ```ts
 function setItem(workflow: Workflow, item: Item5e): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:572](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L572)
-
-Swap the workflow's item for a modified copy, in memory.
+Swap the workflow's item for a modified copy in memory. The workflow's activity is replaced with the copy's activity
+of the same id.
 
 #### Parameters
 
@@ -1101,35 +1188,44 @@ Swap the workflow's item for a modified copy, in memory.
 | `workflow` | `Workflow` | Workflow in progress. |
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Replacement item, holding an activity with the current activity's id. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+const clone = workflow.item.clone({'system.properties': ['mgc']}, {keepId: true});
+workflowUtils.setItem(workflow, clone);
+```
 
 ***
 
-### setNotSustainedRoll()
+### [setNotSustainedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L511)
 
 ```ts
-function setNotSustainedRoll(workflow: Workflow): void;
+function setNotSustainedRoll(workflow: object | Workflow): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:432](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L432)
-
-Treat this workflow as the initial cast of a spell.
+Mark the workflow as a fresh use, so [isSustainedRoll](../wiki/workflowUtils#issustainedroll) returns false for it.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `workflow` | `Workflow` | Workflow in progress. |
+| `workflow` | `object` \| `Workflow` | Workflow in progress, or an options object for a synthetic roll. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+const options = {};
+workflowUtils.setNotSustainedRoll(options);
+await workflowUtils.syntheticItemRoll(item, [target.document], {options});
+```
 
 ***
 
-### setWorkflowProperty()
+### [setWorkflowProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L540)
 
 ```ts
 function setWorkflowProperty(
@@ -1139,25 +1235,29 @@ function setWorkflowProperty(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:454](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L454)
-
-Stash a value on the workflow under CAT's namespace, for reading in a later pass.
+Store a value on the workflow at `workflowOptions.cat.<path>`, for reading in a later pass with
+[getWorkflowProperty](../wiki/workflowUtils#getworkflowproperty). Passing an options object for a synthetic roll carries the value into that roll's
+workflow.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `workflow` | `object` \| `Workflow` | The workflow, or an options object for a synthetic roll. |
-| `path` | `string` | Dot path below workflowOptions.cat. |
-| `value` | `any` | Value to stash, or damage to apply. |
+| `workflow` | `object` \| `Workflow` | Workflow in progress, or an options object for a synthetic roll. |
+| `path` | `string` | Dot path below `workflowOptions.cat`. |
+| `value` | `any` | Value to store. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+workflowUtils.setWorkflowProperty(workflow, 'divineSmite.used', true);
+```
 
 ***
 
-### specialItemUse()
+### [specialItemUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L358)
 
 ```ts
 function specialItemUse(
@@ -1168,9 +1268,9 @@ function specialItemUse(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:301](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L301)
-
-[syntheticItemRoll](../wiki/workflowUtils#syntheticitemroll) with the item's activation types overridden to special for the use, through a temporary enchantment.
+Use an item with every activation type set to `special`. A temporary enchantment from `sourceFeature` makes the
+change and is deleted once the roll finishes. Rolls through [syntheticActivityRoll](../wiki/workflowUtils#syntheticactivityroll) or
+[syntheticItemRoll](../wiki/workflowUtils#syntheticitemroll).
 
 #### Parameters
 
@@ -1181,15 +1281,19 @@ Defined in: [utilities/workflowUtils.mjs:301](https://github.com/chrisk123999/co
 | `sourceFeature` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Feature granting the special use. Names the enchantment and is its origin. |
 | `options?` | \{ `activity?`: [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs); `consumeResources?`: `boolean`; \} | Additional options. |
 | `options.activity?` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Use this activity of the item rather than the item itself. |
-| `options.consumeResources?` | `boolean` | Spend the resources the activity consumes. |
+| `options.consumeResources?` | `boolean` | Spend the resources the use consumes. Defaults to false. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
+
+```ts
+await workflowUtils.specialItemUse(weapon, [target.document], item, {activity: weapon.system.activities.contents[0]});
+```
 
 ***
 
-### spendScaledCost()
+### [spendScaledCost()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L205)
 
 ```ts
 function spendScaledCost(
@@ -1199,25 +1303,28 @@ function spendScaledCost(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:172](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L172)
-
-Spend an activity's consumption at a scaled amount without triggering its parent.
+Roll a cost activity of an item with its consumption scaled by `amount`, so the cost is spent through midi with no
+targets. Shows a warning when the activity is missing.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to use. |
-| `activityIdentifier` | `string` | The hidden cost activity. |
-| `amount` | `number` | Scaling amount the consumption is multiplied by. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item holding the cost activity. |
+| `activityIdentifier` | `string` | Identifier of the cost activity, usually hidden. |
+| `amount` | `number` | Scaling amount for the consumption, passed to [activityUtils.getConsumptionModifiedActivityData](../wiki/activityUtils#getconsumptionmodifiedactivitydata). |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
+
+```ts
+await workflowUtils.spendScaledCost(item, 'spend-dice', diceCount);
+```
 
 ***
 
-### syntheticActivityDataRoll()
+### [syntheticActivityDataRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L174)
 
 ```ts
 function syntheticActivityDataRoll(
@@ -1228,35 +1335,41 @@ function syntheticActivityDataRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:145](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L145)
-
-[syntheticActivityRoll](../wiki/workflowUtils#syntheticactivityroll) for activity data that is not on the item, such as a modified copy.
+[syntheticActivityRoll](../wiki/workflowUtils#syntheticactivityroll) for activity data that is not saved on the item, such as a modified copy. The activity
+is built in memory on `item`. When the rolling user is another client, the roll runs there through a query and the
+result's token sets are restored; with `fast` on, the query times out after midi's reaction timeout.
 
 #### Parameters
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `activityData` | `object` | Activity data to roll, which need not exist on the item. |
-| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item the in-memory activity belongs to. |
-| `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | Tokens the use is aimed at. |
-| `options?` | \{ `atLevel?`: `number`; `config?`: `object`; `consumeResources?`: `boolean`; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | Additional options. |
-| `options.atLevel?` | `number` | Cast at this spell level, if the actor has an equivalent slot. |
-| `options.config?` | `object` | Merged over the usage config. |
-| `options.consumeResources?` | `boolean` | `true` spends the resources the activity consumes. An array of indices uses those specific consumption targets only. |
-| `options.dialog?` | `object` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | Skip the attack and damage prompts. |
-| `options.message?` | `object` | Chat message configuration. |
-| `options.options?` | `object` | Merged over midi's workflow options. |
-| `options.spellSlot?` | `boolean` | Spend a spell slot. |
-| `options.userId?` | `string` | User the roll is performed as. Defaults to the actor's first owner. |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `activityData` | `object` | `undefined` | Activity data to roll. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | `undefined` | Item the in-memory activity belongs to. |
+| `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `[]` | Tokens the use is aimed at. |
+| `options?` | \{ `atLevel?`: `number`; `config?`: `object`; `consumeResources?`: `boolean` \| `number`[]; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
+| `options.atLevel?` | `number` | `undefined` | Spell level to cast at. Ignored when the actor has no equivalent slot. |
+| `options.config?` | `object` | `{}` | Merged over the usage config. |
+| `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` or `false` spends all or none of the activity's consumption. An array of indices spends only those consumption targets. |
+| `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
+| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
+| `options.message?` | `object` | `{}` | Chat message configuration. |
+| `options.options?` | `object` | `{}` | Merged over midi's options. |
+| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
+| `options.userId?` | `string` | `undefined` | Id of the user the roll runs as. Defaults to the actor's first owner. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
+
+```ts
+const activityData = activity.toObject();
+activityData.damage.parts[0].bonus = '@mod';
+await workflowUtils.syntheticActivityDataRoll(activityData, item, [target.document]);
+```
 
 ***
 
-### syntheticActivityRoll()
+### [syntheticActivityRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L144)
 
 ```ts
 function syntheticActivityRoll(
@@ -1266,9 +1379,7 @@ function syntheticActivityRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:125](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L125)
-
-[completeActivityUse](../wiki/workflowUtils#completeactivityuse) with the prompts skipped and damage rolled automatically.
+[completeActivityUse](../wiki/workflowUtils#completeactivityuse) with `fast` defaulting to true and `autoDamage` always on.
 
 #### Parameters
 
@@ -1277,23 +1388,28 @@ Defined in: [utilities/workflowUtils.mjs:125](https://github.com/chrisk123999/co
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | `undefined` | Activity to use. |
 | `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `[]` | Tokens the use is aimed at. |
 | `options?` | \{ `atLevel?`: `number`; `config?`: `object`; `consumeResources?`: `boolean` \| `number`[]; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
-| `options.atLevel?` | `number` | `undefined` | Cast at this spell level, if the actor has an equivalent slot. |
+| `options.atLevel?` | `number` | `undefined` | Spell level to cast at. Ignored when the actor has no equivalent slot. |
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
-| `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` spends the resources the activity consumes. An array of indices uses those specific consumption targets only. |
+| `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` or `false` spends all or none of the activity's consumption. An array of indices spends only those consumption targets. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. |
+| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
-| `options.options?` | `object` | `{}` | Merged over midi's workflow options. |
-| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. |
-| `options.userId?` | `string` | `undefined` | User the roll is performed as. Defaults to the actor's first owner. |
+| `options.options?` | `object` | `{}` | Merged over midi's options. |
+| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
+| `options.userId?` | `string` | `undefined` | Id of the user the roll runs as. Defaults to the actor's first owner. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>. Undefined when midi declines the use.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
+
+```ts
+const activity = itemUtils.getActivityByIdentifier(item, 'explode');
+await workflowUtils.syntheticActivityRoll(activity, Array.from(workflow.targets));
+```
 
 ***
 
-### syntheticItemDataRoll()
+### [syntheticItemDataRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L322)
 
 ```ts
 function syntheticItemDataRoll(
@@ -1304,35 +1420,41 @@ function syntheticItemDataRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:271](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L271)
-
-[syntheticItemRoll](../wiki/workflowUtils#syntheticitemroll) for item data that is not on the actor, such as a compendium copy.
+[syntheticItemRoll](../wiki/workflowUtils#syntheticitemroll) for item data that is not on the actor, such as a compendium copy. The item is built in
+memory on `actor` and never created. When the rolling user is another client, the roll runs there through a query and
+the result's token sets are restored; with `fast` on, the query times out after midi's reaction timeout.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `itemData` | `object` | `undefined` | Item data to roll, which need not exist on the actor. |
+| `itemData` | `object` | `undefined` | Item data to roll. |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | `undefined` | Actor the in-memory item belongs to. |
 | `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `[]` | Tokens the use is aimed at. |
 | `options?` | \{ `atLevel?`: `number`; `config?`: `object`; `consumeResources?`: `boolean`; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
-| `options.atLevel?` | `number` | `undefined` | Cast at this spell level, if the actor has an equivalent slot. |
+| `options.atLevel?` | `number` | `undefined` | Spell level to cast at. Ignored when the actor has no equivalent slot. |
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
-| `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. |
+| `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. Defaults to true. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. |
+| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
-| `options.options?` | `object` | `{}` | Merged over midi's workflow options. |
-| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. |
-| `options.userId?` | `string` | `undefined` | User the roll is performed as. Defaults to the actor's first owner. |
+| `options.options?` | `object` | `{}` | Merged over midi's options. |
+| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
+| `options.userId?` | `string` | `undefined` | Id of the user the roll runs as. Defaults to the actor's first owner. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
+
+```ts
+const itemData = item.toObject();
+itemData.name = 'Overcharged ' + item.name;
+await workflowUtils.syntheticItemDataRoll(itemData, actor, [target.document]);
+```
 
 ***
 
-### syntheticItemRoll()
+### [syntheticItemRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L294)
 
 ```ts
 function syntheticItemRoll(
@@ -1342,9 +1464,7 @@ function syntheticItemRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:251](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L251)
-
-[completeItemUse](../wiki/workflowUtils#completeitemuse) with the prompts skipped and damage rolled automatically.
+[completeItemUse](../wiki/workflowUtils#completeitemuse) with `fast` defaulting to true and `autoDamage` always on.
 
 #### Parameters
 
@@ -1353,23 +1473,28 @@ Defined in: [utilities/workflowUtils.mjs:251](https://github.com/chrisk123999/co
 | `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | `undefined` | Item to use. |
 | `targets?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | `[]` | Tokens the use is aimed at. |
 | `options?` | \{ `atLevel?`: `number`; `config?`: `object`; `consumeResources?`: `boolean`; `dialog?`: `object`; `fast?`: `boolean`; `message?`: `object`; `options?`: `object`; `spellSlot?`: `boolean`; `userId?`: `string`; \} | `{}` | Additional options. |
-| `options.atLevel?` | `number` | `undefined` | Cast at this spell level, if the actor has an equivalent slot. |
+| `options.atLevel?` | `number` | `undefined` | Spell level to cast at. Ignored when the actor has no equivalent slot. |
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
-| `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. |
+| `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. Defaults to true. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. |
+| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
-| `options.options?` | `object` | `{}` | Merged over midi's workflow options. |
-| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. |
-| `options.userId?` | `string` | `undefined` | User the roll is performed as. Defaults to the actor's first owner. |
+| `options.options?` | `object` | `{}` | Merged over midi's options. |
+| `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
+| `options.userId?` | `string` | `undefined` | Id of the user the roll runs as. Defaults to the actor's first owner. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>. Undefined when midi declines the use.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`Workflow` \| `undefined`\>
+#### Example
+
+```ts
+const workflow = await workflowUtils.syntheticItemRoll(item, [target.document]);
+if (!workflow?.failedSaves.size) return;
+```
 
 ***
 
-### updateTargets()
+### [updateTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/workflowUtils.mjs#L930)
 
 ```ts
 function updateTargets(
@@ -1381,18 +1506,21 @@ function updateTargets(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:766](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L766)
-
-Replace the workflow's targets, and the user's own targeting.
+Replace the workflow's targets and set the same tokens as a user's canvas targets. Another user's targets are set on
+their client through a query.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `workflow` | `Workflow` | `undefined` | Workflow in progress. |
-| `targets` | \| [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] \| [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)\> | `undefined` | Tokens the use is aimed at. |
-| `userId?` | `string` | `game.user.id` | User whose targets are set. Defaults to the current user. |
+| `targets` | \| [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] \| [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)\> | `undefined` | New targets. |
+| `userId?` | `string` | `game.user.id` | Id of the user whose canvas targets are set. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await workflowUtils.updateTargets(workflow, [target.document]);
+```

@@ -2,19 +2,18 @@
 
 # queryUtils
 
-GM and owner lookups and cross-client queries.
+GM and owner lookups, and queries that run CAT code on another user's client.
 
 ## Functions
 
-### dialogUserIds()
+### [dialogUserIds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L85)
 
 ```ts
 function dialogUserIds(userId: string): string[];
 ```
 
-Defined in: [utilities/queryUtils.mjs:69](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L69)
-
-Users who answer a dialog meant for this user.
+Get the users who answer a dialog meant for a user, following CAT's Dialog Answerer setting. A GM, an unknown user,
+or a world with no active GM always answers alone.
 
 #### Parameters
 
@@ -22,15 +21,17 @@ Users who answer a dialog meant for this user.
 | ------ | ------ | ------ |
 | `userId` | `string` | User the dialog is meant for. |
 
-#### Returns
+**Returns:** `string`[]. The player, the active GM, or both.
 
-`string`[]
+#### Example
 
-The player, the GM, or both for Both.
+```ts
+const userIds = queryUtils.dialogUserIds(queryUtils.firstOwner(actor, true));
+```
 
 ***
 
-### firstOwner()
+### [firstOwner()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L67)
 
 ```ts
 function firstOwner(document: Document, useId?: boolean): 
@@ -39,46 +40,49 @@ function firstOwner(document: Document, useId?: boolean):
   | undefined;
 ```
 
-Defined in: [utilities/queryUtils.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L53)
-
-The player who should act for this document, preferring one whose assigned character it is, and falling back to the GM.
+Get the user who should act for a document. Picks an active player who owns it, including through the default
+ownership level, preferring one whose assigned character it is, and otherwise the GM from [gmID](../wiki/queryUtils#gmid). Documents
+with an actor are resolved to it.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to find an owner for. Documents with an actor resolve to it. |
-| `useId?` | `boolean` | Return the id rather than the user document. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to find an owner for. |
+| `useId?` | `boolean` | Return the user id instead of the user document. |
 
-#### Returns
+**Returns:** `string` \| [`User`](https://foundryvtt.com/api/v14/classes/foundry.documents.User.html) \| `undefined`. Undefined when no document is given or no owner or GM is
+                                                    connected.
 
-  \| `string`
-  \| [`User`](https://foundryvtt.com/api/v14/classes/foundry.documents.User.html)
-  \| `undefined`
+#### Example
 
-Undefined when no document is given.
+```ts
+const userId = queryUtils.firstOwner(target.actor, true);
+const confirmed = await dialogUtils.confirm(item.name, 'Use your reaction?', {userId});
+```
 
 ***
 
-### gmID()
+### [gmID()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L13)
 
 ```ts
 function gmID(): string | undefined;
 ```
 
-Defined in: [utilities/queryUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L11)
+Get the id of the GM that queries go to: midi's preferred GM when that user is active, otherwise Foundry's active GM.
+Logs a warning and notifies the user when no GM is connected.
 
-The user id queries should be sent to: midi's preferred GM when active, otherwise the active GM.
+**Returns:** `string` \| `undefined`. Undefined when no GM is connected.
 
-#### Returns
+#### Example
 
-`string` \| `undefined`
-
-Undefined when no GM is connected.
+```ts
+const gmId = queryUtils.gmID();
+```
 
 ***
 
-### gmUser()
+### [gmUser()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L37)
 
 ```ts
 function gmUser(): 
@@ -86,59 +90,63 @@ function gmUser():
   | undefined;
 ```
 
-Defined in: [utilities/queryUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L32)
+Get the user document of the GM that queries go to, as chosen by [gmID](../wiki/queryUtils#gmid).
 
-The user document queries should be sent to.
+**Returns:** [`User`](https://foundryvtt.com/api/v14/classes/foundry.documents.User.html) \| `undefined`. Undefined when no GM is connected.
 
-#### Returns
+#### Example
 
-  \| [`User`](https://foundryvtt.com/api/v14/classes/foundry.documents.User.html)
-  \| `undefined`
-
-Undefined when no GM is connected.
+```ts
+await queryUtils.query('createFolder', queryUtils.gmUser(), {folderData});
+```
 
 ***
 
-### hasPermission()
+### [hasPermission()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L49)
 
 ```ts
 function hasPermission(document: Document, userId: string): boolean;
 ```
 
-Defined in: [utilities/queryUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L41)
-
-Whether this user owns the document, or the actor it belongs to.
+Whether a user has Owner permission on a document. Embedded documents are tested through their actor, and an Activity
+through its item's actor.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to test. An Activity is tested through its item. |
-| `userId` | `string` | User to test ownership for. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to test. |
+| `userId` | `string` | User to test. |
 
-#### Returns
+**Returns:** `boolean`. False when the user does not exist.
 
-`boolean`
+#### Example
+
+```ts
+if (!queryUtils.hasPermission(item, game.user.id)) return;
+```
 
 ***
 
-### isTheGM()
+### [isTheGM()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L28)
 
 ```ts
 function isTheGM(): boolean;
 ```
 
-Defined in: [utilities/queryUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L25)
+Whether this client is the GM that queries go to, as chosen by [gmID](../wiki/queryUtils#gmid). *
 
-Whether this client is the GM that queries are routed to.
+**Returns:** `boolean`
 
-#### Returns
+#### Example
 
-`boolean`
+```ts
+if (!queryUtils.isTheGM()) return;
+```
 
 ***
 
-### query()
+### [query()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/queryUtils.mjs#L107)
 
 ```ts
 function query(
@@ -149,9 +157,9 @@ function query(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/queryUtils.mjs:87](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L87)
-
-Run one of CAT's registered queries on another client.
+Run one of CAT's registered queries on another user's client and wait for its result. Resolves undefined without a
+user, such as [gmUser](../wiki/queryUtils#gmuser) with no GM connected. Throws when the user is inactive, the query fails, or no answer
+arrives before the timeout.
 
 #### Parameters
 
@@ -159,11 +167,13 @@ Run one of CAT's registered queries on another client.
 | ------ | ------ | ------ | ------ |
 | `name` | `string` | `undefined` | Query name, without the `cat.` prefix. |
 | `user` | [`User`](https://foundryvtt.com/api/v14/classes/foundry.documents.User.html) | `undefined` | User whose client runs the query. |
-| `queryData` | `object` | `undefined` | Passed to the query handler. |
-| `timeout?` | `number` | `750` | Milliseconds to wait before giving up. |
+| `queryData` | `object` | `undefined` | JSON-serializable data passed to the query handler. |
+| `timeout?` | `number` | `10000` | Milliseconds to wait for an answer. Defaults to `10000`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>. Whatever the query handler returns.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>
+#### Example
 
-Whatever the query returns.
+```ts
+const uuid = await queryUtils.query('createActor', queryUtils.gmUser(), {actorData});
+```

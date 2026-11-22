@@ -2,72 +2,66 @@
 
 # activityUtils
 
-Activity data, ranges, durations and cost checks.
+Activity reads and data copies: save DCs, cast data, conditions, damage, ranges, durations and consumption.
 
 ## Interfaces
 
-### DamageData
-
-Defined in: [utilities/activityUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L55)
+### [DamageData](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L65)
 
 #### Properties
 
-##### bonus?
+##### [bonus?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L68)
 
 ```ts
 bonus?: string | number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:58](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L58)
-
 What bonus to add to the roll
 
-##### denomination?
+##### [denomination?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L67)
 
 ```ts
 denomination?: string | number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:57](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L57)
-
 How many faces on the dice
 
-##### number?
+##### [number?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L66)
 
 ```ts
 number?: string | number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L56)
-
 The number of dice to roll
 
 ## Functions
 
-### checkCosts()
+### [checkCosts()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L372)
 
 ```ts
 function checkCosts(activity: BaseActivityData, scaling?: number): boolean;
 ```
 
-Defined in: [utilities/activityUtils.mjs:317](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L317)
-
-Returns true when there are enough resources for the required costs on an activity, if any.
+Whether the actor can pay every consumption cost on the activity. Activities without costs return true.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | Activity to check. |
-| `scaling?` | `number` | Scaling level to check at. |
+| `scaling?` | `number` | Scaling steps to check the costs at. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!activityUtils.checkCosts(activity)) return;
+```
 
 ***
 
-### correctSpellLink()
+### [correctSpellLink()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L360)
 
 ```ts
 function correctSpellLink(activity: BaseActivityData, spell: Item): Promise<
@@ -75,59 +69,59 @@ function correctSpellLink(activity: BaseActivityData, spell: Item): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/activityUtils.mjs:307](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L307)
-
-Point a cast activity at a different copy of its spell.
+Point a cast activity at a different copy of its spell, by updating `spell.uuid` through
+[documentUtils.update](../wiki/documentUtils#update).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | Activity to read from. |
-| `spell` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Spell the cast activity should point at. |
+| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | Cast activity to update. |
+| `spell` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Spell the activity should cast. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) \| `undefined`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
-  \| `undefined`\>
+#### Example
+
+```ts
+await activityUtils.correctSpellLink(castActivity, actor.items.getName('Fireball'));
+```
 
 ***
 
-### getCheckDCModifiedActivityData()
+### [getCheckDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L187)
 
 ```ts
 function getCheckDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:162](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L162)
-
-Get a new object of activity data with the existing activity's check DC replaced by a flat value.
+Copy the activity's data with its check DC replaced by a flat formula.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | The activity to use as a base |
-| `dc` | `string` \| `number` | The new check DC |
+| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to copy. |
+| `dc` | `string` \| `number` | New check DC. |
 
-#### Returns
+**Returns:** `object` \| `undefined`. Activity data. Undefined when the activity has no check.
 
-`object` \| `undefined`
+#### Example
 
-Undefined when the activity has no check
+```ts
+const activityData = activityUtils.getCheckDCModifiedActivityData(activity, 15);
+```
 
 ***
 
-### getConditions()
+### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L46)
 
 ```ts
 function getConditions(activity: Activity): Set<string>;
 ```
 
-Defined in: [utilities/activityUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L36)
-
-Get a set of status effect IDs which this activity may convey via its assigned Active Effects.
+The status effect ids this activity can apply. Covers the conditions in its effects, midi-qol's activity statuses,
+and the conditions of its linked `otherActivity`.
 
 #### Parameters
 
@@ -135,13 +129,17 @@ Get a set of status effect IDs which this activity may convey via its assigned A
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
 
-[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
+#### Example
+
+```ts
+if (activityUtils.getConditions(workflow.activity).has('frightened')) return;
+```
 
 ***
 
-### getConsumptionModifiedActivityData()
+### [getConsumptionModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L157)
 
 ```ts
 function getConsumptionModifiedActivityData(
@@ -151,28 +149,29 @@ function getConsumptionModifiedActivityData(
 ): object | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:136](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L136)
-
-Get a new object of activity data with the existing activity's consumption cost replaced.
+Copy the activity's data with one consumption target's amount replaced.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | The activity to use as a base |
-| `value` | `string` \| `number` | The new cost |
-| `options?` | \{ `specificIndex?`: `number`; \} | Additional Options |
-| `options.specificIndex?` | `number` | Which index of consumption targets to replace (defaults to 0) |
+| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to copy. |
+| `value` | `string` \| `number` | New amount, stored as a string. |
+| `options?` | \{ `specificIndex?`: `number`; \} | Additional options. |
+| `options.specificIndex?` | `number` | Index of the consumption target to replace. Defaults to `0`. |
 
-#### Returns
+**Returns:** `object` \| `undefined`. Activity data. Undefined when the activity has no consumption target at that
+                                         index.
 
-`object` \| `undefined`
+#### Example
 
-Undefined when the activity has no such consumption target
+```ts
+const activityData = activityUtils.getConsumptionModifiedActivityData(activity, 2);
+```
 
 ***
 
-### getDamageModifiedActivityData()
+### [getDamageModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L85)
 
 ```ts
 function getDamageModifiedActivityData(
@@ -182,35 +181,39 @@ function getDamageModifiedActivityData(
 ): object;
 ```
 
-Defined in: [utilities/activityUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L70)
-
-Get a new object of activity data with the existing activity's damage data partially replaced.
+Copy the activity's data with one damage or healing part replaced. A formula string, or a part that already uses a
+custom formula, is written as a custom formula. When the activity only includes the item's base damage, that base
+becomes a real part with `@mod` and the item's magical bonus added. Otherwise a missing part at `specificIndex` is
+added.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | The activity to use as a base |
-| `formulaOrObj` | `string` \| [`DamageData`](../wiki/activityUtils#damagedata) | What new damage to use |
-| `options?` | \{ `specificIndex?`: `number`; `types?`: `string`[]; \} | Additional Options |
-| `options.specificIndex?` | `number` | Which index of damage parts to replace (defaults to 0) |
-| `options.types?` | `string`[] | What damage types to use (will use existing if not provided) |
+| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to copy. |
+| `formulaOrObj` | `string` \| [`DamageData`](../wiki/activityUtils#damagedata) | New formula, or new dice and bonus. |
+| `options?` | \{ `specificIndex?`: `number`; `types?`: `string`[]; \} | Additional options. |
+| `options.specificIndex?` | `number` | Index of the damage part to replace. Defaults to `0`. |
+| `options.types?` | `string`[] | New damage or healing types. The existing types are kept when empty. |
 
-#### Returns
+**Returns:** `object`. Activity data, for [syntheticActivity](../wiki/activityUtils#syntheticactivity) or a synthetic roll.
 
-`object`
+#### Example
+
+```ts
+const activityData = activityUtils.getDamageModifiedActivityData(activity, '2d8', {types: ['radiant']});
+```
 
 ***
 
-### getDefaultDamageRolls()
+### [getDefaultDamageRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L335)
 
 ```ts
 function getDefaultDamageRolls(activity: BaseActivityData, options?: object): DamageRoll[];
 ```
 
-Defined in: [utilities/activityUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L285)
-
-The damage rolls this activity would produce, before any workflow changes.
+The damage rolls the activity would produce, before any workflow changes. By default like dice terms are combined and
+a leading `+` is dropped.
 
 #### Parameters
 
@@ -218,27 +221,27 @@ The damage rolls this activity would produce, before any workflow changes.
 | ------ | ------ | ------ |
 | `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | Activity to read from. |
 | `options?` | \{ `attackMode?`: \| `"oneHanded"` \| `"twoHanded"` \| `"offhand"` \| `"ranged"` \| `"thrown"` \| `"thrown-offhand"`; `scaling?`: `number`; `simplify?`: `boolean`; \} | Additional options. |
-| `options.attackMode?` | \| `"oneHanded"` \| `"twoHanded"` \| `"offhand"` \| `"ranged"` \| `"thrown"` \| `"thrown-offhand"` | A key from CONFIG.DND5E.attackModes. |
-| `options.scaling?` | `number` | Scaling steps applied before the damage is read. |
-| `options.simplify?` | `boolean` | Combine like dice terms, respecting damage type and properties. |
+| `options.attackMode?` | \| `"oneHanded"` \| `"twoHanded"` \| `"offhand"` \| `"ranged"` \| `"thrown"` \| `"thrown-offhand"` | A key from `CONFIG.DND5E.attackModes`. |
+| `options.scaling?` | `number` | Scaling steps applied before the damage is read. Defaults to `0`. |
+| `options.simplify?` | `boolean` | Combine like dice terms, respecting damage type and properties. Defaults to `true`. |
 
-#### Returns
+**Returns:** [`DamageRoll`](https://github.com/foundryvtt/dnd5e/blob/master/module/dice/damage-roll.mjs)[]. Unevaluated damage rolls.
 
-[`DamageRoll`](https://github.com/foundryvtt/dnd5e/blob/master/module/dice/damage-roll.mjs)[]
+#### Example
 
-Unevaluated damage rolls.
+```ts
+const formula = activityUtils.getDefaultDamageRolls(activity, {attackMode: 'twoHanded'})[0]?.formula;
+```
 
 ***
 
-### getDependencies()
+### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L271)
 
 ```ts
 function getDependencies(activity: Activity): Set<string>;
 ```
 
-Defined in: [utilities/activityUtils.mjs:231](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L231)
-
-Get a set of the activity's "item use" consumption target IDs
+The ids of the items whose uses this activity consumes.
 
 #### Parameters
 
@@ -246,21 +249,24 @@ Get a set of the activity's "item use" consumption target IDs
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
 
-[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
+#### Example
+
+```ts
+const usesItem = actor.items.get(activityUtils.getDependencies(activity).first());
+```
 
 ***
 
-### getDuration()
+### [getDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L229)
 
 ```ts
 function getDuration(activity: Activity): number | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L196)
-
-Get the activity's duration in seconds.
+The activity's duration in seconds, converted with [effectUtils.durationToSeconds](../wiki/effectUtils#durationtoseconds). Undefined for open-ended
+durations.
 
 #### Parameters
 
@@ -268,21 +274,23 @@ Get the activity's duration in seconds.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** `number` \| `undefined`
 
-`number` \| `undefined`
-
-***
-
-### getEffectDuration()
+#### Example
 
 ```ts
-function getEffectDuration(activity: Activity): object;
+activityUtils.getDuration(activity); // 60 for a 1 minute duration
 ```
 
-Defined in: [utilities/activityUtils.mjs:187](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L187)
+***
 
-Get the activity's duration data.
+### [getEffectDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L217)
+
+```ts
+function getEffectDuration(activity: Activity): EffectDurationData;
+```
+
+The activity's duration as effect duration data, from the system's `getEffectData`.
 
 #### Parameters
 
@@ -290,21 +298,24 @@ Get the activity's duration data.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** `EffectDurationData`
 
-`object`
+#### Example
+
+```ts
+const effectData = documentUtils.getEffectData(item, effectId, {duration: activityUtils.getEffectDuration(workflow.activity)});
+```
 
 ***
 
-### getRange()
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L243)
 
 ```ts
 function getRange(activity: Activity, options?: object): number | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:207](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L207)
-
-Get the activity's maximum range in feet. Touch ranges use the item's reach.
+The activity's maximum range in feet. Feet and meter ranges use midi-qol's range check, which prefers the long range.
+Touch ranges use the item's reach. Undefined for units that aren't lengths, such as `self`.
 
 #### Parameters
 
@@ -312,23 +323,26 @@ Get the activity's maximum range in feet. Touch ranges use the item's reach.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 | `options?` | \{ `token?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); \} | Additional options. |
-| `options.token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measuring from. Defaults to the actor's token in the current scene. |
+| `options.token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measuring from. Defaults to the activity's actor. |
 
-#### Returns
+**Returns:** `number` \| `undefined`
 
-`number` \| `undefined`
+#### Example
+
+```ts
+const range = activityUtils.getRange(activity, {token: workflow.token.document});
+```
 
 ***
 
-### getRecoveryPools()
+### [getRecoveryPools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L289)
 
 ```ts
 function getRecoveryPools(activity: Activity): object[];
 ```
 
-Defined in: [utilities/activityUtils.mjs:245](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L245)
-
-Get the uses this activity restores through its negative consumption targets.
+The uses this activity restores through consumption targets with a negative cost. Only item uses and spell slots are
+returned.
 
 #### Parameters
 
@@ -336,23 +350,25 @@ Get the uses this activity restores through its negative consumption targets.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** `object`[]. Item uses resolve to the item, spell slots to the actor and
+                                                       its slot data.
 
-`object`[]
+#### Example
 
-Item uses resolve to the item, spell slots to the actor and its slot data.
+```ts
+const [{document, uses}] = activityUtils.getRecoveryPools(activity);
+```
 
 ***
 
-### getSaveDC()
+### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L16)
 
 ```ts
 function getSaveDC(activity: Activity): number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L12)
-
-Get the save DC of the activity, if a save, otherwise infer a save DC from the activity's ability, default 10.
+The activity's save DC. Activities other than saves use the DC of the actor's ability for the activity, and `10` when
+the activity has no ability.
 
 #### Parameters
 
@@ -360,21 +376,24 @@ Get the save DC of the activity, if a save, otherwise infer a save DC from the a
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** `number`
 
-`number`
+#### Example
+
+```ts
+const saveDC = activityUtils.getSaveDC(workflow.activity);
+```
 
 ***
 
-### getSavedCastData()
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L29)
 
 ```ts
 function getSavedCastData(activity: Activity): object;
 ```
 
-Defined in: [utilities/activityUtils.mjs:22](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L22)
-
-Get save DC, cast & base levels flagged on the activity (if present, else -1 for the latter values).
+The cast data stashed on the activity. Cast and base level are `-1` when nothing is stashed, and the save DC comes
+from [getSaveDC](../wiki/activityUtils#getsavedc).
 
 #### Parameters
 
@@ -382,9 +401,7 @@ Get save DC, cast & base levels flagged on the activity (if present, else -1 for
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
-
-`object`
+**Returns:** `object`
 
 ##### baseLevel
 
@@ -404,42 +421,52 @@ castLevel: number;
 saveDC: number;
 ```
 
+##### school
+
+```ts
+school: string | undefined;
+```
+
+#### Example
+
+```ts
+const {castLevel, baseLevel} = activityUtils.getSavedCastData(activity);
+```
+
 ***
 
-### getSaveDCModifiedActivityData()
+### [getSaveDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L172)
 
 ```ts
 function getSaveDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L149)
-
-Get a new object of activity data with the existing activity's save DC replaced by a flat value.
+Copy the activity's data with its save DC replaced by a flat formula.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | The activity to use as a base |
-| `dc` | `string` \| `number` | The new save DC |
+| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to copy. |
+| `dc` | `string` \| `number` | New save DC. |
 
-#### Returns
+**Returns:** `object` \| `undefined`. Activity data. Undefined when the activity has no save.
 
-`object` \| `undefined`
+#### Example
 
-Undefined when the activity has no save
+```ts
+const activityData = activityUtils.getSaveDCModifiedActivityData(activity, itemUtils.getSaveDC(item));
+```
 
 ***
 
-### getTemplateSize()
+### [getTemplateSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L259)
 
 ```ts
 function getTemplateSize(activity: Activity): number | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:221](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L221)
-
-Get the size of the activity's area in feet.
+The size of the activity's area in feet. Undefined when the activity has no area.
 
 #### Parameters
 
@@ -447,19 +474,21 @@ Get the size of the activity's area in feet.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
+**Returns:** `number` \| `undefined`
 
-`number` \| `undefined`
+#### Example
+
+```ts
+activityUtils.getTemplateSize(activity); // 20 for a 20 ft radius sphere
+```
 
 ***
 
-### hasDefaultIcon()
+### [hasDefaultIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L307)
 
 ```ts
 function hasDefaultIcon(activity: Activity): boolean;
 ```
-
-Defined in: [utilities/activityUtils.mjs:263](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L263)
 
 Whether the activity still uses its type's default icon.
 
@@ -469,21 +498,17 @@ Whether the activity still uses its type's default icon.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
-
-`boolean`
+**Returns:** `boolean`
 
 ***
 
-### hasDefaultName()
+### [hasDefaultName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L316)
 
 ```ts
 function hasDefaultName(activity: Activity): boolean;
 ```
 
-Defined in: [utilities/activityUtils.mjs:272](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L272)
-
-Whether the activity still uses the default name for its type.
+Whether the activity still uses its type's default name.
 
 #### Parameters
 
@@ -491,29 +516,30 @@ Whether the activity still uses the default name for its type.
 | ------ | ------ | ------ |
 | `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
 
-#### Returns
-
-`boolean`
+**Returns:** `boolean`
 
 ***
 
-### syntheticActivity()
+### [syntheticActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/activityUtils.mjs#L203)
 
 ```ts
 function syntheticActivity(activityData: object, item: Item): Activity;
 ```
 
-Defined in: [utilities/activityUtils.mjs:175](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L175)
-
-Create an in-memory activity based on activity data & an item. Does not modify the item itself.
+Build an in-memory activity from activity data, on an in-memory copy of the item. The item itself is not changed.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activityData` | `object` | Activity data to build an in-memory activity from. |
-| `item` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Item the in-memory activity belongs to. |
+| `activityData` | `object` | Activity data. Its `_id` decides which activity it adds or replaces. |
+| `item` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Item the activity belongs to. |
 
-#### Returns
+**Returns:** [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
 
-[`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
+#### Example
+
+```ts
+const activityData = activityUtils.getDamageModifiedActivityData(activity, '3d6');
+const synthetic = activityUtils.syntheticActivity(activityData, activity.item);
+```

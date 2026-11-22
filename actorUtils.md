@@ -2,34 +2,38 @@
 
 # actorUtils
 
-Actor lookups, traits, spell slots, conditions and resources.
+Actor lookups and changes: effects, items, tokens, traits, spell slots, conditions, action economy and group
+membership.
 
 ## Functions
 
-### addExhaustion()
+### [addExhaustion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L544)
 
 ```ts
 function addExhaustion(actor: Actor5e, amount?: number): Promise<any>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:450](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L450)
-
-Raise an actor's exhaustion, capped at the system's highest level.
+Raise the actor's exhaustion level, capped at the system's highest level. Nothing is updated when the level would not
+change.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | `undefined` | Actor to act on. |
-| `amount?` | `number` | `1` | Levels to add. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | `undefined` | Actor to update. |
+| `amount?` | `number` | `1` | Levels to add. Defaults to `1`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>. Undefined when no update was made.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>
+#### Example
+
+```ts
+await actorUtils.addExhaustion(target.actor);
+```
 
 ***
 
-### addFavorites()
+### [addFavorites()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L677)
 
 ```ts
 function addFavorites(actor: Actor, entities: (
@@ -37,54 +41,61 @@ function addFavorites(actor: Actor, entities: (
 | Item)[]): Promise<void>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:558](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L558)
-
-Add items or activities to this actor's favorites, delegating to a GM when the user lacks permission.
+Add items or activities to the actor's sheet favorites. A GM does it through [queryUtils.query](../wiki/queryUtils#query) when the user
+does not own the actor. Does nothing for actor types without favorites.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
-| `entities` | ( \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html))[] | Items or activities to favourite. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to update. |
+| `entities` | ( \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html))[] | Items or activities to add. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await actorUtils.addFavorites(actor, [item]);
+```
 
 ***
 
-### applyConditions()
+### [applyConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L363)
 
 ```ts
 function applyConditions(
    actor: Actor5e, 
    conditions: string[], 
    options?: object
-): Promise<ActiveEffect>;
+): Promise<
+  | ActiveEffect[]
+| undefined>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:299](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L299)
-
-Create active effects on this actor for each provided condition id, unless the actor is immune or already has
-a dedicated effect for conveying the condition.
+Create the standard status effect for each condition on the actor. Conditions the actor is immune to, or already has
+a status effect for, are skipped. Effects keep the status's fixed id.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to apply to. |
 | `conditions` | `string`[] | Condition ids to apply. |
 | `options?` | \{ `overlay?`: `boolean`; \} | Additional options. |
-| `options.overlay?` | `boolean` | Whether to show the icon as an overlay (default false) |
+| `options.overlay?` | `boolean` | Show the status icon as a token overlay. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[] \| `undefined`\>. Created effects, or undefined when nothing was created.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)\>
+#### Example
+
+```ts
+await actorUtils.applyConditions(target.actor, ['prone']);
+```
 
 ***
 
-### checkTrait()
+### [checkTrait()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L206)
 
 ```ts
 function checkTrait(
@@ -94,25 +105,27 @@ function checkTrait(
 ): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:167](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L167)
-
-Check whether this actor has the trait of the given type.
+Whether the actor's trait set of the given type contains a value. Returns false when the actor has no such trait.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | The actor to check |
-| `type` | `string` | Trait type (e.g. "dr" for damage resistance) |
-| `trait` | `string` | Trait value (e.g. "fire" for resistance to fire) |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
+| `type` | `string` | Trait type, such as `dr` for damage resistances or `ci` for condition immunities. |
+| `trait` | `string` | Trait value, such as `fire`. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (actorUtils.checkTrait(actor, 'ci', 'frightened')) return;
+```
 
 ***
 
-### confirmBonusAction()
+### [confirmBonusAction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L585)
 
 ```ts
 function confirmBonusAction(
@@ -123,9 +136,8 @@ function confirmBonusAction(
 ): Promise<boolean>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:483](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L483)
-
-Ask to spend this actor's bonus action, and mark it used on yes.
+Ask a user to spend the actor's bonus action with [dialogUtils.confirm](../wiki/dialogUtils#confirm), and mark it used on yes. Returns false
+without asking when the bonus action is already used.
 
 #### Parameters
 
@@ -137,176 +149,198 @@ Ask to spend this actor's bonus action, and mark it used on yes.
 | `options?` | \{ `userId?`: `string`; \} | Additional options. |
 | `options.userId?` | `string` | User the dialog is shown to. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>. Whether the bonus action was spent.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
+#### Example
 
-Whether the bonus action was spent.
+```ts
+const userId = queryUtils.firstOwner(actor, true);
+if (!await actorUtils.confirmBonusAction(actor, item.name, 'Use your bonus action?', {userId})) return;
+```
 
 ***
 
-### createActor()
+### [createActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L623)
 
 ```ts
-function createActor(actorData: object): Actor5e;
+function createActor(actorData: object): Promise<Actor5e>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:514](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L514)
-
-Given actor data, create an actor. Socket to the GM if necessary.
+Create a world actor. Users without permission to create actors have a GM create it through [queryUtils.query](../wiki/queryUtils#query).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actorData` | `object` | Actor data to create. |
+| `actorData` | `object` | Actor creation data. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)\>
 
-[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)
+#### Example
+
+```ts
+const summon = await actorUtils.createActor(sourceActor.toObject());
+```
 
 ***
 
-### getBestAbility()
+### [getBestAbility()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L143)
 
 ```ts
 function getBestAbility(actor: Actor5e, abilities?: string[]): string;
 ```
 
-Defined in: [utilities/actorUtils.mjs:115](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L115)
-
-Get this actor's best ability by modifier, provided a list of ability keys.
+Pick the ability with the highest modifier from a list. Ties go to the earlier key, keys the actor doesn't have are
+skipped, and the first key is returned when none exist.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `abilities?` | `string`[] | Abilities to choose between; the best is returned. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
+| `abilities?` | `string`[] | Ability keys to compare. Defaults to all six. |
 
-#### Returns
+**Returns:** `string`. Ability key.
 
-`string`
+#### Example
+
+```ts
+const ability = actorUtils.getBestAbility(actor, ['str', 'dex']);
+```
 
 ***
 
-### getBestSave()
+### [getBestSave()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L158)
 
 ```ts
 function getBestSave(actor: Actor5e, abilities?: string[]): string;
 ```
 
-Defined in: [utilities/actorUtils.mjs:127](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L127)
-
-Get this actor's best saving throw by modifier, provided a list of ability keys.
+Pick the ability with the highest saving throw bonus from a list. Ties go to the earlier key, keys the actor doesn't
+have are skipped, and the first key is returned when none exist.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `abilities?` | `string`[] | Abilities to choose between; the best is returned. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
+| `abilities?` | `string`[] | Ability keys to compare. Defaults to all six. |
 
-#### Returns
+**Returns:** `string`. Ability key.
 
-`string`
+#### Example
+
+```ts
+const save = actorUtils.getBestSave(actor, ['con', 'wis']);
+```
 
 ***
 
-### getBestSkill()
+### [getBestSkill()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L173)
 
 ```ts
 function getBestSkill(actor: Actor5e, skills?: string[]): string;
 ```
 
-Defined in: [utilities/actorUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L139)
-
-Get this actor's best skill by modifier, provided a list of skill keys.
+Pick the skill with the highest total bonus from a list. Ties go to the earlier key, keys the actor doesn't have are
+skipped, and the first key is returned when none exist.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `skills?` | `string`[] | Skills to choose between; the best is returned. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
+| `skills?` | `string`[] | Skill keys to compare. Defaults to every skill in `CONFIG.DND5E.skills`. |
 
-#### Returns
+**Returns:** `string`. Skill key.
 
-`string`
+#### Example
+
+```ts
+const skill = actorUtils.getBestSkill(actor, ['ath', 'acr']);
+```
 
 ***
 
-### getBestTool()
+### [getBestTool()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L188)
 
 ```ts
 function getBestTool(actor: Actor5e, tools?: string[]): string;
 ```
 
-Defined in: [utilities/actorUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L151)
-
-Get this actor's best tool by modifier, provided a list of tool keys.
+Pick the tool with the highest check bonus from a list. A tool the actor has no proficiency entry for uses the
+modifier of its default ability. Ties go to the earlier key, and the first key is returned when none can be scored.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `tools?` | `string`[] | Tools to choose between; the best is returned. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
+| `tools?` | `string`[] | Tool keys to compare. Defaults to every tool in `CONFIG.DND5E.tools`. |
 
-#### Returns
+**Returns:** `string`. Tool key.
 
-`string`
+#### Example
+
+```ts
+const tool = actorUtils.getBestTool(actor, ['thief', 'tinker']);
+```
 
 ***
 
-### getCastableSpells()
+### [getCastableSpells()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L488)
 
 ```ts
 function getCastableSpells(actor: Actor5e, options?: object): Item[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:404](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L404)
-
-Get all spells which are currently castable by the actor, considering each spell's consumption, optionally
-filtering by a list of provided identifiers.
+Get the actor's spells that it can cast right now, as decided by [itemUtils.canCast](../wiki/itemUtils#cancast). Pass `identifiers` to
+check only those spells.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
 | `options?` | \{ `identifiers?`: `string`[]; \} | Additional options. |
 | `options.identifiers?` | `string`[] | Only spells with these identifiers. |
 
-#### Returns
+**Returns:** [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
 
-[`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
+#### Example
+
+```ts
+const spells = actorUtils.getCastableSpells(actor, {identifiers: ['shield', 'absorb-elements']});
+```
 
 ***
 
-### getCR()
+### [getCR()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L655)
 
 ```ts
 function getCR(actor: Actor): number;
 ```
 
-Defined in: [utilities/actorUtils.mjs:541](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L541)
-
-Get this actor's challenge rating, derived from proficiency when it has none.
+Get the actor's challenge rating. Actors without one, such as player characters, get `4 × proficiency bonus - 7`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to read from. |
 
-#### Returns
+**Returns:** `number`
 
-`number`
+#### Example
+
+```ts
+// A character with a +3 proficiency bonus
+actorUtils.getCR(actor); // 5
+```
 
 ***
 
-### getEffectByIdentifier()
+### [getEffectByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L128)
 
 ```ts
 function getEffectByIdentifier(
@@ -319,28 +353,30 @@ function getEffectByIdentifier(
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:103](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L103)
-
-Get the first (or all) effect applicable to this actor which matches the provided identifier.
+Find the effect on an actor with the given CAT identifier, or every match with `multiple`. Searches the effects from
+[getEffects](../wiki/actorUtils#geteffects), without item enchantments.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
 | `identifier` | `string` | Identifier to match. |
 | `options?` | \{ `multiple?`: `boolean`; \} | Additional options. |
-| `options.multiple?` | `boolean` | Whether to return all effects matching the identifier (default false) |
+| `options.multiple?` | `boolean` | Return every matching effect as an array. |
 
-#### Returns
+**Returns:** [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[] \| `undefined`. Undefined when nothing matches and `multiple` is off.
 
-  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
-  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
-  \| `undefined`
+#### Example
+
+```ts
+const effect = actorUtils.getEffectByIdentifier(actor, 'hex');
+if (effect) await documentUtils.deleteDocument(effect);
+```
 
 ***
 
-### getEffectByStatusID()
+### [getEffectByStatusID()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L266)
 
 ```ts
 function getEffectByStatusID(actor: Actor5e, id: string): 
@@ -348,115 +384,127 @@ function getEffectByStatusID(actor: Actor5e, id: string):
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:216](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L216)
-
-Get the active effect created explicitly to convey a given status effect on this actor, if any.
+Get the effect created by toggling a status on the actor, matched by the status's fixed effect id. Effects that only
+grant the status as one of several are not returned; see [getStatusSources](../wiki/actorUtils#getstatussources).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `id` | `string` | Status effect id to match. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
+| `id` | `string` | Status effect id, such as `prone`. |
 
-#### Returns
+**Returns:** [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) \| `undefined`
 
-  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
-  \| `undefined`
+#### Example
+
+```ts
+const prone = actorUtils.getEffectByStatusID(actor, 'prone');
+```
 
 ***
 
-### getEffects()
+### [getEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L20)
 
 ```ts
 function getEffects(actor: Actor5e, options?: object): ActiveEffect[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L16)
-
-Get all applicable effects on an actor, optionally including item-applied enchantments (not by default).
+Get every effect that applies to an actor, including effects transferred from its items. With `includeItemEffects`,
+enchantments applied to the actor's items are added at the end.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
 | `options?` | \{ `includeItemEffects?`: `boolean`; \} | Additional options. |
-| `options.includeItemEffects?` | `boolean` | Also include effects on the actor's items. |
+| `options.includeItemEffects?` | `boolean` | Also include applied enchantments on the actor's items. |
 
-#### Returns
+**Returns:** [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
 
-[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
-
-***
-
-### getEncounterMembers()
+#### Example
 
 ```ts
-function getEncounterMembers(actor: Actor5e): Actor5e[];
+const effects = actorUtils.getEffects(actor, {includeItemEffects: true});
 ```
 
-Defined in: [utilities/actorUtils.mjs:46](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L46)
+***
 
-Given an Encounter actor, get all unique base actors of the Encounter; quantity is ignored.
+### [getEncounterMembers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L58)
+
+```ts
+function getEncounterMembers(actor: Actor5e): Promise<Actor5e[]>;
+```
+
+Resolve the member actors of an Encounter actor. Each member appears once regardless of its quantity, and members
+whose uuid no longer resolves are dropped.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Encounter actor. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]\>
 
-[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
+#### Example
+
+```ts
+const members = await actorUtils.getEncounterMembers(encounter);
+```
 
 ***
 
-### getEncounters()
+### [getEncounters()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L69)
 
 ```ts
 function getEncounters(actor: Actor5e): Actor5e[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L55)
-
-Get all Encounter actors in the world which contain this actor as a member.
+Get every world Encounter actor that lists this actor as a member.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to look for. |
 
-#### Returns
+**Returns:** [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
 
-[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
+#### Example
+
+```ts
+const encounters = actorUtils.getEncounters(actor);
+```
 
 ***
 
-### getEquippedWeapons()
+### [getEquippedWeapons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L612)
 
 ```ts
 function getEquippedWeapons(actor: Actor5e): Item[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:505](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L505)
-
-Get all equipped weapons on this actor.
+Get the actor's equipped weapon items.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
 
-#### Returns
+**Returns:** [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
 
-[`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
+#### Example
+
+```ts
+const weapons = actorUtils.getEquippedWeapons(actor);
+```
 
 ***
 
-### getEquivalentSpellSlotName()
+### [getEquivalentSpellSlotName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L389)
 
 ```ts
 function getEquivalentSpellSlotName(
@@ -466,26 +514,29 @@ function getEquivalentSpellSlotName(
 ): string | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:322](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L322)
-
-Get the slot name (e.g. "spell2") corresponding to a given cast level.
+Get the `system.spells` key, such as `spell2` or `pact`, for slots of exactly this level. With `canCast`, returns the
+first key at this level or higher that still has a slot left.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
 | `level` | `number` | Spell level. |
 | `options?` | \{ `canCast?`: `boolean`; \} | Additional options. |
-| `options.canCast?` | `boolean` | Whether to return only if the actor is able to cast a spell of this slot (default false) |
+| `options.canCast?` | `boolean` | Require an unspent slot, allowing higher levels. |
 
-#### Returns
+**Returns:** `string` \| `undefined`. Undefined when no slot qualifies.
 
-`string` \| `undefined`
+#### Example
+
+```ts
+const slotKey = actorUtils.getEquivalentSpellSlotName(actor, 3, {canCast: true});
+```
 
 ***
 
-### getFirstToken()
+### [getFirstToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L112)
 
 ```ts
 function getFirstToken(actor: Actor5e): 
@@ -493,46 +544,50 @@ function getFirstToken(actor: Actor5e):
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:91](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L91)
-
-Get the first active token representing this actor in the current scene.
+Get the first of the actor's tokens on the viewed scene. See [getTokens](../wiki/actorUtils#gettokens).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to look for. |
 
-#### Returns
+**Returns:** [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) \| `undefined`. Undefined when the actor has no token on the scene.
 
-  \| [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)
-  \| `undefined`
+#### Example
+
+```ts
+const token = actorUtils.getFirstToken(item.actor);
+if (!token) return;
+```
 
 ***
 
-### getGroups()
+### [getGroups()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L34)
 
 ```ts
 function getGroups(actor: Actor5e): Actor5e[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:28](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L28)
-
-Get all Group actors in the world which contain this actor as a member.
+Get every world Group actor that lists this actor as a member.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to look for. |
 
-#### Returns
+**Returns:** [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
 
-[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
+#### Example
+
+```ts
+const party = actorUtils.getGroups(actor)[0];
+```
 
 ***
 
-### getItemByIdentifier()
+### [getItemByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L327)
 
 ```ts
 function getItemByIdentifier(
@@ -545,29 +600,30 @@ function getItemByIdentifier(
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:268](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L268)
-
-Get an item (or all items) on this actor which match the provided identifier.
+Find the item on an actor with the given identifier, or every match with `multiple`. An unknown `type` searches every
+item.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
 | `identifier` | `string` | Identifier to match. |
 | `options?` | \{ `multiple?`: `boolean`; `type?`: `string`; \} | Additional options. |
-| `options.multiple?` | `boolean` | Whether to return all items matching the identifier (default false) |
-| `options.type?` | `string` | The item type to find. Possible values are the keys of CONFIG.Item.typeLabels. |
+| `options.multiple?` | `boolean` | Return every matching item as an array. |
+| `options.type?` | `string` | Item type to limit the search to, a key of `CONFIG.Item.typeLabels`. |
 
-#### Returns
+**Returns:** [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[] \| `undefined`. Undefined when nothing matches and `multiple` is off.
 
-  \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)
-  \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
-  \| `undefined`
+#### Example
+
+```ts
+const rage = actorUtils.getItemByIdentifier(actor, 'rage', {type: 'feat'});
+```
 
 ***
 
-### getItemByIdentifiers()
+### [getItemByIdentifiers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L345)
 
 ```ts
 function getItemByIdentifiers(
@@ -580,75 +636,78 @@ function getItemByIdentifiers(
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:283](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L283)
-
-Get an item (or all items) on this actor which match any of the provided identifiers.
+Find the item on an actor matching any of several identifiers, or every match with `multiple`. An unknown `type`
+searches every item.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `identifiers` | `string`[] | A list of aliases for the same thing. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
+| `identifiers` | `string`[] | Identifiers to match. |
 | `options?` | \{ `multiple?`: `boolean`; `type?`: `string`; \} | Additional options. |
-| `options.multiple?` | `boolean` | Whether to return all items matching the identifiers (default false) |
-| `options.type?` | `string` | The item type to find. Possible values are the keys of CONFIG.Item.typeLabels. |
+| `options.multiple?` | `boolean` | Return every matching item as an array. |
+| `options.type?` | `string` | Item type to limit the search to, a key of `CONFIG.Item.typeLabels`. |
 
-#### Returns
+**Returns:** [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[] \| `undefined`. Undefined when nothing matches and `multiple` is off.
 
-  \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)
-  \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
-  \| `undefined`
+#### Example
+
+```ts
+const channelDivinity = actorUtils.getItemByIdentifiers(actor, ['channel-divinity', 'channel-divinity-paladin']);
+```
 
 ***
 
-### getLevelOrCR()
+### [getLevelOrCR()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L665)
 
 ```ts
 function getLevelOrCR(actor: Actor): number;
 ```
 
-Defined in: [utilities/actorUtils.mjs:549](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L549)
-
-This actor's character level, or its challenge rating when it has no levels.
+Get the actor's character level, or its challenge rating when it has no levels.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to read from. |
 
-#### Returns
+**Returns:** `number`. Zero when the actor has neither.
 
-`number`
+#### Example
+
+```ts
+const level = actorUtils.getLevelOrCR(target.actor);
+```
 
 ***
 
-### getMaxCastLevel()
+### [getMaxCastLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L639)
 
 ```ts
 function getMaxCastLevel(actor: Actor): number;
 ```
 
-Defined in: [utilities/actorUtils.mjs:528](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L528)
-
-Get the highest spell slot level this actor has, counting pact slots.
+Get the highest level of spell slot the actor has, counting pact slots. Spent slots still count.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to read from. |
 
-#### Returns
+**Returns:** `number`. Zero when the actor has no slots.
 
-`number`
+#### Example
 
-Zero when the actor has no slots.
+```ts
+const maxLevel = actorUtils.getMaxCastLevel(actor);
+```
 
 ***
 
-### getSavedCastData()
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L46)
 
 ```ts
 function getSavedCastData(actor: Actor5e): 
@@ -660,120 +719,134 @@ function getSavedCastData(actor: Actor5e):
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L37)
-
-Get CAT-flagged cast data on an actor.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-
-#### Returns
-
-  \| \{
-  `baseLevel?`: `number`;
-  `castLevel?`: `number`;
-  `saveDC?`: `number`;
-\}
-  \| `undefined`
-
-***
-
-### getSense()
-
-```ts
-function getSense(actor: Actor5e, sense: string): number;
-```
-
-Defined in: [utilities/actorUtils.mjs:205](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L205)
-
-Get one of the actor's sense ranges in feet.
+Get the cast data CAT stored in the actor's `cat.castData` flag.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
-| `sense` | `string` | Sense key, such as darkvision. |
 
 #### Returns
 
-`number`
+\{
+  `baseLevel?`: `number`;
+  `castLevel?`: `number`;
+  `saveDC?`: `number`;
+\} \| `undefined`
+
+Undefined when no cast data is stored.
+
+#### Example
+
+```ts
+const castLevel = actorUtils.getSavedCastData(actor)?.castLevel;
+```
 
 ***
 
-### getSize()
+### [getSense()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L252)
 
 ```ts
-function getSize(actor: Actor, returnString?: boolean): string | number;
+function getSense(actor: Actor5e, sense: string): number;
 ```
 
-Defined in: [utilities/actorUtils.mjs:185](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L185)
-
-Get this actor's size.
+Get one of the actor's sense ranges in feet, converted from the actor's sense units.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
-| `returnString?` | `boolean` | Return the size key rather than its numeric rank. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to read from. |
+| `sense` | `string` | Sense key, such as `darkvision`. |
 
-#### Returns
+**Returns:** `number`. Range in feet, or `0` when the actor lacks the sense.
 
-`string` \| `number`
+#### Example
+
+```ts
+const darkvision = actorUtils.getSense(actor, 'darkvision');
+```
 
 ***
 
-### getSpeed()
+### [getSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L228)
+
+```ts
+function getSize(actor: Actor, returnString?: boolean): string | number;
+```
+
+Get the actor's size, as a numeric rank by default or as the size key.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to read from. |
+| `returnString?` | `boolean` | Return the size key, such as `med`, instead of the rank. |
+
+**Returns:** `string` \| `number`
+
+#### Example
+
+```ts
+if (actorUtils.getSize(target.actor) > actorUtils.getSize(actor) + 1) return;
+```
+
+***
+
+### [getSpeed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L240)
 
 ```ts
 function getSpeed(actor: Actor5e, type?: string): number;
 ```
 
-Defined in: [utilities/actorUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L195)
-
-Get one of the actor's speeds in feet.
+Get one of the actor's movement speeds in feet, converted from the actor's movement units.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | `undefined` | Actor to read from. |
-| `type?` | `string` | `'walk'` | Movement type, or max for the fastest. |
+| `type?` | `string` | `'walk'` | Movement type, such as `fly`, or `max` for the fastest. Defaults to `walk`. |
 
-#### Returns
+**Returns:** `number`. Speed in feet, or `0` when the actor lacks that movement type.
 
-`number`
+#### Example
+
+```ts
+const flySpeed = actorUtils.getSpeed(actor, 'fly');
+```
 
 ***
 
-### getSpellSlotKey()
+### [getSpellSlotKey()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L406)
 
 ```ts
 function getSpellSlotKey(actor: Actor, level: string | number): string | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:336](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L336)
-
-Find the `system.spells` key holding slots of a given level, including pact slots.
+Find the `system.spells` key for a slot level, including pact slots. A value that is already a key, such as `pact`,
+is returned as is.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
-| `level` | `string` \| `number` | Spell level. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to read from. |
+| `level` | `string` \| `number` | Spell level or slot key. |
 
-#### Returns
+**Returns:** `string` \| `undefined`. Undefined when the actor has no spell slots or none of that level.
 
-`string` \| `undefined`
+#### Example
+
+```ts
+actorUtils.getSpellSlotKey(actor, 2); // 'spell2'
+```
 
 ***
 
-### getStatusSources()
+### [getStatusSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L279)
 
 ```ts
 function getStatusSources(actor: Actor5e, ids: string[]): 
@@ -781,117 +854,121 @@ function getStatusSources(actor: Actor5e, ids: string[]):
   | undefined;
 ```
 
-Defined in: [utilities/actorUtils.mjs:226](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L226)
-
-Get all active effects that are causing each status.
+Get the effects responsible for any of the given statuses on the actor. When the status effect was created by DAE to
+display a condition, the effects granting that condition are returned instead.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `ids` | `string`[] | One or more status effect id to match. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
+| `ids` | `string`[] | Status effect ids to look for. |
 
-#### Returns
+**Returns:** [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[] \| `undefined`. Undefined when the actor has none of the statuses.
 
-  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
-  \| `undefined`
+#### Example
+
+```ts
+const sources = actorUtils.getStatusSources(actor, ['grappled', 'restrained']);
+```
 
 ***
 
-### getTokens()
+### [getTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L100)
 
 ```ts
 function getTokens(actor: Actor5e): TokenDocument[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:82](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L82)
-
-Get all active tokens representing this actor in the current scene.
+Get the actor's tokens on the viewed scene, as documents. An unlinked token's actor returns only its own token.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to look for. |
 
-#### Returns
+**Returns:** [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]. Empty when the actor has no token on the scene.
 
-[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]
+#### Example
+
+```ts
+const tokens = actorUtils.getTokens(actor);
+```
 
 ***
 
-### getVehicles()
+### [getVehicles()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L83)
 
 ```ts
 function getVehicles(actor: Actor5e, options?: object): Actor5e[];
 ```
 
-Defined in: [utilities/actorUtils.mjs:67](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L67)
-
-Get all Vehicle actors in the world which contain this actor in any of the provided positions.
-Default positions are any of "crew", "passenger", and "draft"
+Get every world Vehicle actor that holds this actor in one of the given positions. All three positions are checked by
+default.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to look for. |
 | `options?` | \{ `positions?`: `string`[]; \} | Additional options. |
-| `options.positions?` | `string`[] | Crew positions to include. |
+| `options.positions?` | `string`[] | Any of `crew`, `passenger` and `draft`. |
 
-#### Returns
+**Returns:** [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
 
-[`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)[]
+#### Example
+
+```ts
+const ships = actorUtils.getVehicles(actor, {positions: ['crew']});
+```
 
 ***
 
-### hasNoReactions()
+### [hasNoReactions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L510)
 
 ```ts
 function hasNoReactions(actor: Actor5e): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:423](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L423)
-
-Whether this actor has the system's `No Reactions` effect.
+Whether the actor has the system's No Reactions effect, matched by its compendium source or icon.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
 
-#### Returns
-
-`boolean`
+**Returns:** `boolean`
 
 ***
 
-### hasSpellSlots()
+### [hasSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L217)
 
 ```ts
 function hasSpellSlots(actor: Actor, atLeast?: number): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:176](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L176)
-
-Whether this actor has any spell slot available at or above a given level.
+Whether the actor has at least one unspent spell slot of `atLeast` level or higher. Pact slots count.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | `undefined` | Actor to act on. |
-| `atLeast?` | `number` | `0` | Minimum slot level. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | `undefined` | Actor to check. |
+| `atLeast?` | `number` | `0` | Minimum slot level. Defaults to any level. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!actorUtils.hasSpellSlots(actor, 1)) return;
+```
 
 ***
 
-### hasStatusFromActor()
+### [hasStatusFromActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L303)
 
 ```ts
 function hasStatusFromActor(
@@ -901,9 +978,8 @@ function hasStatusFromActor(
 ): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:247](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L247)
-
-Whether this actor has one of these statuses from an effect that the source actor applied.
+Whether the actor has an effect granting any of these statuses that `sourceActor` applied. The applier is resolved
+from the effect's origin activity, item, actor or effect.
 
 #### Parameters
 
@@ -913,13 +989,17 @@ Whether this actor has one of these statuses from an effect that the source acto
 | `statusIds` | `string`[] | Status ids to look for. |
 | `sourceActor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor that must have applied the effect. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!actorUtils.hasStatusFromActor(target.actor, ['frightened'], actor)) return;
+```
 
 ***
 
-### hasTools()
+### [hasTools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L753)
 
 ```ts
 function hasTools(
@@ -929,78 +1009,84 @@ function hasTools(
 ): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:624](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L624)
-
-Whether the actor has one of these tools, as a tool item or a check activity on another item.
+Whether the actor has one of these tools, either as a tool item of that base type or as a check activity on another
+item tied to the tool. Only equipped items count by default.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `baseItems` | `string`[] | Tool keys from CONFIG.DND5E.tools. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to search. |
+| `baseItems` | `string`[] | Tool keys from `CONFIG.DND5E.tools`. |
 | `options?` | \{ `equipped?`: `boolean`; \} | Additional options. |
-| `options.equipped?` | `boolean` | Only count equipped items. |
+| `options.equipped?` | `boolean` | Only count equipped items. Defaults to true. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!actorUtils.hasTools(actor, ['thief'])) return;
+```
 
 ***
 
-### hasUsedBonusAction()
+### [hasUsedBonusAction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L557)
 
 ```ts
 function hasUsedBonusAction(actor: Actor5e): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:461](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L461)
-
-Return whether this actor has used their bonus action.
+Whether midi records the actor's bonus action as used.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (actorUtils.hasUsedBonusAction(actor)) return;
+```
 
 ***
 
-### hasUsedReaction()
+### [hasUsedReaction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L502)
 
 ```ts
 function hasUsedReaction(actor: Actor5e): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:415](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L415)
-
-Return whether this actor has used their reaction or has the system's No Reactions effect.
+Whether the actor cannot take a reaction: midi records its reaction as used, or it has the system's No Reactions
+effect.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (actorUtils.hasUsedReaction(target.actor)) return;
+```
 
 ***
 
-### isBloodied()
+### [isBloodied()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L729)
 
 ```ts
 function isBloodied(actor: Actor5e): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:605](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L605)
-
-Whether this actor is at or below half its hit point maximum.
+Whether the actor's hit points are at or below half its effective maximum, rounded down.
 
 #### Parameters
 
@@ -1008,21 +1094,24 @@ Whether this actor is at or below half its hit point maximum.
 | ------ | ------ | ------ |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+const bloodied = workflow.targets.filter(target => actorUtils.isBloodied(target.actor));
+```
 
 ***
 
-### isMasteryEnabled()
+### [isMasteryEnabled()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L599)
 
 ```ts
 function isMasteryEnabled(actor: Actor5e): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:494](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L494)
-
-Whether the Weapon Mastery setting applies masteries for this actor.
+Whether CAT's Weapon Mastery setting applies masteries to this actor. The setting can cover player characters, NPCs
+or both, and characters are actors of type `character`.
 
 #### Parameters
 
@@ -1030,21 +1119,23 @@ Whether the Weapon Mastery setting applies masteries for this actor.
 | ------ | ------ | ------ |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+if (!actorUtils.isMasteryEnabled(actor)) return;
+```
 
 ***
 
-### isWounded()
+### [isWounded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L739)
 
 ```ts
 function isWounded(actor: Actor5e): boolean;
 ```
 
-Defined in: [utilities/actorUtils.mjs:613](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L613)
-
-Whether this actor has lost any hit points.
+Whether the actor's hit points are below its effective maximum.
 
 #### Parameters
 
@@ -1052,42 +1143,48 @@ Whether this actor has lost any hit points.
 | ------ | ------ | ------ |
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to check. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+const wounded = workflow.targets.filter(target => actorUtils.isWounded(target.actor));
+```
 
 ***
 
-### recoverSpellSlots()
+### [recoverSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L442)
 
 ```ts
 function recoverSpellSlots(
    actor: Actor5e, 
    level: string | number, 
    options?: object
-): Promise<void>;
+): Promise<any>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:367](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L367)
-
-Recover spell slots of a given level or slot key (e.g. 2 or "pact").
+Recover spell slots of a level or slot key, never above the slot maximum. Inverse of [spendSpellSlots](../wiki/actorUtils#spendspellslots).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `level` | `string` \| `number` | Spell level. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to update. |
+| `level` | `string` \| `number` | Spell level or slot key, such as `2` or `pact`. |
 | `options?` | \{ `amount?`: `number`; \} | Additional options. |
-| `options.amount?` | `number` | Number of slots. |
+| `options.amount?` | `number` | Number of slots to recover. Defaults to `1`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>. The updated actor, or undefined when nothing changed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await actorUtils.recoverSpellSlots(actor, 'pact', {amount: 2});
+```
 
 ***
 
-### removeFavorites()
+### [removeFavorites()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L707)
 
 ```ts
 function removeFavorites(actor: Actor, entities: (
@@ -1095,68 +1192,75 @@ function removeFavorites(actor: Actor, entities: (
 | Item)[]): Promise<void>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:585](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L585)
-
-Remove items or activities from this actor's favorites, delegating to a GM when the user lacks permission.
+Remove items or activities from the actor's sheet favorites. A GM does it through [queryUtils.query](../wiki/queryUtils#query) when the
+user does not own the actor. Does nothing for actor types without favorites.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
-| `entities` | ( \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html))[] | Items or activities to favourite. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to update. |
+| `entities` | ( \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html))[] | Items or activities to remove. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await actorUtils.removeFavorites(actor, [item]);
+```
 
 ***
 
-### setBonusActionUsed()
+### [setBonusActionUsed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L568)
 
 ```ts
 function setBonusActionUsed(actor: Actor): Promise<void>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:470](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L470)
-
-Mark this actor's bonus action as used for the current round.
+Mark the actor's bonus action as used through midi.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to update. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await actorUtils.setBonusActionUsed(actor);
+```
 
 ***
 
-### setReactionUsed()
+### [setReactionUsed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L531)
 
 ```ts
 function setReactionUsed(actor: Actor): Promise<void>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:440](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L440)
-
-Mark this actor's reaction as used for the current round.
+Mark the actor's reaction as used through midi.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to update. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await actorUtils.setReactionUsed(actor);
+```
 
 ***
 
-### spendHitDice()
+### [spendHitDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L461)
 
 ```ts
 function spendHitDice(
@@ -1171,9 +1275,8 @@ function spendHitDice(
 }>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:379](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L379)
-
-Spend the dice picked with [dialogUtils.selectHitDie](../wiki/dialogUtils#selecthitdie) and roll them.
+Spend the dice picked with [dialogUtils.selectHitDie](../wiki/dialogUtils#selecthitdie) and roll them with the actor's roll data. Class hit dice
+are spent from the class; other items spend their uses and roll their configured `diceSize`.
 
 #### Parameters
 
@@ -1182,7 +1285,7 @@ Spend the dice picked with [dialogUtils.selectHitDie](../wiki/dialogUtils#select
 | `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor whose roll data the roll uses. |
 | `selections` | `false` \| `object`[] | Result of [dialogUtils.selectHitDie](../wiki/dialogUtils#selecthitdie). |
 | `options?` | \{ `roll?`: `boolean`; \} | Additional options. |
-| `options.roll?` | `boolean` | Evaluate a roll of the spent dice. |
+| `options.roll?` | `boolean` | Evaluate a roll of the spent dice. Defaults to true. |
 
 #### Returns
 
@@ -1193,55 +1296,68 @@ Spend the dice picked with [dialogUtils.selectHitDie](../wiki/dialogUtils#select
      \| `undefined`;
 \}\>
 
-Formula is empty and roll undefined when nothing was spent.
+Number of dice spent, their formula, and the evaluated roll. Formula is empty and
+                                 roll undefined when nothing was spent.
+
+#### Example
+
+```ts
+const selections = await dialogUtils.selectHitDie(actor);
+const {roll} = await actorUtils.spendHitDice(actor, selections);
+```
 
 ***
 
-### spendSpellSlots()
+### [spendSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L423)
 
 ```ts
 function spendSpellSlots(
    actor: Actor5e, 
    level: string | number, 
    options?: object
-): Promise<void>;
+): Promise<any>;
 ```
 
-Defined in: [utilities/actorUtils.mjs:350](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L350)
-
-Spend spell slots of a given level or slot key (e.g. 2 or "pact").
+Spend spell slots of a level or slot key, resolved with [getSpellSlotKey](../wiki/actorUtils#getspellslotkey). The remaining count is clamped
+between `0` and the slot maximum. Nothing is updated when the count would not change.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
-| `level` | `string` \| `number` | Spell level. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to update. |
+| `level` | `string` \| `number` | Spell level or slot key, such as `2` or `pact`. |
 | `options?` | \{ `amount?`: `number`; \} | Additional options. |
-| `options.amount?` | `number` | Number of slots. |
+| `options.amount?` | `number` | Number of slots to spend. Defaults to `1`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>. The updated actor, or undefined when nothing changed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
+#### Example
+
+```ts
+await actorUtils.spendSpellSlots(actor, workflow.castData.castLevel);
+```
 
 ***
 
-### typeOrRace()
+### [typeOrRace()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/actorUtils.mjs#L520)
 
 ```ts
 function typeOrRace(actor: Actor): string;
 ```
 
-Defined in: [utilities/actorUtils.mjs:431](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/actorUtils.mjs#L431)
-
-Get this actor's creature type, falling back to its race.
+Get the actor's creature type through midi, falling back to its race.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to act on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor to read from. |
 
-#### Returns
+**Returns:** `string`
 
-`string`
+#### Example
+
+```ts
+if (actorUtils.typeOrRace(target.actor) === 'undead') return;
+```

@@ -2,11 +2,11 @@
 
 # folderUtils
 
-Folder creation and contents.
+Folder creation and folder contents across the world and Actor compendiums.
 
 ## Functions
 
-### createFolder()
+### [createFolder()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/folderUtils.mjs#L14)
 
 ```ts
 function createFolder(folderData: object): Promise<
@@ -14,9 +14,8 @@ function createFolder(folderData: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/folderUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/folderUtils.mjs#L11)
-
-Create a folder through a GM, since players cannot create them.
+Create a folder through the GM client from [queryUtils.gmUser](../wiki/queryUtils#gmuser), even when the caller is the GM. Throws if the
+query fails or times out.
 
 #### Parameters
 
@@ -24,25 +23,24 @@ Create a folder through a GM, since players cannot create them.
 | ------ | ------ | ------ |
 | `folderData` | `object` | Folder creation data. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Folder`](https://foundryvtt.com/api/v14/classes/foundry.documents.Folder.html) \| `undefined`\>. Undefined if the created folder is not found on this client.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| [`Folder`](https://foundryvtt.com/api/v14/classes/foundry.documents.Folder.html)
-  \| `undefined`\>
+#### Example
 
-Undefined if the GM did not create it.
+```ts
+const folder = await folderUtils.createFolder({name: 'CAT Summons', type: 'Actor'});
+```
 
 ***
 
-### getActorsInFolder()
+### [getActorsInFolder()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/folderUtils.mjs#L26)
 
 ```ts
 function getActorsInFolder(folderName: string): Promise<Actor[]>;
 ```
 
-Defined in: [utilities/folderUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/folderUtils.mjs#L20)
-
-World actors in a folder with this name, followed by actors in same-named folders of every Actor compendium.
+Get the world actors in any folder with this name, followed by the actors in same-named folders of every Actor
+compendium. Compendium actors are loaded in full. Only the folder's own contents count, not subfolders.
 
 #### Parameters
 
@@ -50,6 +48,10 @@ World actors in a folder with this name, followed by actors in same-named folder
 | ------ | ------ | ------ |
 | `folderName` | `string` | Folder name to match. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html)[]\>
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html)[]\>
+#### Example
+
+```ts
+const summons = await folderUtils.getActorsInFolder('Find Familiar');
+```

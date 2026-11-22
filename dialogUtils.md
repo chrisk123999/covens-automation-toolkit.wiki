@@ -2,11 +2,12 @@
 
 # dialogUtils
 
-Prompts and confirmation dialogs.
+Prompts and confirmation dialogs built on CAT's dialog window. Every prompt can be shown to another user, and the Who
+Answers Dialogs setting can hand a player's prompt to the GM.
 
 ## Functions
 
-### abilityDialog()
+### [abilityDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L110)
 
 ```ts
 function abilityDialog(
@@ -18,9 +19,8 @@ function abilityDialog(
 ): Promise<string | false>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L89)
-
-Prompt the actor's owner to pick one of their abilities.
+Prompt for one of an actor's abilities, with each button showing the actor's modifier. The best ability, from
+[actorUtils.getBestAbility](../wiki/actorUtils#getbestability), is starred and listed first, and is chosen when the prompt timer runs out.
 
 #### Parameters
 
@@ -28,60 +28,68 @@ Prompt the actor's owner to pick one of their abilities.
 | ------ | ------ | ------ |
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the buttons. |
-| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor whose abilities are offered. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor whose modifiers are shown. |
 | `abilities` | `string`[] | Ability keys to offer. |
 | `options?` | \{ `userId?`: `string`; \} | Additional options. |
-| `options.userId?` | `string` | User shown the dialog. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `false`\>. The chosen ability key, or false if the dialog is closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `false`\>
+#### Example
 
-The chosen ability key, or false if dismissed.
+```ts
+const ability = await dialogUtils.abilityDialog(item.name, 'Choose an ability', actor, ['int', 'wis', 'cha']);
+```
 
 ***
 
-### buildBonusInputs()
+### [buildBonusInputs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L395)
 
 ```ts
 function buildBonusInputs(bonuses: DamageBonus[] | D20Bonus[], options?: object): Promise<
   | {
   hasOptional: boolean;
   inputs: any[];
+  readInputs: Function;
 }
 | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:343](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L343)
-
-Builds the input tree for one optional bonus dialog phase.
+Build the input tree for one phase of the optional bonus dialog, with a running formula header per roll type and the
+bonuses grouped into third-party, optional, contextual and applied sections. Sorts `bonuses` by name in place.
+Toggling, scaling or retargeting a bonus in the dialog updates the bonus objects directly.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `bonuses` | `DamageBonus`[] \| `D20Bonus`[] | Bonuses offered in this phase. |
-| `options?` | \{ `committed?`: `DamageBonus`[] \| `D20Bonus`[]; `damageRolls?`: [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[]; `missed?`: `boolean`; `outcome?`: `string`; `rolls?`: [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[]; `spent?`: `any`; `workflow?`: `Workflow`; \} | Additional options. |
-| `options.committed?` | `DamageBonus`[] \| `D20Bonus`[] | Bonuses already applied in earlier phases. |
-| `options.damageRolls?` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[] | Damage roll(s) already built for this workflow. |
-| `options.missed?` | `boolean` | True once the roll is known to have failed. |
-| `options.outcome?` | `string` | Localized hit/miss or success/failure label, once it is known. |
-| `options.rolls?` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[] | The d20 roll(s) to which selected bonuses will be added. |
+| `options?` | \{ `committed?`: `DamageBonus`[] \| `D20Bonus`[]; `damageRolls?`: [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[]; `outcome?`: \{ `noDC?`: `boolean`; `success?`: `boolean`; \}; `rolls?`: [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[]; `spent?`: `any`; `workflow?`: `Workflow`; \} | Additional options. |
+| `options.committed?` | `DamageBonus`[] \| `D20Bonus`[] | Bonuses already applied in earlier phases, listed as locked. |
+| `options.damageRolls?` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[] | Damage rolls already built for this workflow. |
+| `options.outcome?` | \{ `noDC?`: `boolean`; `success?`: `boolean`; \} | Known result of the roll, once there is one. |
+| `options.outcome.noDC?` | `boolean` | The roll has no DC to compare against. |
+| `options.outcome.success?` | `boolean` | Whether the roll hit or succeeded. |
+| `options.rolls?` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[] | The d20 rolls that selected bonuses are added to. |
 | `options.spent?` | `any` | Resources committed in earlier phases. |
 | `options.workflow?` | `Workflow` | Workflow the bonuses belong to. |
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| \{
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<\{
   `hasOptional`: `boolean`;
   `inputs`: `any`[];
-\}
-  \| `undefined`\>
+  `readInputs`: [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function);
+\} \| `undefined`\>
+
+Undefined when there are no bonuses, committed bonuses or
+                                                       rolls. `hasOptional` is false when nothing in the phase can be
+                                                       changed. `readInputs` copies the dialog result back onto the
+                                                       bonuses.
 
 ***
 
-### buttonDialog()
+### [buttonDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L86)
 
 ```ts
 function buttonDialog(
@@ -92,40 +100,39 @@ function buttonDialog(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L68)
-
-Prompt with a row of buttons.
+Prompt with one button per choice. Clicking a button confirms it immediately.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
+| `content` | `string` | Text shown above the buttons. |
 | `buttons` | \[`string`, `any`, `object`\][] | Label, value, then options such as `image`. |
 | `options?` | \{ `displayAsRows?`: `boolean`; `sort?`: `"alphabetical"` \| `null`; `timeoutValue?`: `any`; `userId?`: `string`; \} | Additional options. |
-| `options.displayAsRows?` | `boolean` | Lay the buttons out in rows. |
-| `options.sort?` | `"alphabetical"` \| `null` | How the entries are ordered. |
-| `options.timeoutValue?` | `any` | Value chosen when the prompt timer runs out, instead of dismissing. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.displayAsRows?` | `boolean` | Stack the buttons one per row. Defaults to true. |
+| `options.sort?` | `"alphabetical"` \| `null` | Sort the buttons by label. Unsorted by default. |
+| `options.timeoutValue?` | `any` | Value chosen when the prompt timer runs out. Without one, the timer closes the dialog. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>. The chosen value, or false if the dialog is closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>
+#### Example
 
-The chosen value, or false if dismissed.
+```ts
+const choice = await dialogUtils.buttonDialog(item.name, 'Choose an effect', [['Blinded', 'blinded'], ['Deafened', 'deafened']]);
+if (!choice) return;
+```
 
 ***
 
-### clearRemembered()
+### [clearRemembered()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L809)
 
 ```ts
 function clearRemembered(scopeId?: string): void;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:727](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L727)
-
-Forget remembered dialog choices.
+Forget choices remembered by [selectDamageType](../wiki/dialogUtils#selectdamagetype) on this client.
 
 #### Parameters
 
@@ -133,75 +140,87 @@ Forget remembered dialog choices.
 | ------ | ------ | ------ |
 | `scopeId?` | `string` | Combat or workflow id. Clears every choice when omitted. |
 
-#### Returns
+**Returns:** `void`
 
-`void`
+#### Example
+
+```ts
+dialogUtils.clearRemembered(combat.id);
+```
 
 ***
 
-### confirm()
+### [confirm()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L895)
 
 ```ts
 function confirm(
    title: string, 
    content: string, 
    options?: object
-): Promise<boolean | undefined>;
+): Promise<boolean | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:802](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L802)
-
-Ask a yes or no question.
+Ask a yes or no question. Content longer than 100 characters widens the window.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
+| `content` | `string` | Question text. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `timer?`: `boolean`; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.timer?` | `boolean` | Run the prompt timer. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'yesNo'`. |
+| `options.timer?` | `boolean` | Run the prompt timer. Defaults to true. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the timer runs
+                                         out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
+#### Example
+
+```ts
+const useSmite = await dialogUtils.confirm(item.name, 'Use Divine Smite?');
+if (!useSmite) return;
+```
 
 ***
 
-### confirmRecoverUses()
+### [confirmRecoverUses()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L980)
 
 ```ts
 function confirmRecoverUses(
    document: Document, 
    documentWithUses: Document, 
    options?: object
-): Promise<boolean | undefined>;
+): Promise<boolean | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:870](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L870)
-
-Ask whether to use a document to recover another document's uses.
+[confirm](../wiki/dialogUtils#confirm) asking whether to use a document to recover another document's uses, titled Confirm. The question
+shows the spent and maximum uses of `documentWithUses`. Does not recover the uses.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, which names and illustrates the prompt. |
-| `documentWithUses` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document whose uses are recovered. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, named in the question. |
+| `documentWithUses` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item or activity whose uses would be recovered. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `spent?`: `number`; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'yesNo'`. |
 | `options.spent?` | `number` | Override the spent count shown. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the
+                                                     timer runs out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
+#### Example
+
+```ts
+if (!await dialogUtils.confirmRecoverUses(item, channelDivinity)) return;
+```
 
 ***
 
-### confirmUseExtraCost()
+### [confirmUseExtraCost()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L928)
 
 ```ts
 function confirmUseExtraCost(
@@ -209,31 +228,34 @@ function confirmUseExtraCost(
    quantity: number, 
    resource: string, 
    options?: object
-): Promise<boolean | undefined>;
+): Promise<boolean | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:829](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L829)
-
-Ask whether to use a document at an additional resource cost.
+[confirm](../wiki/dialogUtils#confirm) asking whether to use a document by spending an amount of a resource, titled Confirm.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, which names and illustrates the prompt. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, named in the question. |
 | `quantity` | `number` | How much of the resource would be spent. |
-| `resource` | `string` | Resource that would be spent. |
+| `resource` | `string` | Resource name shown in the question. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'yesNo'`. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the timer
+                                             runs out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
+#### Example
+
+```ts
+if (!await dialogUtils.confirmUseExtraCost(item, 2, 'Sorcery Points')) return;
+```
 
 ***
 
-### confirmUseForRollTotal()
+### [confirmUseForRollTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L962)
 
 ```ts
 function confirmUseForRollTotal(
@@ -241,86 +263,96 @@ function confirmUseForRollTotal(
    name: string, 
    rollTotal: number, 
    options?: object
-): Promise<boolean | undefined>;
+): Promise<boolean | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:856](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L856)
-
-Ask whether to use a document against a named roll, showing what that roll would become.
+[confirm](../wiki/dialogUtils#confirm) asking whether to use a document on a named roll, with that roll's total shown in the question,
+titled Confirm.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, which names and illustrates the prompt. |
-| `name` | `string` | What the roll belongs to. |
-| `rollTotal` | `number` | Total shown so the player can judge the choice. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, named in the question. |
+| `name` | `string` | What the roll belongs to, such as a token or actor name. |
+| `rollTotal` | `number` | Roll total shown in the question. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'yesNo'`. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the timer
+                                             runs out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
-
-***
-
-### confirmUseItem()
+#### Example
 
 ```ts
-function confirmUseItem(document: Document, options?: object): Promise<boolean | undefined>;
+if (!await dialogUtils.confirmUseForRollTotal(item, token.name, roll.total)) return;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:815](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L815)
+***
 
-Ask whether to use a document.
+### [confirmUseItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L911)
+
+```ts
+function confirmUseItem(document: Document, options?: object): Promise<boolean | null>;
+```
+
+[confirm](../wiki/dialogUtils#confirm) asking whether to use a document, titled Confirm.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, which names and illustrates the prompt. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, named in the question. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'yesNo'`. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the timer
+                                             runs out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
+#### Example
+
+```ts
+if (!await dialogUtils.confirmUseItem(item, {userId: queryUtils.firstOwner(actor, true)})) return;
+```
 
 ***
 
-### confirmUseRollTotal()
+### [confirmUseRollTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L944)
 
 ```ts
 function confirmUseRollTotal(
    document: Document, 
    rollTotal: number, 
    options?: object
-): Promise<boolean | undefined>;
+): Promise<boolean | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:842](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L842)
-
-Ask whether to use a document, showing what the roll would become.
+[confirm](../wiki/dialogUtils#confirm) asking whether to use a document, with a roll total shown in the question, titled Confirm.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, which names and illustrates the prompt. |
-| `rollTotal` | `number` | Total shown so the player can judge the choice. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document being used, named in the question. |
+| `rollTotal` | `number` | Roll total shown in the question. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'yesNo'`. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the timer
+                                             runs out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
+#### Example
+
+```ts
+if (!await dialogUtils.confirmUseRollTotal(item, workflow.attackTotal)) return;
+```
 
 ***
 
-### distanceDialog()
+### [distanceDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L134)
 
 ```ts
 function distanceDialog(
@@ -331,39 +363,41 @@ function distanceDialog(
 ): Promise<number>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:108](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L108)
-
-Offer distance buttons in feet, labelled in the scene's units.
+Prompt for a distance with one button per value, labeled in the scene's units with
+[distanceUtils.formatDistance](../wiki/distanceUtils#formatdistance). With `none`, a button worth `0` is listed first.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `title` | `string` | Dialog title. |
-| `content` | `string` | Dialog content. |
+| `title` | `string` | Window title. |
+| `content` | `string` | Text shown above the buttons. |
 | `distances` | `number`[] | Distances in feet. |
 | `options?` | \{ `none?`: `string`; `scene?`: [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html); `userId?`: `string`; \} | Additional options. |
-| `options.none?` | `string` | Label for the button that picks no distance. |
-| `options.scene?` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene whose units label the buttons. |
-| `options.userId?` | `string` | User shown the dialog. |
+| `options.none?` | `string` | Label for a first button that picks no distance. |
+| `options.scene?` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene whose units label the buttons. Defaults to the viewed scene. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`number`\>. The chosen distance in feet. `0` for the none button or when the
+                                                  dialog is closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`number`\>
+#### Example
 
-The chosen distance in feet, 0 for none.
+```ts
+const distance = await dialogUtils.distanceDialog(item.name, 'How far to push?', [5, 10], {none: 'Don\'t push', scene: token.parent});
+if (!distance) return;
+```
 
 ***
 
-### getSpellSlotOptions()
+### [getSpellSlotOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L687)
 
 ```ts
 function getSpellSlotOptions(actor: Actor): object[];
 ```
 
-Defined in: [utilities/dialogUtils.mjs:630](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L630)
-
-Combobox options for this actor's spell slots that have a use left, lowest level first.
+Combobox options for an actor's spell slots that have a use left, lowest level first. Pact slots show their level in
+the label.
 
 #### Parameters
 
@@ -371,21 +405,25 @@ Combobox options for this actor's spell slots that have a use left, lowest level
 | ------ | ------ | ------ |
 | `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the slots belong to. |
 
-#### Returns
+**Returns:** `object`[]. `value` is the slot key, such as `spell3` or `pact`.
 
-`object`[]
+#### Example
+
+```ts
+const options = dialogUtils.getSpellSlotOptions(actor);
+const slot = await dialogUtils.selectDialog(item.name, 'Spend which slot?', {label: 'DND5E.SpellSlots', name: 'slot', options: {options}});
+```
 
 ***
 
-### getTokenName()
+### [getTokenName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L25)
 
 ```ts
 function getTokenName(token: TokenDocument, options?: object): string;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:19](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L19)
-
-A token's name for display, replaced with a generic label when names are hidden.
+A token's name for display. When names are hidden, tokens with a neutral, hostile or secret disposition get a generic
+Unknown Target label instead, while friendly tokens keep their name.
 
 #### Parameters
 
@@ -393,17 +431,22 @@ A token's name for display, replaced with a generic label when names are hidden.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to name. |
 | `options?` | \{ `counter?`: \{ `value?`: `number`; \}; `hide?`: `boolean`; \} | Additional options. |
-| `options.counter?` | \{ `value?`: `number`; \} | Running count used to number hidden names. |
+| `options.counter?` | \{ `value?`: `number`; \} | Running count that numbers hidden names. Incremented on each hidden name. |
 | `options.counter.value?` | `number` | Next number to use. |
-| `options.hide?` | `boolean` | Replace the name with a generic label. |
+| `options.hide?` | `boolean` | Hide the name. Defaults to CAT's Hide Names setting. |
 
-#### Returns
+**Returns:** `string`
 
-`string`
+#### Example
+
+```ts
+const counter = {value: 1};
+const labels = targets.map(target => dialogUtils.getTokenName(target, {counter}));
+```
 
 ***
 
-### numberDialog()
+### [numberDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L153)
 
 ```ts
 function numberDialog(
@@ -414,8 +457,6 @@ function numberDialog(
 ): Promise<number | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:125](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L125)
-
 Prompt for a single number.
 
 #### Parameters
@@ -423,51 +464,58 @@ Prompt for a single number.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
+| `content` | `string` | Text shown above the input. |
 | `input?` | \{ `label`: `string`; `name`: `string`; `options`: `object`; \} | Input label, name and options. |
 | `input.label` | `string` | Label, localized. |
 | `input.name` | `string` | Input name. |
 | `input.options` | `object` | Number input options, such as `min` and `max`. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'okCancel'`. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`number` \| `undefined`\>. The entered number, or undefined if cancelled or closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`number` \| `undefined`\>
+#### Example
+
+```ts
+const amount = await dialogUtils.numberDialog(item.name, 'How many hit points?', {label: 'DND5E.HitPoints', name: 'amount', options: {min: 1, max: 10}});
+```
 
 ***
 
-### queuedConfirmDialog()
+### [queuedConfirmDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L995)
 
 ```ts
 function queuedConfirmDialog(
    title: string, 
    content: string, 
    options?: object
-): Promise<boolean | undefined>;
+): Promise<boolean | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:882](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L882)
-
-[confirm](../wiki/dialogUtils#confirm), queued so this user is not shown two dialogs at once.
+[confirm](../wiki/dialogUtils#confirm) with Yes and No buttons, queued with [runQueuedDialog](../wiki/dialogUtils#runqueueddialog). The dialog waits until that user's
+earlier queued dialogs are answered.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
+| `content` | `string` | Question text. |
 | `options?` | \{ `userId?`: `string`; \} | Additional options. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `null`\>. True for Yes, false for No. Null if the dialog is closed or the timer runs out.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean` \| `undefined`\>
+#### Example
+
+```ts
+const accept = await dialogUtils.queuedConfirmDialog(item.name, 'Accept the Bless?', {userId: queryUtils.firstOwner(target.actor, true)});
+```
 
 ***
 
-### runDialog()
+### [runDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L48)
 
 ```ts
 function runDialog(
@@ -477,33 +525,37 @@ function runDialog(
    inputs: any[], 
    buttons?: string | any[], 
    config?: object
-): Promise<object | undefined>;
+): Promise<object | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L36)
-
-Show a dialog to a user, through a query when it is not the current user. `DialogApp.dialog` reroutes it by the Who Answers Dialogs setting.
+Show a raw CAT dialog to a user, sending it through a query when that user is not the current one. The Who Answers
+Dialogs setting can redirect a player's dialog to the GM or show it to both, and the first answer wins. The other
+prompts in this module are built on it.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `userId` | `string` | User the dialog is meant for. |
-| `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
-| `inputs` | `any`[] | Input tree consumed by `DialogApp`. |
-| `buttons?` | `string` \| `any`[] | Button set, or button definitions. |
-| `config?` | `object` | Application options such as width and height. |
+| `title` | `string` | Window title, localized. |
+| `content` | `string` | Text shown above the inputs, localized. |
+| `inputs` | `any`[] | Input tree, as `[type, fields, options]` groups. |
+| `buttons?` | `string` \| `any`[] | Button set such as `'yesNo'` or `'okCancel'`, or button definitions. |
+| `config?` | `object` | Application options such as `width` and `height`. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `null`\>. Values keyed by input name, plus `buttons` holding the chosen button. Null if the
+                                 dialog is closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `undefined`\>
+#### Example
 
-Keyed by input name, plus `buttons` for the chosen button.
+```ts
+const result = await dialogUtils.runDialog(game.user.id, item.name, 'Choose a mode', inputs, 'okCancel');
+if (!result?.buttons) return;
+```
 
 ***
 
-### runQueuedDialog()
+### [runQueuedDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L64)
 
 ```ts
 function runQueuedDialog(
@@ -513,31 +565,29 @@ function runQueuedDialog(
    inputs: any[], 
    buttons?: string | any[], 
    config?: object
-): Promise<object | undefined>;
+): Promise<object | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L50)
-
-[runDialog](../wiki/dialogUtils#rundialog), queued so this user is not shown two dialogs at once.
+[runDialog](../wiki/dialogUtils#rundialog), but queued on the answering client. The dialog waits until that user's earlier queued dialogs are
+answered.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `userId` | `string` | User the dialog is meant for. |
-| `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
-| `inputs` | `any`[] | Input tree consumed by `DialogApp`. |
-| `buttons?` | `string` \| `any`[] | Button set, or button definitions. |
-| `config?` | `object` | Application options such as width and height. |
+| `title` | `string` | Window title, localized. |
+| `content` | `string` | Text shown above the inputs, localized. |
+| `inputs` | `any`[] | Input tree, as `[type, fields, options]` groups. |
+| `buttons?` | `string` \| `any`[] | Button set such as `'yesNo'` or `'okCancel'`, or button definitions. |
+| `config?` | `object` | Application options such as `width` and `height`. |
 
-#### Returns
-
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `undefined`\>
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `null`\>. Values keyed by input name, plus `buttons` holding the chosen button. Null if the
+                                 dialog is closed.
 
 ***
 
-### selectDamageType()
+### [selectDamageType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L784)
 
 ```ts
 function selectDamageType(
@@ -548,33 +598,39 @@ function selectDamageType(
 ): Promise<string | false>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:704](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L704)
-
-Prompt for one damage type, with the system's icons.
+Prompt for one damage type with a button per type and the system's icons. More than four types are grouped under
+headings. With `remember` and `rememberKey`, a Remember checkbox stores the choice on this client, and later calls
+with the same key and types return it without a prompt until [clearRemembered](../wiki/dialogUtils#clearremembered) runs.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `damageTypes` | `string`[] | Damage types to choose between. |
+| `damageTypes` | `string`[] | Damage type keys to choose between. |
 | `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
+| `content` | `string` | Text shown above the buttons. |
 | `options?` | \{ `addNo?`: `boolean`; `remember?`: `"combat"` \| `"cast"`; `rememberKey?`: \{ `scopeId`: `string`; `uuid`: `string`; \}; `sort?`: `"alphabetical"` \| `null`; `userId?`: `string`; \} | Additional options. |
-| `options.addNo?` | `boolean` | Append a decline button returning false. |
+| `options.addNo?` | `boolean` | Append a No button that returns false. |
 | `options.remember?` | `"combat"` \| `"cast"` | Offer to reuse the choice for the rest of this combat or cast. |
 | `options.rememberKey?` | \{ `scopeId`: `string`; `uuid`: `string`; \} | Key the remembered choice is stored under. |
 | `options.rememberKey.scopeId` | `string` | Combat or workflow id. |
 | `options.rememberKey.uuid` | `string` | Uuid of the document asking. |
-| `options.sort?` | `"alphabetical"` \| `null` | How the entries are ordered. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.sort?` | `"alphabetical"` \| `null` | Sort the buttons by label. Unsorted by default. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `false`\>. The chosen damage type. False if `damageTypes` is empty, No is chosen,
+                                             or the dialog is closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `false`\>
+#### Example
+
+```ts
+const damageType = await dialogUtils.selectDamageType(['acid', 'cold', 'fire', 'lightning', 'thunder'], item.name, 'Choose a damage type');
+if (!damageType) return;
+```
 
 ***
 
-### selectDialog()
+### [selectDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L184)
 
 ```ts
 function selectDialog(
@@ -585,34 +641,36 @@ function selectDialog(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:152](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L152)
-
-Prompt for one entry from a dropdown. Bare strings are accepted in place of `{value, label}` pairs.
+Prompt for one entry from a dropdown. Bare strings are accepted in place of `{value, label}` pairs, and an empty list
+shows a single None entry. The entries are written back onto `input.options.options`.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `title` | `string` | Window title. |
-| `content` | `string` | Text shown above the inputs. |
+| `content` | `string` | Text shown above the input. |
 | `input?` | \{ `label`: `string`; `name`: `string`; `options`: `object`; \} | Input label, name and options. |
 | `input.label` | `string` | Label, localized. |
 | `input.name` | `string` | Input name. |
 | `input.options` | `object` | Input options, with the entries under `options`. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `sort?`: `"alphabetical"` \| `null`; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
-| `options.sort?` | `"alphabetical"` \| `null` | How the entries are ordered. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.buttons?` | `string` \| `any`[] | Button set. Defaults to `'okCancel'`. |
+| `options.sort?` | `"alphabetical"` \| `null` | Sort the entries by label. Unsorted by default. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>. The chosen value, or undefined if cancelled or closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>
+#### Example
 
-The chosen value.
+```ts
+const options = [{value: 'fire', label: 'Fire'}, {value: 'cold', label: 'Cold'}];
+const choice = await dialogUtils.selectDialog(item.name, 'Choose an element', {label: 'DND5E.DamageType', name: 'element', options: {options}});
+```
 
 ***
 
-### selectDie()
+### [selectDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L1107)
 
 ```ts
 function selectDie(
@@ -623,10 +681,8 @@ function selectDie(
 ): Promise<false | string[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:975](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L975)
-
-Prompt for individual dice across evaluated rolls, skipping deterministic terms.
-Fetch selected dice like so:
+Prompt for individual dice results across evaluated rolls, skipping deterministic terms and discarded dice. Dice
+inside function and parenthetical terms are offered too.
 
 #### Parameters
 
@@ -634,30 +690,28 @@ Fetch selected dice like so:
 | ------ | ------ | ------ | ------ |
 | `rolls?` | [`Roll`](https://foundryvtt.com/api/v14/classes/foundry.dice.Roll.html)[] | `[]` | Rolls whose dice may be chosen. |
 | `title?` | `string` | `undefined` | Window title. |
-| `content?` | `string` | `undefined` | Text shown above the inputs. |
+| `content?` | `string` | `undefined` | Text shown above the dice. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `damageTypes?`: `string`[]; `max?`: `number`; `userId?`: `string`; \} | `{}` | Additional options. |
-| `options.buttons?` | `string` \| `any`[] | `'okCancel'` | Button set for the dialog. |
+| `options.buttons?` | `string` \| `any`[] | `'okCancel'` | Button set. Defaults to `'okCancel'`. |
 | `options.damageTypes?` | `string`[] | `undefined` | Only offer dice from rolls of these damage types. |
-| `options.max?` | `number` | `1` | Total dice selectable. |
-| `options.userId?` | `string` | `game.user.id` | User the dialog is shown to. |
+| `options.max?` | `number` | `1` | Total dice selectable. Defaults to 1. |
+| `options.userId?` | `string` | `game.user.id` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
-
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| `string`[]\>
-
-Keys shaped `{index}.terms.{index}.results.{index}`. Function terms can contain other rolls, so the key may be recursive.
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| `string`[]\>. Property paths into `rolls`, shaped `{index}.terms.{index}.results.{index}`,
+                                         nesting deeper for dice inside other terms. False if no dice can be offered,
+                                         or the dialog is cancelled or closed.
 
 #### Example
 
 ```ts
-const choices = await dialogUtils.selectDie(rolls, 'Title', 'Content');
+const choices = await dialogUtils.selectDie(workflow.damageRolls, item.name, 'Reroll which die?');
 if (!choices) return;
-const diceResults = choices.map(c => genericUtils.getProperty(rolls, c)).filter(Boolean);
+const results = choices.map(path => genericUtils.getProperty(workflow.damageRolls, path));
 ```
 
 ***
 
-### selectDocumentDialog()
+### [selectDocumentDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L246)
 
 ```ts
 function selectDocumentDialog(
@@ -673,9 +727,9 @@ function selectDocumentDialog(
 | object[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:201](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L201)
-
-Prompt for one or more documents. Accepts world documents and compendium index entries.
+Prompt for one or more documents. Accepts world documents and compendium index entries, and a chosen index entry is
+loaded with `fromUuid`. With `max` of one the dialog shows one button per document. Above one it shows an amount per
+document, or checkboxes with `checkbox`.
 
 #### Parameters
 
@@ -694,7 +748,7 @@ Prompt for one or more documents. Accepts world documents and compendium index e
 | `options.keys?` | `string`[] | Override the keys documents are identified by, in the same order. |
 | `options.labels?` | `object` | Override document labels, keyed by document. |
 | `options.locked?` | [`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`any`\> | Documents that cannot be deselected. |
-| `options.max?` | `number` | Total selectable. Above one, the result is an array. |
+| `options.max?` | `number` | Total selectable. Defaults to 1. Above one, the result is an array. |
 | `options.maxes?` | `object` | Per-document maximum, keyed by document. |
 | `options.selects?` | `object` | Per-document dropdown, keyed by document. |
 | `options.showCR?` | `boolean` | Append each document's challenge rating to its label. |
@@ -706,16 +760,21 @@ Prompt for one or more documents. Accepts world documents and compendium index e
 | `options.validate?` | [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) | Receives the current selection; a falsy return blocks confirmation. |
 | `options.weights?` | `object` | Per-document cost against `max`, keyed by document. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) \| `object`[]\>. The chosen document when `max` is one. Otherwise one
+                                                            entry per offered document with its amount, or only
+                                                            `document` and `amount` for a combobox. False if
+                                                            cancelled, closed or None is chosen.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| `false`
-  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
-  \| `object`[]\>
+#### Example
+
+```ts
+const weapon = await dialogUtils.selectDocumentDialog(item.name, 'Choose a weapon', actor.itemTypes.weapon, {sort: 'alphabetical'});
+if (!weapon) return;
+```
 
 ***
 
-### selectHitDie()
+### [selectHitDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L832)
 
 ```ts
 function selectHitDie(
@@ -723,35 +782,38 @@ function selectHitDie(
    title: string, 
    content: string, 
    options?: object
-): Promise<false | any[]>;
+): Promise<false | object[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:743](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L743)
-
-Prompt for hit dice across this actor's classes, and optionally other items with uses.
+Prompt for hit dice across an actor's classes, and optionally other items with uses, sorted by class name. Checkboxes
+are shown when `max` is one, and an amount per class otherwise. Does not spend or recover the dice.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the resources belong to. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the hit dice belong to. |
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the inputs. |
 | `options?` | \{ `additionalItems?`: [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)[]; `max?`: `number`; `recover?`: `boolean`; `userId?`: `string`; \} | Additional options. |
-| `options.additionalItems?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)[] | Items with remaining uses, offered alongside the classes. Expected to have an automation config, `diceSize`. |
-| `options.max?` | `number` | Total dice selectable. |
-| `options.recover?` | `boolean` | Offer spent dice to recover rather than remaining dice to spend. |
-| `options.userId?` | `string` | User the dialog is shown to. |
+| `options.additionalItems?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)[] | Items with remaining uses, offered after the classes. Each needs a `diceSize` automation config value for its label. |
+| `options.max?` | `number` | Total dice selectable. Defaults to 1. |
+| `options.recover?` | `boolean` | Offer spent dice to recover instead of remaining dice to spend. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| `object`[]\>. One entry per offered class or item. False when nothing is
+                                                  available or the dialog is cancelled or closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| `any`[]\>
+#### Example
 
-False when nothing is available or the prompt is dismissed.
+```ts
+const choices = await dialogUtils.selectHitDie(actor, item.name, 'Spend hit dice', {max: 2});
+if (!choices) return;
+```
 
 ***
 
-### selectLanguage()
+### [selectLanguage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L709)
 
 ```ts
 function selectLanguage(
@@ -761,9 +823,8 @@ function selectLanguage(
 ): Promise<string | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:648](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L648)
-
-Prompt for one of this actor's languages, skipping the prompt when it knows one or none.
+Prompt the current user for one of an actor's languages in a dropdown. An actor with one language returns it without
+a prompt.
 
 #### Parameters
 
@@ -773,13 +834,18 @@ Prompt for one of this actor's languages, skipping the prompt when it knows one 
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the input. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `undefined`\>. The chosen language key. Undefined if the actor knows none, or the dialog is
+                                        cancelled or closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `undefined`\>
+#### Example
+
+```ts
+const language = await dialogUtils.selectLanguage(actor, item.name, 'Choose a language');
+```
 
 ***
 
-### selectSpellSlots()
+### [selectSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L739)
 
 ```ts
 function selectSpellSlots(
@@ -787,32 +853,41 @@ function selectSpellSlots(
    title: string, 
    content: string, 
    options?: object
-): Promise<object[]>;
+): Promise<false | object[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:665](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L665)
-
-Prompt for spell slots to spend or recover.
+Prompt for spell slots to spend or recover, with an amount per slot level. Only shows the prompt when a slot
+qualifies. Does not change the actor's slots.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the resources belong to. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the slots belong to. |
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the inputs. |
-| `options?` | \{ `maxAmount?`: `number`; `maxAmountMode?`: `"level"` \| `"count"`; `recover?`: `boolean`; \} | Additional options. |
-| `options.maxAmount?` | `number` | Most slots that may be chosen. |
-| `options.maxAmountMode?` | `"level"` \| `"count"` | 'count' mode selects a number of spell slots. 'level' mode selects a combined total of slot levels. |
-| `options.recover?` | `boolean` | If true, select missing slots. If false, select available slots. |
+| `options?` | \{ `maxAmount?`: `number`; `maxAmountMode?`: `"level"` \| `"count"`; `maxLevel?`: `number`; `minLevel?`: `number`; `recover?`: `boolean`; `userId?`: `string`; \} | Additional options. |
+| `options.maxAmount?` | `number` | Most that may be chosen, counted as set by `maxAmountMode`. |
+| `options.maxAmountMode?` | `"level"` \| `"count"` | `'count'` limits the number of slots. `'level'`, the default, limits the combined slot levels and hides slots above `maxAmount`. |
+| `options.maxLevel?` | `number` | Highest slot level offered. Defaults to 9. |
+| `options.minLevel?` | `number` | Lowest slot level offered. Defaults to 0. |
+| `options.recover?` | `boolean` | Offer spent slots to recover instead of available slots to spend. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
-#### Returns
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| `object`[]\>. Slot keys, such as `spell2` or `pact`, with the amount
+                                                           chosen. False if no slot qualifies, nothing is chosen, or
+                                                           the dialog is cancelled or closed.
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object`[]\>
+#### Example
+
+```ts
+// Arcane Recovery at wizard level 6
+const slots = await dialogUtils.selectSpellSlots(actor, item.name, 'Recover which slots?', {recover: true, maxAmount: 3, maxLevel: 5});
+```
 
 ***
 
-### selectTargetDialog()
+### [selectTargetDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/dialogUtils.mjs#L1044)
 
 ```ts
 function selectTargetDialog(
@@ -830,9 +905,8 @@ function selectTargetDialog(
 | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:914](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L914)
-
-Prompt for one or more tokens, optionally assigning an amount to each.
+Prompt for one or more tokens, optionally assigning a value to each. Labels follow [getTokenName](../wiki/dialogUtils#gettokenname), so names can
+be hidden. With `type` `'one'` the first token starts selected.
 
 #### Parameters
 
@@ -841,28 +915,40 @@ Prompt for one or more tokens, optionally assigning an amount to each.
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the inputs. |
 | `targets` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[] | Tokens to choose between. |
-| `options?` | \{ `buttons?`: `string`; `coverToken?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); `displayDistance?`: `boolean`; `maxAmount?`: `number`; `maxes?`: `object`; `minAmount?`: `number`; `requireTotal?`: `boolean`; `reverseCover?`: `boolean`; `selectOptions?`: `object`[]; `skipDeadAndUnconscious?`: `boolean`; `tags?`: `object`; `type?`: `"number"` \| `"one"` \| `"multiple"` \| `"select"` \| `"selectAmount"`; `userId?`: `string`; \} | Additional options. |
-| `options.buttons?` | `string` | Button set for the dialog. |
+| `options?` | \{ `buttons?`: `string`; `coverToken?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); `displayDistance?`: `boolean`; `maxAmount?`: `number`; `maxes?`: `object`; `minAmount?`: `number`; `preselected?`: `object`; `requireTotal?`: `boolean`; `reverseCover?`: `boolean`; `selectOptions?`: `object`[]; `skipDeadAndUnconscious?`: `boolean`; `tags?`: `object`; `type?`: `"number"` \| `"one"` \| `"multiple"` \| `"select"` \| `"selectAmount"`; `userId?`: `string`; \} | Additional options. |
+| `options.buttons?` | `string` | Button set. Defaults to `'okCancel'`. |
 | `options.coverToken?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Show each target's cover from this token. |
-| `options.displayDistance?` | `boolean` | Append the distance from `coverToken` to each label. |
-| `options.maxAmount?` | `number` | Total that may be assigned across all targets. |
+| `options.displayDistance?` | `boolean` | Append the distance from `coverToken` to each label. Defaults to true, and needs `coverToken`. |
+| `options.maxAmount?` | `number` | Most that may be assigned to one target and across all targets. Defaults to 1. |
 | `options.maxes?` | `object` | Per-target override of `maxAmount`, keyed by token id. |
-| `options.minAmount?` | `number` | Minimum per target. |
+| `options.minAmount?` | `number` | Least that may be assigned to one target. Defaults to 0. |
+| `options.preselected?` | `object` | Per-target starting checked state, keyed by token id. |
 | `options.requireTotal?` | `boolean` | Disable Confirm until `maxAmount` is fully assigned. |
-| `options.reverseCover?` | `boolean` | Measure cover from the target to `coverToken` instead. |
-| `options.selectOptions?` | `object`[] | Per-target dropdown options. |
-| `options.skipDeadAndUnconscious?` | `boolean` | Adds a checkbox, returned as `skip`. |
+| `options.reverseCover?` | `boolean` | Measure cover from each target to `coverToken` instead. |
+| `options.selectOptions?` | `object`[] | Dropdown entries for `type` `'select'`. |
+| `options.skipDeadAndUnconscious?` | `boolean` | Add a Skip Dead and Unconscious checkbox, checked by default and returned as `skip`. Defaults to true. |
 | `options.tags?` | `object` | Per-target label tags, keyed by token id. |
-| `options.type?` | `"number"` \| `"one"` \| `"multiple"` \| `"select"` \| `"selectAmount"` | Radio, checkboxes, a number, a dropdown, or a number per target. |
-| `options.userId?` | `string` | The user who sees the dialog. |
+| `options.type?` | `"number"` \| `"one"` \| `"multiple"` \| `"select"` \| `"selectAmount"` | Radio buttons, checkboxes, a number per target, a dropdown per target, or an amount per target sharing `maxAmount`. Defaults to `'one'`. |
+| `options.userId?` | `string` | User the dialog is shown to. Defaults to the current user. |
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| \{
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<\{
   `result`:   \| [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)
      \| [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]
      \| `object`[];
   `skip`: `boolean`;
-\}
-  \| `null`\>
+\} \| `null`\>
+
+`result` is a token for `'one'`, an array of tokens for
+                                                    `'multiple'`, and `{document, value}` entries for the other
+                                                    types, leaving out targets with no value. Null if cancelled or
+                                                    closed.
+
+#### Example
+
+```ts
+const selection = await dialogUtils.selectTargetDialog(item.name, 'Choose a target', targets, {coverToken: token});
+const target = selection?.result;
+if (!target) return;
+```

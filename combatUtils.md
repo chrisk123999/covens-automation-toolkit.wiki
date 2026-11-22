@@ -2,11 +2,12 @@
 
 # combatUtils
 
-Turn checks and per-turn stamps.
+Turn checks and per-turn stamps. A stamp records that a token already did something on the current combat turn, such
+as triggering a once-per-turn effect.
 
 ## Functions
 
-### addTurnStamp()
+### [addTurnStamp()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/combatUtils.mjs#L45)
 
 ```ts
 function addTurnStamp(
@@ -16,9 +17,7 @@ function addTurnStamp(
 ): object[];
 ```
 
-Defined in: [utilities/combatUtils.mjs:34](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/combatUtils.mjs#L34)
-
-Replace this token's stamp with one for the current turn.
+Replace this token's stamp with one for the current turn. Nothing is saved to any document.
 
 #### Parameters
 
@@ -32,23 +31,24 @@ Replace this token's stamp with one for the current turn.
 | `combatData.currentRound` | `number` | Round in progress. |
 | `combatData.inCombat` | `boolean` | Whether the token is in an active combat. |
 
-#### Returns
+**Returns:** `object`[]. A new array, or the input unchanged outside combat.
 
-`object`[]
+#### Example
 
-A new array, or the input unchanged outside combat.
+```ts
+const combatData = tokenUtils.getCombatData(token);
+stamps = combatUtils.addTurnStamp(stamps, target.id, combatData);
+```
 
 ***
 
-### isOwnTurn()
+### [isOwnTurn()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/combatUtils.mjs#L63)
 
 ```ts
 function isOwnTurn(token: TokenDocument): boolean;
 ```
 
-Defined in: [utilities/combatUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/combatUtils.mjs#L50)
-
-Whether it is currently this token's turn.
+Whether it is currently this token's turn in its combat.
 
 #### Parameters
 
@@ -56,15 +56,17 @@ Whether it is currently this token's turn.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to check. |
 
-#### Returns
+**Returns:** `boolean`. Also true when the token is not in a combat.
 
-`boolean`
+#### Example
 
-True when the token is not in a combat.
+```ts
+if (!combatUtils.isOwnTurn(token)) return;
+```
 
 ***
 
-### isStampedThisTurn()
+### [isStampedThisTurn()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/combatUtils.mjs#L23)
 
 ```ts
 function isStampedThisTurn(
@@ -74,9 +76,8 @@ function isStampedThisTurn(
 ): boolean;
 ```
 
-Defined in: [utilities/combatUtils.mjs:17](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/combatUtils.mjs#L17)
-
-Whether this token already has a stamp for the turn in progress. Outside combat there are no turns, so nothing is ever stamped.
+Whether this token already has a stamp for the turn in progress. Outside combat there are no turns, so nothing is
+ever stamped. Stamps written before combatant ids were recorded compare by turn index.
 
 #### Parameters
 
@@ -84,13 +85,18 @@ Whether this token already has a stamp for the turn in progress. Outside combat 
 | ------ | ------ | ------ |
 | `stamps` | `object`[] | Stamps recorded so far. |
 | `tokenId` | `string` | Token whose stamp is being checked. |
-| `combatData` | \{ `combatId`: `string`; `currentCombatantId`: `string`; `currentRound`: `number`; `currentTurn`: `number`; `inCombat`: `boolean`; \} | From [tokenUtils.getCombatData](../wiki/tokenUtils#getcombatdata). Stamps written before combatant ids were recorded compare by turn. |
+| `combatData` | \{ `combatId`: `string`; `currentCombatantId`: `string`; `currentRound`: `number`; `currentTurn`: `number`; `inCombat`: `boolean`; \} | From [tokenUtils.getCombatData](../wiki/tokenUtils#getcombatdata). |
 | `combatData.combatId` | `string` | Combat id. |
 | `combatData.currentCombatantId` | `string` | Combatant whose turn it is. |
 | `combatData.currentRound` | `number` | Round in progress. |
 | `combatData.currentTurn` | `number` | Turn index in progress. |
 | `combatData.inCombat` | `boolean` | Whether the token is in an active combat. |
 
-#### Returns
+**Returns:** `boolean`
 
-`boolean`
+#### Example
+
+```ts
+const combatData = tokenUtils.getCombatData(token);
+if (combatUtils.isStampedThisTurn(stamps, target.id, combatData)) return;
+```
