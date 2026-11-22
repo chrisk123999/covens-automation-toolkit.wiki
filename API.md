@@ -1,0 +1,27 @@
+# CAT API
+
+## Variables
+
+- [activityUtils](../wiki/Variable.activityUtils)
+- [actorUtils](../wiki/Variable.actorUtils)
+- [animationUtils](../wiki/Variable.animationUtils)
+- [automationUtils](../wiki/Variable.automationUtils)
+- [combatUtils](../wiki/Variable.combatUtils)
+- [compendiumUtils](../wiki/Variable.compendiumUtils)
+- [crosshairUtils](../wiki/Variable.crosshairUtils)
+- [dataUtils](../wiki/Variable.dataUtils)
+- [dialogUtils](../wiki/Variable.dialogUtils)
+- [distanceUtils](../wiki/Variable.distanceUtils)
+- [documentUtils](../wiki/Variable.documentUtils)
+- [effectUtils](../wiki/Variable.effectUtils)
+- [folderUtils](../wiki/Variable.folderUtils)
+- [genericUtils](../wiki/Variable.genericUtils)
+- [itemUtils](../wiki/Variable.itemUtils)
+- [queryUtils](../wiki/Variable.queryUtils)
+- [regionUtils](../wiki/Variable.regionUtils)
+- [rollUtils](../wiki/Variable.rollUtils)
+- [sceneUtils](../wiki/Variable.sceneUtils)
+- [summonUtils](../wiki/Variable.summonUtils)
+- [tokenUtils](../wiki/Variable.tokenUtils)
+- [uiUtils](../wiki/Variable.uiUtils)
+- [workflowUtils](../wiki/Variable.workflowUtils)
