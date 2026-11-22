@@ -22,7 +22,7 @@ type MovementAction =
   | "walk";
 ```
 
-Defined in: [utilities/tokenUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L10)
+Defined in: [utilities/tokenUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L10)
 
 #### Type Parameters
 
@@ -37,7 +37,7 @@ Defined in: [utilities/tokenUtils.mjs:10](https://github.com/chrisk123999/covens
 function aimDestination(token: TokenDocument, options?: object): Promise<object | undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:309](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L309)
+Defined in: [utilities/tokenUtils.mjs:312](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L312)
 
 Aim a destination, offering other levels with a floor in range.
 
@@ -72,7 +72,7 @@ function aimDestinationAs(
 ): Promise<object | undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:358](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L358)
+Defined in: [utilities/tokenUtils.mjs:361](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L361)
 
 Prompt a destination crosshair on another user's client, or locally when the user is the current one.
 
@@ -96,7 +96,7 @@ Prompt a destination crosshair on another user's client, or locally when the use
 function canSee(sourceToken: TokenDocument, targetToken: TokenDocument): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:564](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L564)
+Defined in: [utilities/tokenUtils.mjs:567](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L567)
 
 Whether this token can see the target, by any means.
 
@@ -123,7 +123,7 @@ function canSeePoint(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:187](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L187)
+Defined in: [utilities/tokenUtils.mjs:190](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L190)
 
 Whether a token can see a point.
 
@@ -133,9 +133,9 @@ Whether a token can see a point.
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token looking. |
 | `point` | \{ `elevation?`: `number`; `x`: `number`; `y`: `number`; \} | Point being looked at. |
-| `point.elevation?` | `number` | - |
-| `point.x` | `number` | - |
-| `point.y` | `number` | - |
+| `point.elevation?` | `number` | Elevation in feet. |
+| `point.x` | `number` | Canvas x in pixels. |
+| `point.y` | `number` | Canvas y in pixels. |
 | `options?` | \{ `level?`: `string`; `source?`: [`PointVisionSource`](https://foundryvtt.com/api/v14/classes/foundry.canvas.sources.PointVisionSource.html); \} | Additional options. |
 | `options.level?` | `string` | Level id of the point. |
 | `options.source?` | [`PointVisionSource`](https://foundryvtt.com/api/v14/classes/foundry.canvas.sources.PointVisionSource.html) | Vision source to test with. |
@@ -156,7 +156,7 @@ function canSense(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:583](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L583)
+Defined in: [utilities/tokenUtils.mjs:586](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L586)
 
 Can this token perceive the target through the given detection modes?
 
@@ -184,7 +184,7 @@ function checkCover(
 ): string | number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L60)
+Defined in: [utilities/tokenUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L60)
 
 Get the target's cover from the source, taking the greater of its cover condition and its calculated cover.
 
@@ -210,7 +210,7 @@ Get the target's cover from the source, taking the greater of its cover conditio
 function displaceToken(token: TokenDocument, options?: object): Promise<undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:441](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L441)
+Defined in: [utilities/tokenUtils.mjs:444](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L444)
 
 Move a token to a chosen position.
 
@@ -247,7 +247,7 @@ function findNearby(
 ): TokenDocument[];
 ```
 
-Defined in: [utilities/tokenUtils.mjs:113](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L113)
+Defined in: [utilities/tokenUtils.mjs:113](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L113)
 
 Find tokens within range of this one, excluding hidden tokens.
 
@@ -274,7 +274,7 @@ Find tokens within range of this one, excluding hidden tokens.
 function floorBelow(token: TokenDocument): object;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:256](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L256)
+Defined in: [utilities/tokenUtils.mjs:259](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L259)
 
 The floor a token would land on if it fell straight down from its center.
 
@@ -308,7 +308,7 @@ level: string;
 function getCombatData(token: TokenDocument): object;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:93](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L93)
+Defined in: [utilities/tokenUtils.mjs:93](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L93)
 
 Snapshot this token's combat position, for stamping an effect to a particular turn.
 
@@ -364,7 +364,7 @@ function getDistance(
 ): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L32)
+Defined in: [utilities/tokenUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L32)
 
 Measure between two tokens, accounting for their size.
 
@@ -392,7 +392,7 @@ Feet, -1 when walls block, or Infinity when the tokens can't be measured, such a
 function getGrappled(token: TokenDocument): TokenDocument[];
 ```
 
-Defined in: [utilities/tokenUtils.mjs:611](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L611)
+Defined in: [utilities/tokenUtils.mjs:614](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L614)
 
 Get the tokens this token is currently grappling.
 
@@ -414,7 +414,7 @@ Get the tokens this token is currently grappling.
 function getLightLevel(token: TokenDocument): "bright" | "dim" | "dark";
 ```
 
-Defined in: [utilities/tokenUtils.mjs:631](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L631)
+Defined in: [utilities/tokenUtils.mjs:634](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L634)
 
 Get the ambient light level at this token's position.
 
@@ -436,7 +436,7 @@ Get the ambient light level at this token's position.
 function getNonSightModes(): string[];
 ```
 
-Defined in: [utilities/tokenUtils.mjs:571](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L571)
+Defined in: [utilities/tokenUtils.mjs:574](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L574)
 
 Ids of every detection mode that does not rely on sight.
 
@@ -452,7 +452,7 @@ Ids of every detection mode that does not rely on sight.
 function getSavedCastData(token: TokenDocument): object | undefined;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L20)
+Defined in: [utilities/tokenUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L20)
 
 Get the cast data stashed on this token.
 
@@ -478,7 +478,7 @@ function grapple(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:603](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L603)
+Defined in: [utilities/tokenUtils.mjs:606](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L606)
 
 Run a grapple attempt between two tokens, applying the condition on success.
 
@@ -514,7 +514,7 @@ function grappleShoveSizeCheck(
 ): Promise<boolean>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:623](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L623)
+Defined in: [utilities/tokenUtils.mjs:626](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L626)
 
 Whether the target is small enough to be grappled or shoved by this token.
 
@@ -539,7 +539,7 @@ Whether the target is small enough to be grappled or shoved by this token.
 function heightAboveFloor(token: TokenDocument): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:276](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L276)
+Defined in: [utilities/tokenUtils.mjs:279](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L279)
 
 Get the token's height above the floor below it in feet.
 
@@ -565,7 +565,7 @@ function isEnemy(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:83](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L83)
+Defined in: [utilities/tokenUtils.mjs:83](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L83)
 
 Whether two tokens are hostile to one another.
 
@@ -596,7 +596,7 @@ function isWithinDistance(
 ): boolean;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:47](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L47)
+Defined in: [utilities/tokenUtils.mjs:47](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L47)
 
 Whether a target is within a range of this token, counted in whole grid spaces on gridded scenes.
 
@@ -623,7 +623,7 @@ Whether a target is within a range of this token, counted in whole grid spaces o
 function measureMovement(token: TokenDocument, waypoints: object[]): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:662](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L662)
+Defined in: [utilities/tokenUtils.mjs:665](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L665)
 
 Measure the movement cost of a path for a token in feet.
 
@@ -646,7 +646,7 @@ Measure the movement cost of a path for a token in feet.
 function movementSpent(token: TokenDocument, getRemaining?: boolean): number;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:651](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L651)
+Defined in: [utilities/tokenUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L654)
 
 Get the movement spent by this token since the start of the current turn in combat.
 
@@ -675,7 +675,7 @@ function reachableSurfaces(token: TokenDocument, range: number): Map<string, {
 }>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:232](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L232)
+Defined in: [utilities/tokenUtils.mjs:235](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L235)
 
 Floors on other levels within a token's range.
 
@@ -704,7 +704,7 @@ Keyed by level id.
 function slideToken(token: TokenDocument, options?: object): Promise<undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:514](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L514)
+Defined in: [utilities/tokenUtils.mjs:517](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L517)
 
 Push a token in a given direction.
 
@@ -735,7 +735,7 @@ function swapTokens(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:474](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L474)
+Defined in: [utilities/tokenUtils.mjs:477](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L477)
 
 Swap the positions of two tokens, centering each where the other stood. Always uses `MovementAction` displace.
 With an animation, both tokens run the teleport events and the animation's pre and post macros.
@@ -763,7 +763,7 @@ With an animation, both tokens run the teleport events and the animation's pre a
 function teleportToken(token: TokenDocument, options?: object): Promise<undefined>;
 ```
 
-Defined in: [utilities/tokenUtils.mjs:380](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/tokenUtils.mjs#L380)
+Defined in: [utilities/tokenUtils.mjs:383](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/tokenUtils.mjs#L383)
 
 Teleport a token to a chosen position. Always uses `MovementAction` displace.
 

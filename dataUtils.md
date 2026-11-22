@@ -8,7 +8,7 @@ Document data builders and formula helpers.
 
 ### AnimationEntry
 
-Defined in: [utilities/dataUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L35)
+Defined in: [utilities/dataUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L35)
 
 #### Properties
 
@@ -18,7 +18,7 @@ Defined in: [utilities/dataUtils.mjs:35](https://github.com/chrisk123999/covens-
 identifier: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L36)
+Defined in: [utilities/dataUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L36)
 
 ##### source
 
@@ -26,13 +26,13 @@ Defined in: [utilities/dataUtils.mjs:36](https://github.com/chrisk123999/covens-
 source: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L37)
+Defined in: [utilities/dataUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L37)
 
 ***
 
 ### CatEffectData
 
-Defined in: [utilities/dataUtils.mjs:47](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L47)
+Defined in: [utilities/dataUtils.mjs:47](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L47)
 
 #### Properties
 
@@ -42,7 +42,7 @@ Defined in: [utilities/dataUtils.mjs:47](https://github.com/chrisk123999/covens-
 activityUuid: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:62](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L62)
+Defined in: [utilities/dataUtils.mjs:62](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L62)
 
 The activity this effect came from, so later macros can trace it back.
 
@@ -52,7 +52,7 @@ The activity this effect came from, so later macros can trace it back.
 copyConfigs: object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L60)
+Defined in: [utilities/dataUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L60)
 
 Duplicate macro configurations from another document onto this effect.
 
@@ -62,7 +62,7 @@ Duplicate macro configurations from another document onto this effect.
 createAnimation: AnimationEntry;
 ```
 
-Defined in: [utilities/dataUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L50)
+Defined in: [utilities/dataUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L50)
 
 ##### createAnimationOptions
 
@@ -70,7 +70,7 @@ Defined in: [utilities/dataUtils.mjs:50](https://github.com/chrisk123999/covens-
 createAnimationOptions: object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L52)
+Defined in: [utilities/dataUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L52)
 
 Options specific to a particular animation, such as color. If absent, defaults are fetched from the registered animation.
 
@@ -80,7 +80,7 @@ Options specific to a particular animation, such as color. If absent, defaults a
 deleteAnimation: AnimationEntry;
 ```
 
-Defined in: [utilities/dataUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L51)
+Defined in: [utilities/dataUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L51)
 
 ##### deleteAnimationOptions
 
@@ -88,7 +88,7 @@ Defined in: [utilities/dataUtils.mjs:51](https://github.com/chrisk123999/covens-
 deleteAnimationOptions: object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L53)
+Defined in: [utilities/dataUtils.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L53)
 
 Options specific to a particular animation, such as color. If absent, defaults are fetched from the registered animation.
 
@@ -98,7 +98,7 @@ Options specific to a particular animation, such as color. If absent, defaults a
 disableCondition: string[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L55)
+Defined in: [utilities/dataUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L55)
 
 Disables effect.
 
@@ -108,7 +108,7 @@ Disables effect.
 favoriteActivities: boolean;
 ```
 
-Defined in: [utilities/dataUtils.mjs:57](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L57)
+Defined in: [utilities/dataUtils.mjs:57](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L57)
 
 Also favorite the activities named by [itemUtils.unhideActivities](../wiki/itemUtils#unhideactivities).
 
@@ -118,7 +118,7 @@ Also favorite the activities named by [itemUtils.unhideActivities](../wiki/itemU
 macros: MacroGroup[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:48](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L48)
+Defined in: [utilities/dataUtils.mjs:48](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L48)
 
 Merge the list into existing macros.
 
@@ -128,7 +128,7 @@ Merge the list into existing macros.
 parentEntity: Document;
 ```
 
-Defined in: [utilities/dataUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L61)
+Defined in: [utilities/dataUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L61)
 
 A dependent parent for this effect.
 
@@ -138,7 +138,7 @@ A dependent parent for this effect.
 removeMacros: MacroGroup[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:49](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L49)
+Defined in: [utilities/dataUtils.mjs:49](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L49)
 
 Remove macros that match all provided `MacroEntry` properties.
 
@@ -148,7 +148,7 @@ Remove macros that match all provided `MacroEntry` properties.
 rules: "2014" | "2024" | "all";
 ```
 
-Defined in: [utilities/dataUtils.mjs:59](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L59)
+Defined in: [utilities/dataUtils.mjs:59](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L59)
 
 ##### specialDuration
 
@@ -156,7 +156,7 @@ Defined in: [utilities/dataUtils.mjs:59](https://github.com/chrisk123999/covens-
 specialDuration: string[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L54)
+Defined in: [utilities/dataUtils.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L54)
 
 Deletes effect. Keys registered with DAE, such as midi-qol's `1Attack`, are written to DAE's flag.
 
@@ -166,7 +166,7 @@ Deletes effect. Keys registered with DAE, such as midi-qol's `1Attack`, are writ
 unhideActivities: string[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L56)
+Defined in: [utilities/dataUtils.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L56)
 
 ##### vae
 
@@ -174,13 +174,13 @@ Defined in: [utilities/dataUtils.mjs:56](https://github.com/chrisk123999/covens-
 vae: VaeEntry[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:58](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L58)
+Defined in: [utilities/dataUtils.mjs:58](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L58)
 
 ***
 
 ### MacroEntry
 
-Defined in: [utilities/dataUtils.mjs:24](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L24)
+Defined in: [utilities/dataUtils.mjs:24](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L24)
 
 #### Properties
 
@@ -190,7 +190,7 @@ Defined in: [utilities/dataUtils.mjs:24](https://github.com/chrisk123999/covens-
 identifier: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L25)
+Defined in: [utilities/dataUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L25)
 
 ##### rules
 
@@ -198,7 +198,7 @@ Defined in: [utilities/dataUtils.mjs:25](https://github.com/chrisk123999/covens-
 rules: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L26)
+Defined in: [utilities/dataUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L26)
 
 ##### source
 
@@ -206,13 +206,13 @@ Defined in: [utilities/dataUtils.mjs:26](https://github.com/chrisk123999/covens-
 source: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:27](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L27)
+Defined in: [utilities/dataUtils.mjs:27](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L27)
 
 ***
 
 ### MacroGroup
 
-Defined in: [utilities/dataUtils.mjs:30](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L30)
+Defined in: [utilities/dataUtils.mjs:30](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L30)
 
 #### Properties
 
@@ -222,7 +222,7 @@ Defined in: [utilities/dataUtils.mjs:30](https://github.com/chrisk123999/covens-
 macros: MacroEntry[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L32)
+Defined in: [utilities/dataUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L32)
 
 ##### type
 
@@ -230,13 +230,13 @@ Defined in: [utilities/dataUtils.mjs:32](https://github.com/chrisk123999/covens-
 type: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:31](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L31)
+Defined in: [utilities/dataUtils.mjs:31](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L31)
 
 ***
 
 ### VaeEntry
 
-Defined in: [utilities/dataUtils.mjs:40](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L40)
+Defined in: [utilities/dataUtils.mjs:40](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L40)
 
 #### Properties
 
@@ -246,7 +246,7 @@ Defined in: [utilities/dataUtils.mjs:40](https://github.com/chrisk123999/covens-
 activityIdentifier?: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:44](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L44)
+Defined in: [utilities/dataUtils.mjs:44](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L44)
 
 ##### itemIdentifier
 
@@ -254,7 +254,7 @@ Defined in: [utilities/dataUtils.mjs:44](https://github.com/chrisk123999/covens-
 itemIdentifier: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L43)
+Defined in: [utilities/dataUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L43)
 
 ##### name
 
@@ -262,7 +262,7 @@ Defined in: [utilities/dataUtils.mjs:43](https://github.com/chrisk123999/covens-
 name: string;
 ```
 
-Defined in: [utilities/dataUtils.mjs:42](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L42)
+Defined in: [utilities/dataUtils.mjs:42](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L42)
 
 ##### type
 
@@ -270,7 +270,7 @@ Defined in: [utilities/dataUtils.mjs:42](https://github.com/chrisk123999/covens-
 type: "use";
 ```
 
-Defined in: [utilities/dataUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L41)
+Defined in: [utilities/dataUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L41)
 
 ## Functions
 
@@ -280,7 +280,7 @@ Defined in: [utilities/dataUtils.mjs:41](https://github.com/chrisk123999/covens-
 function buildEffectData(effectData: object, options?: CatEffectData): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L70)
+Defined in: [utilities/dataUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L70)
 
 Attach CAT data to an effect before creation.
 
@@ -305,7 +305,7 @@ Modified effectData.
 function convertItemToMetric(itemData: object): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:176](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L176)
+Defined in: [utilities/dataUtils.mjs:176](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L176)
 
 Convert an item's ranges, reach, areas and effect lengths to meters when the metric setting is on.
 
@@ -327,7 +327,7 @@ Convert an item's ranges, reach, areas and effect lengths to meters when the met
 function convertToItemUnits(effectData: object, item: Item5e): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L195)
+Defined in: [utilities/dataUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L195)
 
 Convert an enchantment's range changes from feet to the enchanted item's range units.
 
@@ -350,7 +350,7 @@ Convert an enchantment's range changes from feet to the enchanted item's range u
 function formulaField(options?: object): FormulaField;
 ```
 
-Defined in: [utilities/dataUtils.mjs:301](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L301)
+Defined in: [utilities/dataUtils.mjs:301](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L301)
 
 Create the system's formula field.
 
@@ -372,7 +372,7 @@ Create the system's formula field.
 function getFormulaData(options?: object): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:246](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L246)
+Defined in: [utilities/dataUtils.mjs:246](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L246)
 
 Fetch information for evaluating roll formulas.
 Type `cat.logFormulaData = true` in the console to view the collected data whenever this helper is called.
@@ -400,7 +400,7 @@ function setIdentifier(documentData:
   | Document, identifier: string): void;
 ```
 
-Defined in: [utilities/dataUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L20)
+Defined in: [utilities/dataUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L20)
 
 Set document identifier in the correct location. Does not perform updates.
 
@@ -423,7 +423,7 @@ Set document identifier in the correct location. Does not perform updates.
 function setOrigin(effectData: object, origin: string | object): object;
 ```
 
-Defined in: [utilities/dataUtils.mjs:207](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L207)
+Defined in: [utilities/dataUtils.mjs:207](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L207)
 
 Point effect data at its origin, writing dnd5e's `system.origin` to match and replacing any copied from another effect.
 
@@ -450,7 +450,7 @@ function setRules(documentData:
   | Document, rules: "2014" | "2024"): void;
 ```
 
-Defined in: [utilities/dataUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L12)
+Defined in: [utilities/dataUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L12)
 
 Set document rules in the correct location. Does not perform updates.
 
@@ -473,7 +473,7 @@ Set document rules in the correct location. Does not perform updates.
 function toArray(data: any): any[];
 ```
 
-Defined in: [utilities/dataUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L227)
+Defined in: [utilities/dataUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L227)
 
 Coerce a value into an array. Splits comma-separated strings and unwraps any iterable.
 
@@ -495,7 +495,7 @@ Coerce a value into an array. Splits comma-separated strings and unwraps any ite
 function validateFormula(field: DataField, value: string): boolean;
 ```
 
-Defined in: [utilities/dataUtils.mjs:310](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dataUtils.mjs#L310)
+Defined in: [utilities/dataUtils.mjs:310](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dataUtils.mjs#L310)
 
 Validate a value against a formula field, notifying when it does not parse.
 

@@ -12,7 +12,7 @@ Item lookups, creation, activities and descriptions.
 function addDamageBonus(itemData: object, bonus: string | number): void;
 ```
 
-Defined in: [utilities/itemUtils.mjs:436](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L436)
+Defined in: [utilities/itemUtils.mjs:436](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L436)
 
 Append a bonus to the first damage part of every activity in this item's data, in place.
 
@@ -43,7 +43,7 @@ function attachCastActivity(
 | undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:454](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L454)
+Defined in: [utilities/itemUtils.mjs:454](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L454)
 
 Add a copy of a cast activity to an item, casting a chosen spell, removed when its parent effect is deleted.
 
@@ -73,7 +73,7 @@ Add a copy of a cast activity to an item, casting a chosen spell, removed when i
 function canCast(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:383](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L383)
+Defined in: [utilities/itemUtils.mjs:383](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L383)
 
 Whether this spell could be cast right now, accounting for preparation, casting method and anything its linked activity would consume.
 
@@ -97,7 +97,7 @@ False for anything that is not a spell.
 function canUseMastery(item: Item5e, mastery?: string): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:492](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L492)
+Defined in: [utilities/itemUtils.mjs:492](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L492)
 
 Whether a weapon's wielder can use a mastery with it. Characters need it among the weapon's mastery options.
 
@@ -124,7 +124,7 @@ function createItems(
 ): Promise<Item[]>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L104)
+Defined in: [utilities/itemUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L104)
 
 Create items on an actor, optionally favoriting them and tying their lifetime to a parent document.
 
@@ -154,7 +154,7 @@ function deleteWorldItemsByFlag(
 ): Promise<string[]>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:131](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L131)
+Defined in: [utilities/itemUtils.mjs:131](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L131)
 
 Delete every item in the world whose flag matches a value, delegating to a GM when the user is not one.
 
@@ -186,7 +186,7 @@ function enchantItem(
 | undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L68)
+Defined in: [utilities/itemUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L68)
 
 Apply an enchantment to an item. The effect data must carry an origin.
 
@@ -219,7 +219,7 @@ function getActivityByIdentifier(item: Item5e, identifier: string):
   | undefined;
 ```
 
-Defined in: [utilities/itemUtils.mjs:40](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L40)
+Defined in: [utilities/itemUtils.mjs:40](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L40)
 
 Find one of this item's activities by its identifier, which midi derives from
 `midiProperties.identifier`, falling back to a slug of the activity name.
@@ -244,7 +244,7 @@ Find one of this item's activities by its identifier, which midi derives from
 function getAdvancementSourceItem(item: Item5e, options?: object): any;
 ```
 
-Defined in: [utilities/itemUtils.mjs:266](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L266)
+Defined in: [utilities/itemUtils.mjs:266](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L266)
 
 Fetch the class, race, feat, etc. that granted an item. Works on actor items only.
 
@@ -268,7 +268,7 @@ Fetch the class, race, feat, etc. that granted an item. Works on actor items onl
 function getAdvancementSourceKey(item: Item5e): string | undefined;
 ```
 
-Defined in: [utilities/itemUtils.mjs:253](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L253)
+Defined in: [utilities/itemUtils.mjs:253](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L253)
 
 Fetch a key representing the class, race, feat, etc. that granted an item ('type:identifier').
 
@@ -290,7 +290,7 @@ Fetch a key representing the class, race, feat, etc. that granted an item ('type
 function getBaseWeaponLabel(key: string): string | undefined;
 ```
 
-Defined in: [utilities/itemUtils.mjs:475](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L475)
+Defined in: [utilities/itemUtils.mjs:475](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L475)
 
 Label of a system base weapon.
 
@@ -312,7 +312,7 @@ Label of a system base weapon.
 function getDependencies(item: Item5e): Set<string>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:372](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L372)
+Defined in: [utilities/itemUtils.mjs:372](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L372)
 
 Collect the ids every activity on this item depends on.
 
@@ -334,7 +334,7 @@ Collect the ids every activity on this item depends on.
 function getEquipmentState(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L285)
+Defined in: [utilities/itemUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L285)
 
 Whether this item is currently active: equipped, attuned when attunement is required, and with its magic available when it is magical.
 
@@ -358,7 +358,7 @@ True for items that cannot be equipped at all.
 function getItemDamageTypes(item: Item5e): Set<string>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:297](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L297)
+Defined in: [utilities/itemUtils.mjs:297](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L297)
 
 Get every damage type an item can deal across its attack, damage and save activities, including flavor-declared types.
 
@@ -380,7 +380,7 @@ Get every damage type an item can deal across its attack, damage and save activi
 function getMasteryLabel(mastery: string): string;
 ```
 
-Defined in: [utilities/itemUtils.mjs:483](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L483)
+Defined in: [utilities/itemUtils.mjs:483](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L483)
 
 Localized label of a weapon mastery.
 
@@ -402,7 +402,7 @@ Localized label of a weapon mastery.
 function getRange(item: Item5e): object;
 ```
 
-Defined in: [utilities/itemUtils.mjs:502](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L502)
+Defined in: [utilities/itemUtils.mjs:502](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L502)
 
 Get the item's range, long range and reach in feet.
 
@@ -442,7 +442,7 @@ value: number | undefined;
 function getSaveDC(item: Item5e): number;
 ```
 
-Defined in: [utilities/itemUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L16)
+Defined in: [utilities/itemUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L16)
 
 Returns the DC of the first Save activity on an item, otherwise the save DC of the appropriate ability on the item, otherwise 10
 
@@ -464,7 +464,7 @@ Returns the DC of the first Save activity on an item, otherwise the save DC of t
 function getSavedCastData(item: Item5e): object;
 ```
 
-Defined in: [utilities/itemUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L25)
+Defined in: [utilities/itemUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L25)
 
 Get the cast data stashed on this item, with its current save DC.
 
@@ -512,7 +512,7 @@ school: string | undefined;
 function getSpellAttackBonus(item: Item5e): number;
 ```
 
-Defined in: [utilities/itemUtils.mjs:422](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L422)
+Defined in: [utilities/itemUtils.mjs:422](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L422)
 
 The spell attack bonus this item's owner rolls with, including their ranged spell attack bonus.
 
@@ -538,7 +538,7 @@ function getWorldItemsByFlag(
 ): Item5e[];
 ```
 
-Defined in: [utilities/itemUtils.mjs:117](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L117)
+Defined in: [utilities/itemUtils.mjs:117](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L117)
 
 Every item stored in the world whose flag matches a value: sidebar items, actor items and items on unlinked token deltas.
 
@@ -562,7 +562,7 @@ Every item stored in the world whose flag matches a value: sidebar items, actor 
 function isMagical(item?: any): boolean;
 ```
 
-Defined in: [utilities/itemUtils.mjs:511](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L511)
+Defined in: [utilities/itemUtils.mjs:511](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L511)
 
 Whether the item counts as magical: a spell or an item with the magical property.
 
@@ -588,7 +588,7 @@ function rehideActivities(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:212](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L212)
+Defined in: [utilities/itemUtils.mjs:212](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L212)
 
 Undo [unhideActivities](../wiki/itemUtils#unhideactivities), dropping the whole enchantment once nothing is left revealed.
 
@@ -614,7 +614,7 @@ Undo [unhideActivities](../wiki/itemUtils#unhideactivities), dropping the whole 
 function resolveDescriptionEnrichers(html: string, item: Item5e): string;
 ```
 
-Defined in: [utilities/itemUtils.mjs:321](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L321)
+Defined in: [utilities/itemUtils.mjs:321](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L321)
 
 Bake an item's damage and save data into bare enrichers so a kept description still resolves after its activities are replaced.
 
@@ -637,7 +637,7 @@ Bake an item's damage and save data into bare enrichers so a kept description st
 function setDescriptionBlock(item: Item5e, content: string): Promise<void>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:352](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L352)
+Defined in: [utilities/itemUtils.mjs:352](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L352)
 
 Replace CAT's generated description block on an item, skipping the update when nothing changed.
 
@@ -660,7 +660,7 @@ Replace CAT's generated description block on an item, skipping the update when n
 function stripDescriptionBlock(html: string): string;
 ```
 
-Defined in: [utilities/itemUtils.mjs:308](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L308)
+Defined in: [utilities/itemUtils.mjs:308](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L308)
 
 Remove CAT's generated description block from an item description.
 
@@ -682,7 +682,7 @@ Remove CAT's generated description block from an item description.
 function syntheticItem(itemData: object, actor: Actor): Item5e;
 ```
 
-Defined in: [utilities/itemUtils.mjs:49](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L49)
+Defined in: [utilities/itemUtils.mjs:49](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L49)
 
 Build a prepared, unsaved item owned by an actor, for handing a modified copy to a workflow.
 
@@ -711,7 +711,7 @@ function unhideActivities(
 | undefined>;
 ```
 
-Defined in: [utilities/itemUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/itemUtils.mjs#L149)
+Defined in: [utilities/itemUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/itemUtils.mjs#L149)
 
 Reveal activities hidden by `flags.cat.hidden`, through a `catHiddenActivities` enchantment on the item.
 

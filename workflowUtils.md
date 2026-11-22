@@ -8,7 +8,7 @@ Midi workflow use, rolls and properties.
 
 ### HitData
 
-Defined in: [events/workflow.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/events/workflow.mjs#L51)
+Defined in: [events/workflow.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L51)
 
 #### Properties
 
@@ -18,7 +18,7 @@ Defined in: [events/workflow.mjs:51](https://github.com/chrisk123999/covens-auto
 ac: number;
 ```
 
-Defined in: [events/workflow.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/events/workflow.mjs#L54)
+Defined in: [events/workflow.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L54)
 
 ##### hitOverriden
 
@@ -26,7 +26,7 @@ Defined in: [events/workflow.mjs:54](https://github.com/chrisk123999/covens-auto
 hitOverriden: boolean;
 ```
 
-Defined in: [events/workflow.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/events/workflow.mjs#L53)
+Defined in: [events/workflow.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L53)
 
 ##### isHit
 
@@ -34,7 +34,7 @@ Defined in: [events/workflow.mjs:53](https://github.com/chrisk123999/covens-auto
 isHit: boolean;
 ```
 
-Defined in: [events/workflow.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/events/workflow.mjs#L55)
+Defined in: [events/workflow.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L55)
 
 ##### isHitEC
 
@@ -42,7 +42,7 @@ Defined in: [events/workflow.mjs:55](https://github.com/chrisk123999/covens-auto
 isHitEC: boolean;
 ```
 
-Defined in: [events/workflow.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/events/workflow.mjs#L56)
+Defined in: [events/workflow.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L56)
 
 ##### target
 
@@ -50,7 +50,7 @@ Defined in: [events/workflow.mjs:56](https://github.com/chrisk123999/covens-auto
 target: TokenDocument;
 ```
 
-Defined in: [events/workflow.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/events/workflow.mjs#L52)
+Defined in: [events/workflow.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/events/workflow.mjs#L52)
 
 ## Functions
 
@@ -60,7 +60,7 @@ Defined in: [events/workflow.mjs:52](https://github.com/chrisk123999/covens-auto
 function addAttackRollPart(workflow: Workflow, formula: string | number): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:598](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L598)
+Defined in: [utilities/workflowUtils.mjs:598](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L598)
 
 Add a part to the workflow's attack roll formula before it is rolled.
 
@@ -83,7 +83,7 @@ Add a part to the workflow's attack roll formula before it is rolled.
 function addMacroConditions(workflow: Workflow, conditions: string | string[]): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:471](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L471)
+Defined in: [utilities/workflowUtils.mjs:471](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L471)
 
 Mark the workflow with conditions that may be applied programmatically. Used for condition resistance and vulnerability.
 
@@ -110,7 +110,7 @@ function addTargetAC(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:699](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L699)
+Defined in: [utilities/workflowUtils.mjs:699](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L699)
 
 Raise a target's AC against the workflow's attack roll only. Use before midi checks hits.
 
@@ -141,7 +141,7 @@ function applyDamage(
 ): Promise<string[]>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:757](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L757)
+Defined in: [utilities/workflowUtils.mjs:757](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L757)
 
 Apply damage directly to tokens, without a workflow.
 
@@ -175,7 +175,7 @@ function applyWorkflowDamage(
 ): DamageOnlyWorkflow;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:727](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L727)
+Defined in: [utilities/workflowUtils.mjs:727](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L727)
 
 Apply an already-evaluated roll as damage from a source token, with its own chat card.
 
@@ -209,7 +209,7 @@ function bonusAC(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:868](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L868)
+Defined in: [utilities/workflowUtils.mjs:868](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L868)
 
 Change the AC for a target with optional attribution in the chat card.
 Use within `bonusAC` or `changeHit` macro passes only.
@@ -239,7 +239,7 @@ Use within `bonusAC` or `changeHit` macro passes only.
 function bonusAttack(workflow: Workflow, formula: string | number): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:589](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L589)
+Defined in: [utilities/workflowUtils.mjs:589](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L589)
 
 Add a term to the workflow's attack roll.
 
@@ -266,7 +266,7 @@ function bonusDamage(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:526](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L526)
+Defined in: [utilities/workflowUtils.mjs:526](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L526)
 
 Append an extra damage roll to a workflow after its damage has been rolled.
 
@@ -298,7 +298,7 @@ function changeHit(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:896](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L896)
+Defined in: [utilities/workflowUtils.mjs:896](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L896)
 
 Change the hit state for a target with optional attribution in the chat card.
 Use within `bonusAC` or `changeHit` macro passes only.
@@ -332,7 +332,7 @@ function completeActivityUse(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L64)
+Defined in: [utilities/workflowUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L64)
 
 Use an activity through midi, rolling as the actor's owner when the current user lacks permission.
 
@@ -372,7 +372,7 @@ function completeItemUse(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L195)
+Defined in: [utilities/workflowUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L195)
 
 Use an item through midi, rolling as the actor's owner when the current user lacks permission. Sets returned by midi across clients are rebuilt, since they arrive as arrays.
 
@@ -408,7 +408,7 @@ Undefined when midi declines the use.
 function expandAttackCriticalRange(workflow: Workflow, amount?: number): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:712](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L712)
+Defined in: [utilities/workflowUtils.mjs:712](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L712)
 
 Lower the critical threshold of the workflow's attack roll before it is rolled.
 
@@ -431,7 +431,7 @@ Lower the critical threshold of the workflow's attack roll before it is rolled.
 function getActionType(workflow: Workflow): string | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L20)
+Defined in: [utilities/workflowUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L20)
 
 The activity's action type for the attack mode in play, such as mwak or rsak.
 
@@ -455,7 +455,7 @@ Undefined when the workflow has no activity.
 function getCastLevel(workflow: Workflow): number | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:546](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L546)
+Defined in: [utilities/workflowUtils.mjs:546](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L546)
 
 The level this was cast at, falling back to the item's base level.
 
@@ -481,7 +481,7 @@ function getConfigActivity(config: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:513](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L513)
+Defined in: [utilities/workflowUtils.mjs:513](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L513)
 
 The activity a roll was requested by, from CAT's workflow data or midi-qol's save request.
 
@@ -505,7 +505,7 @@ The activity a roll was requested by, from CAT's workflow data or midi-qol's sav
 function getDamageDealt(workflow: Workflow, token?: Token): number;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:744](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L744)
+Defined in: [utilities/workflowUtils.mjs:744](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L744)
 
 Hit points and temporary hit points the workflow's damage actually removed.
 
@@ -528,7 +528,7 @@ Hit points and temporary hit points the workflow's damage actually removed.
 function getDamageTypes(damageRolls: Roll[]): Set<string>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:538](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L538)
+Defined in: [utilities/workflowUtils.mjs:538](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L538)
 
 Every damage type present across these rolls.
 
@@ -550,7 +550,7 @@ Every damage type present across these rolls.
 function getMacroConditions(workflow: Workflow): Set<string>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:482](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L482)
+Defined in: [utilities/workflowUtils.mjs:482](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L482)
 
 Conditions flagged by [addMacroConditions](../wiki/workflowUtils#addmacroconditions) as applied programmatically.
 
@@ -572,7 +572,7 @@ Conditions flagged by [addMacroConditions](../wiki/workflowUtils#addmacroconditi
 function getPreTargetingTargets(config: object): TokenDocument[];
 ```
 
-Defined in: [utilities/workflowUtils.mjs:503](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L503)
+Defined in: [utilities/workflowUtils.mjs:503](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L503)
 
 The tokens an activity is about to target, read in a pre-targeting pass: midi-qol's requested targets, else the user's targets.
 
@@ -594,7 +594,7 @@ The tokens an activity is about to target, read in a pre-targeting pass: midi-qo
 function getRange(workflow: Workflow): number | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:556](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L556)
+Defined in: [utilities/workflowUtils.mjs:556](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L556)
 
 Get midi-qol's measured range for the workflow in feet.
 
@@ -623,7 +623,7 @@ function getSaveSource(config: object):
   | undefined;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:490](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L490)
+Defined in: [utilities/workflowUtils.mjs:490](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L490)
 
 The activity, item and actor that forced this saving throw, read from the save config.
 
@@ -653,7 +653,7 @@ Undefined when no source actor is found.
 function getScaledDuration(workflow: Workflow): number;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:917](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L917)
+Defined in: [utilities/workflowUtils.mjs:917](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L917)
 
 How long a spell lasts once scaled by the level it was cast at, capped at a day.
 
@@ -677,7 +677,7 @@ Duration in seconds.
 function getWorkflowProperty(workflow: object | Workflow, path: string): any;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:463](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L463)
+Defined in: [utilities/workflowUtils.mjs:463](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L463)
 
 Read a value stashed by [setWorkflowProperty](../wiki/workflowUtils#setworkflowproperty).
 
@@ -706,7 +706,7 @@ function grantRollModifier(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:849](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L849)
+Defined in: [utilities/workflowUtils.mjs:849](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L849)
 
 Grant a target the given modifier for their D20 roll. This is useful: - for passing this information into synthetic item rolls - for setting modifers on particular targets during a workflow
 
@@ -752,7 +752,7 @@ function isAttackType(workflow: Workflow, type?:
   | "meleeSpellAttack"): boolean;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:30](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L30)
+Defined in: [utilities/workflowUtils.mjs:30](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L30)
 
 Whether this workflow is an attack of the given category.
 
@@ -775,7 +775,7 @@ Whether this workflow is an attack of the given category.
 function isSustainedRoll(workflow: Workflow): boolean;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:423](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L423)
+Defined in: [utilities/workflowUtils.mjs:423](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L423)
 
 Whether this roll is a continuation rather than a fresh use: over time effects, automation-only activities, and spells cast without spending a slot.
 
@@ -801,7 +801,7 @@ function modifyDamageAppliedFlat(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:346](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L346)
+Defined in: [utilities/workflowUtils.mjs:346](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L346)
 
 Add or subtract a flat amount of damage on one target, recalculating the resulting hit points. Use in the `damageFlatReductions` or `damagePercentReductions` macro passes.
 
@@ -827,7 +827,7 @@ Add or subtract a flat amount of damage on one target, recalculating the resulti
 function negateDamageItemDamage(ditem: object): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:333](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L333)
+Defined in: [utilities/workflowUtils.mjs:333](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L333)
 
 Zero every damage total on a damage item, leaving hit points untouched.
 
@@ -849,7 +849,7 @@ Zero every damage total on a damage item, leaving hit points untouched.
 function preventZeroHP(ditem: object, options?: object): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:790](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L790)
+Defined in: [utilities/workflowUtils.mjs:790](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L790)
 
 Rewrite a damage item so the target survives on the given hit points.
 
@@ -876,7 +876,7 @@ Rewrite a damage item so the target survives on the given hit points.
 function refundUse(workflow: Workflow): Promise<boolean>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:410](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L410)
+Defined in: [utilities/workflowUtils.mjs:410](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L410)
 
 Refund what a use consumed, from the deltas the system recorded on its usage card.
 
@@ -900,7 +900,7 @@ Whether anything was refunded.
 function removeAttackDisadvantage(workflow: Workflow, source: string): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:685](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L685)
+Defined in: [utilities/workflowUtils.mjs:685](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L685)
 
 Remove one source of disadvantage midi added to the workflow's attack roll, such as 'range' or 'nearbyFoe'.
 
@@ -927,7 +927,7 @@ function removeTargets(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:778](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L778)
+Defined in: [utilities/workflowUtils.mjs:778](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L778)
 
 Drop tokens from the workflow's targets, and from the user's own targeting.
 
@@ -955,7 +955,7 @@ function rerollDamageDice(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:609](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L609)
+Defined in: [utilities/workflowUtils.mjs:609](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L609)
 
 Reroll the chosen damage dice of a workflow in place and post the new results.
 
@@ -983,7 +983,7 @@ function rerollKeepDamage(
 ): Promise<boolean>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L654)
+Defined in: [utilities/workflowUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L654)
 
 Roll the workflow's damage rolls a second time and keep one set.
 
@@ -1015,7 +1015,7 @@ function rollConfiguredSource(
 ): Promise<void | Workflow>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:929](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L929)
+Defined in: [utilities/workflowUtils.mjs:929](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L929)
 
 Use the item or activity a bonus is configured to roll.
 
@@ -1039,7 +1039,7 @@ Use the item or activity a bonus is configured to roll.
 function setActivity(workflow: Workflow, activityData: object): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:581](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L581)
+Defined in: [utilities/workflowUtils.mjs:581](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L581)
 
 Swap the workflow's activity for a modified copy, by cloning its item in memory.
 
@@ -1066,7 +1066,7 @@ function setDamageItemDamage(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:441](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L441)
+Defined in: [utilities/workflowUtils.mjs:441](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L441)
 
 Replace a damage item's total, splitting it across temporary and real hit points.
 
@@ -1090,7 +1090,7 @@ Replace a damage item's total, splitting it across temporary and real hit points
 function setItem(workflow: Workflow, item: Item5e): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:572](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L572)
+Defined in: [utilities/workflowUtils.mjs:572](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L572)
 
 Swap the workflow's item for a modified copy, in memory.
 
@@ -1113,7 +1113,7 @@ Swap the workflow's item for a modified copy, in memory.
 function setNotSustainedRoll(workflow: Workflow): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:432](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L432)
+Defined in: [utilities/workflowUtils.mjs:432](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L432)
 
 Treat this workflow as the initial cast of a spell.
 
@@ -1139,7 +1139,7 @@ function setWorkflowProperty(
 ): void;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:454](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L454)
+Defined in: [utilities/workflowUtils.mjs:454](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L454)
 
 Stash a value on the workflow under CAT's namespace, for reading in a later pass.
 
@@ -1168,7 +1168,7 @@ function specialItemUse(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:301](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L301)
+Defined in: [utilities/workflowUtils.mjs:301](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L301)
 
 [syntheticItemRoll](../wiki/workflowUtils#syntheticitemroll) with the item's activation types overridden to special for the use, through a temporary enchantment.
 
@@ -1199,7 +1199,7 @@ function spendScaledCost(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:172](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L172)
+Defined in: [utilities/workflowUtils.mjs:172](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L172)
 
 Spend an activity's consumption at a scaled amount without triggering its parent.
 
@@ -1228,7 +1228,7 @@ function syntheticActivityDataRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:145](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L145)
+Defined in: [utilities/workflowUtils.mjs:145](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L145)
 
 [syntheticActivityRoll](../wiki/workflowUtils#syntheticactivityroll) for activity data that is not on the item, such as a modified copy.
 
@@ -1266,7 +1266,7 @@ function syntheticActivityRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:125](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L125)
+Defined in: [utilities/workflowUtils.mjs:125](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L125)
 
 [completeActivityUse](../wiki/workflowUtils#completeactivityuse) with the prompts skipped and damage rolled automatically.
 
@@ -1304,7 +1304,7 @@ function syntheticItemDataRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:271](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L271)
+Defined in: [utilities/workflowUtils.mjs:271](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L271)
 
 [syntheticItemRoll](../wiki/workflowUtils#syntheticitemroll) for item data that is not on the actor, such as a compendium copy.
 
@@ -1342,7 +1342,7 @@ function syntheticItemRoll(
 ): Promise<Workflow | undefined>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:251](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L251)
+Defined in: [utilities/workflowUtils.mjs:251](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L251)
 
 [completeItemUse](../wiki/workflowUtils#completeitemuse) with the prompts skipped and damage rolled automatically.
 
@@ -1381,7 +1381,7 @@ function updateTargets(
 ): Promise<void>;
 ```
 
-Defined in: [utilities/workflowUtils.mjs:766](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/workflowUtils.mjs#L766)
+Defined in: [utilities/workflowUtils.mjs:766](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/workflowUtils.mjs#L766)
 
 Replace the workflow's targets, and the user's own targeting.
 

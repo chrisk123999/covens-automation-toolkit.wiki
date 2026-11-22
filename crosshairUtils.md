@@ -12,7 +12,7 @@ Crosshair aiming and path drawing.
 function aimCrosshair(options?: object): Promise<object>;
 ```
 
-Defined in: [utilities/crosshairUtils.mjs:98](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/crosshairUtils.mjs#L98)
+Defined in: [utilities/crosshairUtils.mjs:101](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/crosshairUtils.mjs#L101)
 
 Show a crosshair, optionally bounded to a range from a token.
 
@@ -49,7 +49,7 @@ The crosshair result with `elevation`, from `getElevation` when given.
 function drawPath(config?: object): Promise<object | null>;
 ```
 
-Defined in: [utilities/crosshairUtils.mjs:184](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/crosshairUtils.mjs#L184)
+Defined in: [utilities/crosshairUtils.mjs:187](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/crosshairUtils.mjs#L187)
 
 Draw a path, or place a ring, on the canvas and pick its active side. Open windows are minimized while drawing.
 Left-click adds a point, Shift skips grid snapping, right-click removes the last point (or cancels), clicking the first point closes the shape, double-click or Enter finishes an open path, Esc cancels. Rings follow the cursor and the mouse wheel changes their diameter.
@@ -80,7 +80,7 @@ function horizontalReach(
 ): number;
 ```
 
-Defined in: [utilities/crosshairUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/crosshairUtils.mjs#L43)
+Defined in: [utilities/crosshairUtils.mjs:46](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/crosshairUtils.mjs#L46)
 
 Horizontal reach left at an elevation.
 
@@ -89,9 +89,9 @@ Horizontal reach left at an elevation.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `origin` | \{ `elevation`: `number`; `x`: `number`; `y`: `number`; \} | Origin point. |
-| `origin.elevation` | `number` | - |
-| `origin.x` | `number` | - |
-| `origin.y` | `number` | - |
+| `origin.elevation` | `number` | Elevation in feet. |
+| `origin.x` | `number` | Canvas x in pixels. |
+| `origin.y` | `number` | Canvas y in pixels. |
 | `range` | `number` | Range in feet. |
 | `elevation` | `number` | Elevation to measure at. |
 

@@ -8,7 +8,7 @@ Activity data, ranges, durations and cost checks.
 
 ### DamageData
 
-Defined in: [utilities/activityUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L55)
+Defined in: [utilities/activityUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L55)
 
 #### Properties
 
@@ -18,7 +18,7 @@ Defined in: [utilities/activityUtils.mjs:55](https://github.com/chrisk123999/cov
 bonus?: string | number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:58](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L58)
+Defined in: [utilities/activityUtils.mjs:58](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L58)
 
 What bonus to add to the roll
 
@@ -28,7 +28,7 @@ What bonus to add to the roll
 denomination?: string | number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:57](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L57)
+Defined in: [utilities/activityUtils.mjs:57](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L57)
 
 How many faces on the dice
 
@@ -38,7 +38,7 @@ How many faces on the dice
 number?: string | number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L56)
+Defined in: [utilities/activityUtils.mjs:56](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L56)
 
 The number of dice to roll
 
@@ -50,7 +50,7 @@ The number of dice to roll
 function checkCosts(activity: BaseActivityData, scaling?: number): boolean;
 ```
 
-Defined in: [utilities/activityUtils.mjs:317](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L317)
+Defined in: [utilities/activityUtils.mjs:317](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L317)
 
 Returns true when there are enough resources for the required costs on an activity, if any.
 
@@ -75,7 +75,7 @@ function correctSpellLink(activity: BaseActivityData, spell: Item): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/activityUtils.mjs:307](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L307)
+Defined in: [utilities/activityUtils.mjs:307](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L307)
 
 Point a cast activity at a different copy of its spell.
 
@@ -100,7 +100,7 @@ Point a cast activity at a different copy of its spell.
 function getCheckDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:162](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L162)
+Defined in: [utilities/activityUtils.mjs:162](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L162)
 
 Get a new object of activity data with the existing activity's check DC replaced by a flat value.
 
@@ -125,7 +125,7 @@ Undefined when the activity has no check
 function getConditions(activity: Activity): Set<string>;
 ```
 
-Defined in: [utilities/activityUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L36)
+Defined in: [utilities/activityUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L36)
 
 Get a set of status effect IDs which this activity may convey via its assigned Active Effects.
 
@@ -151,7 +151,7 @@ function getConsumptionModifiedActivityData(
 ): object | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:136](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L136)
+Defined in: [utilities/activityUtils.mjs:136](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L136)
 
 Get a new object of activity data with the existing activity's consumption cost replaced.
 
@@ -182,7 +182,7 @@ function getDamageModifiedActivityData(
 ): object;
 ```
 
-Defined in: [utilities/activityUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L70)
+Defined in: [utilities/activityUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L70)
 
 Get a new object of activity data with the existing activity's damage data partially replaced.
 
@@ -208,7 +208,7 @@ Get a new object of activity data with the existing activity's damage data parti
 function getDefaultDamageRolls(activity: BaseActivityData, options?: object): DamageRoll[];
 ```
 
-Defined in: [utilities/activityUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L285)
+Defined in: [utilities/activityUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L285)
 
 The damage rolls this activity would produce, before any workflow changes.
 
@@ -236,7 +236,7 @@ Unevaluated damage rolls.
 function getDependencies(activity: Activity): Set<string>;
 ```
 
-Defined in: [utilities/activityUtils.mjs:231](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L231)
+Defined in: [utilities/activityUtils.mjs:231](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L231)
 
 Get a set of the activity's "item use" consumption target IDs
 
@@ -258,7 +258,7 @@ Get a set of the activity's "item use" consumption target IDs
 function getDuration(activity: Activity): number | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L196)
+Defined in: [utilities/activityUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L196)
 
 Get the activity's duration in seconds.
 
@@ -280,7 +280,7 @@ Get the activity's duration in seconds.
 function getEffectDuration(activity: Activity): object;
 ```
 
-Defined in: [utilities/activityUtils.mjs:187](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L187)
+Defined in: [utilities/activityUtils.mjs:187](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L187)
 
 Get the activity's duration data.
 
@@ -302,7 +302,7 @@ Get the activity's duration data.
 function getRange(activity: Activity, options?: object): number | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:207](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L207)
+Defined in: [utilities/activityUtils.mjs:207](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L207)
 
 Get the activity's maximum range in feet. Touch ranges use the item's reach.
 
@@ -326,7 +326,7 @@ Get the activity's maximum range in feet. Touch ranges use the item's reach.
 function getRecoveryPools(activity: Activity): object[];
 ```
 
-Defined in: [utilities/activityUtils.mjs:245](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L245)
+Defined in: [utilities/activityUtils.mjs:245](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L245)
 
 Get the uses this activity restores through its negative consumption targets.
 
@@ -350,7 +350,7 @@ Item uses resolve to the item, spell slots to the actor and its slot data.
 function getSaveDC(activity: Activity): number;
 ```
 
-Defined in: [utilities/activityUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L12)
+Defined in: [utilities/activityUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L12)
 
 Get the save DC of the activity, if a save, otherwise infer a save DC from the activity's ability, default 10.
 
@@ -372,7 +372,7 @@ Get the save DC of the activity, if a save, otherwise infer a save DC from the a
 function getSavedCastData(activity: Activity): object;
 ```
 
-Defined in: [utilities/activityUtils.mjs:22](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L22)
+Defined in: [utilities/activityUtils.mjs:22](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L22)
 
 Get save DC, cast & base levels flagged on the activity (if present, else -1 for the latter values).
 
@@ -412,7 +412,7 @@ saveDC: number;
 function getSaveDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L149)
+Defined in: [utilities/activityUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L149)
 
 Get a new object of activity data with the existing activity's save DC replaced by a flat value.
 
@@ -437,7 +437,7 @@ Undefined when the activity has no save
 function getTemplateSize(activity: Activity): number | undefined;
 ```
 
-Defined in: [utilities/activityUtils.mjs:221](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L221)
+Defined in: [utilities/activityUtils.mjs:221](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L221)
 
 Get the size of the activity's area in feet.
 
@@ -459,7 +459,7 @@ Get the size of the activity's area in feet.
 function hasDefaultIcon(activity: Activity): boolean;
 ```
 
-Defined in: [utilities/activityUtils.mjs:263](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L263)
+Defined in: [utilities/activityUtils.mjs:263](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L263)
 
 Whether the activity still uses its type's default icon.
 
@@ -481,7 +481,7 @@ Whether the activity still uses its type's default icon.
 function hasDefaultName(activity: Activity): boolean;
 ```
 
-Defined in: [utilities/activityUtils.mjs:272](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L272)
+Defined in: [utilities/activityUtils.mjs:272](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L272)
 
 Whether the activity still uses the default name for its type.
 
@@ -503,7 +503,7 @@ Whether the activity still uses the default name for its type.
 function syntheticActivity(activityData: object, item: Item): Activity;
 ```
 
-Defined in: [utilities/activityUtils.mjs:175](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/activityUtils.mjs#L175)
+Defined in: [utilities/activityUtils.mjs:175](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/activityUtils.mjs#L175)
 
 Create an in-memory activity based on activity data & an item. Does not modify the item itself.
 

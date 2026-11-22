@@ -14,7 +14,7 @@ function applyNoReactions(actor: Actor5e, options?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:260](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L260)
+Defined in: [utilities/effectUtils.mjs:260](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L260)
 
 Apply the system's No Reactions effect, which midi and CAT read as the actor being unable to take reactions.
 
@@ -48,7 +48,7 @@ function createEffects(
 | undefined>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L26)
+Defined in: [utilities/effectUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L26)
 
 Create effects on a document, delegating to a GM when the user lacks permission.
 
@@ -85,7 +85,7 @@ function createItemEffect(
 | undefined>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L61)
+Defined in: [utilities/effectUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L61)
 
 Create one of an item's effects on an actor, storing config values on the effect so they survive the item being consumed.
 
@@ -114,7 +114,7 @@ Create one of an item's effects on an actor, storing config values on the effect
 function durationToSeconds(duration?: EffectDurationData): number | undefined;
 ```
 
-Defined in: [utilities/effectUtils.mjs:239](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L239)
+Defined in: [utilities/effectUtils.mjs:239](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L239)
 
 Convert effect duration data to seconds, using the world calendar. Open-ended durations return undefined.
 
@@ -136,7 +136,7 @@ Convert effect duration data to seconds, using the world calendar. Open-ended du
 function endConcentration(actor: Actor, item: Item): Promise<void>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:158](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L158)
+Defined in: [utilities/effectUtils.mjs:158](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L158)
 
 End the concentration this actor holds for an item, if any.
 
@@ -161,7 +161,7 @@ function getActor(effect: ActiveEffect):
   | undefined;
 ```
 
-Defined in: [utilities/effectUtils.mjs:167](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L167)
+Defined in: [utilities/effectUtils.mjs:167](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L167)
 
 Get the actor this effect sits on, whether it is applied to the actor or to one of its items.
 
@@ -184,7 +184,7 @@ Get the actor this effect sits on, whether it is applied to the actor or to one 
 function getCastData(effect: ActiveEffect): object | undefined;
 ```
 
-Defined in: [utilities/effectUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L12)
+Defined in: [utilities/effectUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L12)
 
 Get the cast data stashed on this effect by CAT or midi.
 
@@ -208,7 +208,7 @@ function getConcentrationEffect(actor: Actor, item: Item):
   | undefined;
 ```
 
-Defined in: [utilities/effectUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L149)
+Defined in: [utilities/effectUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L149)
 
 Get the concentration effect this actor holds for an item.
 
@@ -232,7 +232,7 @@ Get the concentration effect this actor holds for an item.
 function getConditions(effect: ActiveEffect): Set<string>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:72](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L72)
+Defined in: [utilities/effectUtils.mjs:72](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L72)
 
 Collect the status condition keys this effect applies through `macro.CE`, `macro.CUB` or `StatusEffect` changes.
 
@@ -254,7 +254,7 @@ Collect the status condition keys this effect applies through `macro.CE`, `macro
 function getImageConfig(options?: object): object;
 ```
 
-Defined in: [utilities/effectUtils.mjs:211](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L211)
+Defined in: [utilities/effectUtils.mjs:211](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L211)
 
 Macro config entries for the portrait and token images an effect applies. See [pushImageChanges](../wiki/effectUtils#pushimagechanges).
 
@@ -285,7 +285,7 @@ function getOrigin(effect: ActiveEffect): Promise<
 | null>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:131](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L131)
+Defined in: [utilities/effectUtils.mjs:131](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L131)
 
 Retrieve the source Actor or Item, or null if it could not be determined.
 
@@ -315,7 +315,7 @@ function getOriginActivity(effect: ActiveEffect): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:100](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L100)
+Defined in: [utilities/effectUtils.mjs:100](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L100)
 
 Resolve the activity that created this effect, preferring the stamped uuid.
 
@@ -341,7 +341,7 @@ function getOriginActivitySync(effect: ActiveEffect):
   | undefined;
 ```
 
-Defined in: [utilities/effectUtils.mjs:116](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L116)
+Defined in: [utilities/effectUtils.mjs:116](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L116)
 
 Synchronous [getOriginActivity](../wiki/effectUtils#getoriginactivity), limited to documents already in memory.
 
@@ -368,7 +368,7 @@ function getOriginSync(effect: ActiveEffect):
   | null;
 ```
 
-Defined in: [utilities/effectUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L139)
+Defined in: [utilities/effectUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L139)
 
 Synchronous [getOrigin](../wiki/effectUtils#getorigin), limited to documents already in memory.
 
@@ -397,7 +397,7 @@ function getSceneEffects(
 ): ActiveEffect[];
 ```
 
-Defined in: [utilities/effectUtils.mjs:180](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L180)
+Defined in: [utilities/effectUtils.mjs:180](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L180)
 
 Get every effect with this identifier on the scene's token actors, optionally limited to effects originating from a document.
 
@@ -426,7 +426,7 @@ function pushImageChanges(
 ): object;
 ```
 
-Defined in: [utilities/effectUtils.mjs:226](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L226)
+Defined in: [utilities/effectUtils.mjs:226](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L226)
 
 Add the document's configured portrait and token images to effect data as override changes.
 
@@ -453,7 +453,7 @@ The same effect data.
 function resetDuration(effect: ActiveEffect): Promise<ActiveEffect>;
 ```
 
-Defined in: [utilities/effectUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L188)
+Defined in: [utilities/effectUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/effectUtils.mjs#L188)
 
 Set the effect start time to the current world time or combat turn.
 

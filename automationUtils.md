@@ -16,7 +16,7 @@ function calledEvent(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:764](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L764)
+Defined in: [utilities/automationUtils.mjs:764](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L764)
 
 Run a called event, letting macros respond to something that is not a workflow.
 
@@ -47,7 +47,7 @@ function calledEventSync(
 ): any;
 ```
 
-Defined in: [utilities/automationUtils.mjs:777](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L777)
+Defined in: [utilities/automationUtils.mjs:777](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L777)
 
 [calledEvent](../wiki/automationUtils#calledevent) for synchronous callers, such as data preparation.
 
@@ -74,7 +74,7 @@ Defined in: [utilities/automationUtils.mjs:777](https://github.com/chrisk123999/
 function getActorAutomationStatus(actor: Actor5e): number;
 ```
 
-Defined in: [utilities/automationUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L55)
+Defined in: [utilities/automationUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L55)
 
 The lowest automation status across this actor's items, ignoring items with nothing to automate.
 
@@ -98,7 +98,7 @@ A `constants.automationStatus` value, or -2 when no item qualifies.
 function getAllGenericConfigs(item: Item5e): object;
 ```
 
-Defined in: [utilities/automationUtils.mjs:238](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L238)
+Defined in: [utilities/automationUtils.mjs:238](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L238)
 
 Every generic macro config stored on this item, keyed by source and then identifier.
 
@@ -124,7 +124,7 @@ function getAnimationConfig(
 ): any;
 ```
 
-Defined in: [utilities/automationUtils.mjs:572](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L572)
+Defined in: [utilities/automationUtils.mjs:572](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L572)
 
 One animation config value for an animation chosen through an automation's own config.
 
@@ -150,7 +150,7 @@ Undefined when no animation is selected.
 function getAnyAutomationStatus(document: ClientDocument): Promise<number>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:400](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L400)
+Defined in: [utilities/automationUtils.mjs:400](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L400)
 
 The medkit status of any document, including the spell a cast activity points at.
 
@@ -174,7 +174,7 @@ A `constants.automationStatus` value.
 function getAppliedOrPreferredAutomation(item: Item5e): Automation | undefined;
 ```
 
-Defined in: [utilities/automationUtils.mjs:337](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L337)
+Defined in: [utilities/automationUtils.mjs:337](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L337)
 
 The automation already applied to this item, or the best available one by source priority.
 
@@ -196,7 +196,7 @@ The automation already applied to this item, or the best available one by source
 function getAutomationSources(options?: object): string[];
 ```
 
-Defined in: [utilities/automationUtils.mjs:256](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L256)
+Defined in: [utilities/automationUtils.mjs:256](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L256)
 
 Enabled automation source ids, in the priority order the user configured.
 
@@ -219,7 +219,7 @@ Enabled automation source ids, in the priority order the user configured.
 function getAutomationStatus(document: ClientDocument): number;
 ```
 
-Defined in: [utilities/automationUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L43)
+Defined in: [utilities/automationUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L43)
 
 Automation status of an item, the lowest across an actor's items, or configurable for anything else carrying CAT config.
 
@@ -243,7 +243,7 @@ A `constants.automationStatus` value.
 function getAvailableAutomations(item: Item5e, options?: object): Automation[];
 ```
 
-Defined in: [utilities/automationUtils.mjs:116](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L116)
+Defined in: [utilities/automationUtils.mjs:116](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L116)
 
 Every registered automation that could be applied to this item, across all sources.
 
@@ -274,7 +274,7 @@ function getCompendiumDocumentByName(
 | undefined>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:811](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L811)
+Defined in: [utilities/automationUtils.mjs:811](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L811)
 
 Find a document by name, searching the configured compendiums for that type in priority order.
 
@@ -301,7 +301,7 @@ Find a document by name, searching the configured compendiums for that type in p
 function getConfigValue(item: Document, key: string): any;
 ```
 
-Defined in: [utilities/automationUtils.mjs:128](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L128)
+Defined in: [utilities/automationUtils.mjs:128](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L128)
 
 One config value for the automation on this document, falling back to the registered default.
 
@@ -324,7 +324,7 @@ One config value for the automation on this document, falling back to the regist
 function getConfigValues(item: Document, keys?: string[]): object;
 ```
 
-Defined in: [utilities/automationUtils.mjs:182](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L182)
+Defined in: [utilities/automationUtils.mjs:182](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L182)
 
 [getConfigValue](../wiki/automationUtils#getconfigvalue) for several keys at once.
 
@@ -349,7 +349,7 @@ Values keyed by config key.
 function getCurrentAutomation(item: Item5e): Automation | undefined;
 ```
 
-Defined in: [utilities/automationUtils.mjs:13](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L13)
+Defined in: [utilities/automationUtils.mjs:13](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L13)
 
 The registered automation currently applied to this item, matched on its identifier, rules and source. With no source flagged, only an embedded macro automation belonging to this item matches.
 
@@ -371,7 +371,7 @@ The registered automation currently applied to this item, matched on its identif
 function getDataIssues(item: Item5e): Promise<string[]>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L654)
+Defined in: [utilities/automationUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L654)
 
 Automation-relevant data where this item no longer matches its applied automation's source.
 
@@ -401,7 +401,7 @@ function getGenericAnimationConfig(
 ): any;
 ```
 
-Defined in: [utilities/automationUtils.mjs:562](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L562)
+Defined in: [utilities/automationUtils.mjs:562](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L562)
 
 One animation config value for an animation chosen through a generic macro's config.
 
@@ -433,7 +433,7 @@ function getGenericConfigValue(
 ): any;
 ```
 
-Defined in: [utilities/automationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L151)
+Defined in: [utilities/automationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L151)
 
 One config value for a generic macro applied to this document, falling back to its default.
 
@@ -465,7 +465,7 @@ function getGenericConfigValues(
 ): object;
 ```
 
-Defined in: [utilities/automationUtils.mjs:197](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L197)
+Defined in: [utilities/automationUtils.mjs:197](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L197)
 
 [getGenericConfigValue](../wiki/automationUtils#getgenericconfigvalue) for several keys at once.
 
@@ -492,7 +492,7 @@ Values keyed by config key.
 function getMassApplyAutomations(item: Item5e, options?: object): Automation[];
 ```
 
-Defined in: [utilities/automationUtils.mjs:295](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L295)
+Defined in: [utilities/automationUtils.mjs:295](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L295)
 
 Automations mass apply may put on this item.
 
@@ -516,7 +516,7 @@ Automations mass apply may put on this item.
 function getOriginConfigValue(document: Document, key: string): any;
 ```
 
-Defined in: [utilities/automationUtils.mjs:137](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L137)
+Defined in: [utilities/automationUtils.mjs:137](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L137)
 
 One config value for the automation on this document, reading an effect's origin item when the document is an effect.
 
@@ -543,7 +543,7 @@ function getResolvedAnimation(
 ): object;
 ```
 
-Defined in: [utilities/automationUtils.mjs:791](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L791)
+Defined in: [utilities/automationUtils.mjs:791](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L791)
 
 The animation selected in a config key, together with its own config values.
 Pass a source and identifier when the selection lives in a generic macro's config rather than an automation's.
@@ -585,7 +585,7 @@ options: object;
 function getSourceDataSources(type: "Monster" | "Item" | "Spell" | "Macro", options?: object): string[] | undefined;
 ```
 
-Defined in: [utilities/automationUtils.mjs:319](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L319)
+Defined in: [utilities/automationUtils.mjs:319](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L319)
 
 Enabled compendium ids for one kind of source document, in the priority order the user configured.
 
@@ -613,7 +613,7 @@ function getSourceDocumentByIdentifier(identifier: string, type: "Monster" | "It
 | undefined>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:743](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L743)
+Defined in: [utilities/automationUtils.mjs:743](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L743)
 
 Find a source document by identifier, searching the configured compendiums in priority order.
 
@@ -638,7 +638,7 @@ Find a source document by identifier, searching the configured compendiums in pr
 function getSourceName(id: string): string;
 ```
 
-Defined in: [utilities/automationUtils.mjs:305](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L305)
+Defined in: [utilities/automationUtils.mjs:305](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L305)
 
 Display name for an automation source, resolving registered names, compendiums, modules and the system.
 
@@ -662,7 +662,7 @@ The id itself when nothing else matches.
 function isContentSource(source: string): boolean;
 ```
 
-Defined in: [utilities/automationUtils.mjs:267](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L267)
+Defined in: [utilities/automationUtils.mjs:267](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L267)
 
 Whether a source supplies plain content rather than automations: the system, official books, or DDBI
 A single compendium is assumed to contain custom automations.
@@ -685,7 +685,7 @@ A single compendium is assumed to contain custom automations.
 function isMassApplyBlocked(item: Item5e, source: string): boolean;
 ```
 
-Defined in: [utilities/automationUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L285)
+Defined in: [utilities/automationUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L285)
 
 Whether mass apply must never put this source's automation on this item: content sources reset class advancement.
 
@@ -708,7 +708,7 @@ Whether mass apply must never put this source's automation on this item: content
 function isMassApplySource(source: string, entry?: object): boolean;
 ```
 
-Defined in: [utilities/automationUtils.mjs:276](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L276)
+Defined in: [utilities/automationUtils.mjs:276](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L276)
 
 Whether a source takes part in mass apply, defaulting to off for content sources.
 
@@ -731,7 +731,7 @@ Whether a source takes part in mass apply, defaulting to off for content sources
 function isSelfAutomation(item: Item5e, options?: object): boolean;
 ```
 
-Defined in: [utilities/automationUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L35)
+Defined in: [utilities/automationUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L35)
 
 Whether this document is a registered automation rather than one an automation was applied to.
 
@@ -755,7 +755,7 @@ Whether this document is a registered automation rather than one an automation w
 function isUpToDate(item: Item5e, options?: object): boolean;
 ```
 
-Defined in: [utilities/automationUtils.mjs:94](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L94)
+Defined in: [utilities/automationUtils.mjs:94](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L94)
 
 Whether the applied automation is current: a registered automation is compared by version, an embedded one by content hash. True when nothing is applied.
 
@@ -781,7 +781,7 @@ function setAllGenericConfigs(item: Item5e, configData: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:247](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L247)
+Defined in: [utilities/automationUtils.mjs:247](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L247)
 
 Replace every generic macro config on this item.
 
@@ -810,7 +810,7 @@ function setConfigValue(
 ): Promise<Document>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L161)
+Defined in: [utilities/automationUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L161)
 
 Store one config value for the automation on this document.
 
@@ -836,7 +836,7 @@ function setConfigValues(item: Document, values?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:210](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L210)
+Defined in: [utilities/automationUtils.mjs:210](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L210)
 
 Store several automation config values in one update.
 
@@ -867,7 +867,7 @@ function setGenericConfigValue(
 ): Promise<Document>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:173](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L173)
+Defined in: [utilities/automationUtils.mjs:173](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L173)
 
 Store one config value for a generic macro applied to this document.
 
@@ -900,7 +900,7 @@ function setGenericConfigValues(
 | undefined>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:225](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L225)
+Defined in: [utilities/automationUtils.mjs:225](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L225)
 
 Store several generic macro config values in one update.
 
@@ -927,7 +927,7 @@ Store several generic macro config values in one update.
 function sortByPriority(automations: Automation[]): Automation[];
 ```
 
-Defined in: [utilities/automationUtils.mjs:345](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L345)
+Defined in: [utilities/automationUtils.mjs:345](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L345)
 
 Order automations by the configured source priority. Registered sources the setting doesn't list, such as modules, follow in registration order.
 
@@ -951,7 +951,7 @@ A new, sorted array.
 function updateItem(item: Item5e, options?: object): Promise<void>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:495](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L495)
+Defined in: [utilities/automationUtils.mjs:495](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L495)
 
 Apply an automation to an item, replacing it with the source document.
 
@@ -979,7 +979,7 @@ Apply an automation to an item, replacing it with the source document.
 function updateScales(item: Item5e, options?: object): Promise<void>;
 ```
 
-Defined in: [utilities/automationUtils.mjs:612](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L612)
+Defined in: [utilities/automationUtils.mjs:612](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/automationUtils.mjs#L612)
 
 Write the scales an automation registers onto the actor's class or subclass, as named by the automation's
 classIdentifier and subclassIdentifier config. Scales already matching are left alone.

@@ -12,7 +12,7 @@ GM and owner lookups and cross-client queries.
 function dialogUserIds(userId: string): string[];
 ```
 
-Defined in: [utilities/queryUtils.mjs:69](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L69)
+Defined in: [utilities/queryUtils.mjs:69](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L69)
 
 Users who answer a dialog meant for this user.
 
@@ -39,7 +39,7 @@ function firstOwner(document: Document, useId?: boolean):
   | undefined;
 ```
 
-Defined in: [utilities/queryUtils.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L53)
+Defined in: [utilities/queryUtils.mjs:53](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L53)
 
 The player who should act for this document, preferring one whose assigned character it is, and falling back to the GM.
 
@@ -66,7 +66,7 @@ Undefined when no document is given.
 function gmID(): string | undefined;
 ```
 
-Defined in: [utilities/queryUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L11)
+Defined in: [utilities/queryUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L11)
 
 The user id queries should be sent to: midi's preferred GM when active, otherwise the active GM.
 
@@ -86,7 +86,7 @@ function gmUser():
   | undefined;
 ```
 
-Defined in: [utilities/queryUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L32)
+Defined in: [utilities/queryUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L32)
 
 The user document queries should be sent to.
 
@@ -105,7 +105,7 @@ Undefined when no GM is connected.
 function hasPermission(document: Document, userId: string): boolean;
 ```
 
-Defined in: [utilities/queryUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L41)
+Defined in: [utilities/queryUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L41)
 
 Whether this user owns the document, or the actor it belongs to.
 
@@ -128,7 +128,7 @@ Whether this user owns the document, or the actor it belongs to.
 function isTheGM(): boolean;
 ```
 
-Defined in: [utilities/queryUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L25)
+Defined in: [utilities/queryUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L25)
 
 Whether this client is the GM that queries are routed to.
 
@@ -149,7 +149,7 @@ function query(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/queryUtils.mjs:87](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/queryUtils.mjs#L87)
+Defined in: [utilities/queryUtils.mjs:87](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/queryUtils.mjs#L87)
 
 Run one of CAT's registered queries on another client.
 

@@ -12,7 +12,7 @@ Animation lookups, Sequencer helpers and animation module checks.
 function aseCheck(): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:141](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L141)
+Defined in: [utilities/animationUtils.mjs:141](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L141)
 
 Whether Animated Spell Effects: Cartoon is active.
 
@@ -28,7 +28,7 @@ Whether Animated Spell Effects: Cartoon is active.
 function buildColorOptions(colorMap: Record<string, string>, options?: object): Record<string, object>;
 ```
 
-Defined in: [utilities/animationUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L89)
+Defined in: [utilities/animationUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L89)
 
 Build animation config colour options, gating non-free colours behind requirements.
 
@@ -56,7 +56,7 @@ Build animation config colour options, gating non-free colours behind requiremen
 function colorMatrix(animation: string, color: string): object;
 ```
 
-Defined in: [utilities/animationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L151)
+Defined in: [utilities/animationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L151)
 
 Colour matrix filter values recolouring an animation, or the default matrix if either key is unknown.
 
@@ -79,7 +79,7 @@ Colour matrix filter values recolouring an animation, or the default matrix if e
 function deferredToAABLFX(item?: Item5e): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:193](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L193)
+Defined in: [utilities/animationUtils.mjs:193](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L193)
 
 Whether CAT Animations defers to AA/BLFX for this item.
 
@@ -101,7 +101,7 @@ Whether CAT Animations defers to AA/BLFX for this item.
 function getAnimation(reference: object, options?: object): object | undefined;
 ```
 
-Defined in: [utilities/animationUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L25)
+Defined in: [utilities/animationUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L25)
 
 Look up a registered animation, treating 'none' as unset.
 
@@ -127,7 +127,7 @@ Look up a registered animation, treating 'none' as unset.
 function getCredits(author?: string): object;
 ```
 
-Defined in: [utilities/animationUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L104)
+Defined in: [utilities/animationUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L104)
 
 Credit details for an animation's author.
 
@@ -169,7 +169,7 @@ patreon?: string;
 function getModuleAnimationNotices(item: Item5e): string[];
 ```
 
-Defined in: [utilities/animationUtils.mjs:202](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L202)
+Defined in: [utilities/animationUtils.mjs:202](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L202)
 
 Notices for AA/BLFX animations that still play alongside the item's CAT animation.
 
@@ -191,7 +191,7 @@ Notices for AA/BLFX animations that still play alongside the item's CAT animatio
 function hasAutomatedAnimation(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:166](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L166)
+Defined in: [utilities/animationUtils.mjs:166](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L166)
 
 Whether Automated Animations would animate the item, from its own flags or its Automatic Recognition menus.
 
@@ -213,7 +213,7 @@ Whether Automated Animations would animate the item, from its own flags or its A
 function hasBossLootAnimation(item: Item5e): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:185](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L185)
+Defined in: [utilities/animationUtils.mjs:185](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L185)
 
 Whether an active Boss Loot FX module has an animation macro assigned to the item.
 
@@ -235,7 +235,7 @@ Whether an active Boss Loot FX module has an animation macro assigned to the ite
 function jb2aCheck(): false | "patreon" | "free";
 ```
 
-Defined in: [utilities/animationUtils.mjs:130](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L130)
+Defined in: [utilities/animationUtils.mjs:130](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L130)
 
 Which JB2A module is active, preferring patreon.
 
@@ -251,7 +251,7 @@ Which JB2A module is active, preferring patreon.
 function meetsRequirement(requirement: string): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L41)
+Defined in: [utilities/animationUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L41)
 
 Whether an animation requirement is met: a known asset tier or an active module.
 
@@ -273,7 +273,7 @@ Whether an animation requirement is met: a known asset tier or an active module.
 function preloadAnimations(animations: string[], options?: object): Promise<boolean>;
 ```
 
-Defined in: [utilities/animationUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L51)
+Defined in: [utilities/animationUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L51)
 
 Preload animation files for all clients.
 
@@ -297,7 +297,7 @@ Preload animation files for all clients.
 function sequencerCheck(): boolean;
 ```
 
-Defined in: [utilities/animationUtils.mjs:115](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L115)
+Defined in: [utilities/animationUtils.mjs:115](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L115)
 
 Whether animations can play, warning once per session when Sequencer is missing or outdated.
 
@@ -318,7 +318,7 @@ function simpleAttack(
 ): void;
 ```
 
-Defined in: [utilities/animationUtils.mjs:63](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L63)
+Defined in: [utilities/animationUtils.mjs:63](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/animationUtils.mjs#L63)
 
 Play a ranged attack effect stretched from one token to another.
 

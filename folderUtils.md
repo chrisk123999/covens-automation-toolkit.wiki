@@ -14,7 +14,7 @@ function createFolder(folderData: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/folderUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/folderUtils.mjs#L11)
+Defined in: [utilities/folderUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/folderUtils.mjs#L11)
 
 Create a folder through a GM, since players cannot create them.
 
@@ -40,7 +40,7 @@ Undefined if the GM did not create it.
 function getActorsInFolder(folderName: string): Promise<Actor[]>;
 ```
 
-Defined in: [utilities/folderUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/folderUtils.mjs#L20)
+Defined in: [utilities/folderUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/folderUtils.mjs#L20)
 
 World actors in a folder with this name, followed by actors in same-named folders of every Actor compendium.
 

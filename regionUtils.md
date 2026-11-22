@@ -18,7 +18,7 @@ function addRegionTimer(
 | undefined>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:485](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L485)
+Defined in: [utilities/regionUtils.mjs:502](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L502)
 
 Remove a region after a number of rounds, by tying it to a timer effect on the activity's actor.
 
@@ -46,7 +46,7 @@ The timer effect.
 function addWallPanels(region: RegionDocument, options?: object): Promise<TokenDocument[]>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:409](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L409)
+Defined in: [utilities/regionUtils.mjs:426](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L426)
 
 Give each wall segment of a path region a panel token, so the panels can be attacked and destroyed one at a time.
 Flat panels made by [createPathRegions](../wiki/regionUtils#createpathregions) get one too. When a panel token drops to 0 hit points, its wall segment or flat region is removed, the region shrinks to the remaining panels and the region's `panelBroken` pass runs.
@@ -75,7 +75,7 @@ Flat panels made by [createPathRegions](../wiki/regionUtils#createpathregions) g
 function breakWallPanel(actor: Actor5e): Promise<void>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:434](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L434)
+Defined in: [utilities/regionUtils.mjs:451](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L451)
 
 Remove a destroyed wall panel: its wall segment or flat region and its token go, the region shrinks to the remaining panels and its `panelBroken` pass runs.
 
@@ -97,7 +97,7 @@ Remove a destroyed wall panel: its wall segment or flat region and its token go,
 function containsPoint(shapes: object[], point: object): boolean;
 ```
 
-Defined in: [lib/regionShapes.mjs:75](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L75)
+Defined in: [lib/regionShapes.mjs:77](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/lib/regionShapes.mjs#L77)
 
 Whether a point lies in polygon shapes, counting points on an edge as inside and honouring holes.
 
@@ -107,8 +107,8 @@ Whether a point lies in polygon shapes, counting points on an edge as inside and
 | ------ | ------ | ------ |
 | `shapes` | `object`[] | Shapes from [regionUtils.pathBand](../wiki/regionUtils#pathband) or `sideBand`, or region polygon shape data. |
 | `point` | \{ `x`: `number`; `y`: `number`; \} | Point in canvas pixels. |
-| `point.x` | `number` | - |
-| `point.y` | `number` | - |
+| `point.x` | `number` | Canvas x in pixels. |
+| `point.y` | `number` | Canvas y in pixels. |
 
 #### Returns
 
@@ -130,7 +130,7 @@ function createPathRegions(
 }>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:288](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L288)
+Defined in: [utilities/regionUtils.mjs:305](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L305)
 
 Create a region along a path, with optional side region and walls. Everything else is deleted with the path region.
 
@@ -170,7 +170,7 @@ function createRegionLight(region: RegionDocument, config?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:525](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L525)
+Defined in: [utilities/regionUtils.mjs:542](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L542)
 
 Place a light at a region's center that is deleted with the region.
 
@@ -197,7 +197,7 @@ Place a light at a region's center that is deleted with the region.
 function deletePathWalls(region: RegionDocument): Promise<void>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:474](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L474)
+Defined in: [utilities/regionUtils.mjs:491](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L491)
 
 Delete the Wall documents [createPathRegions](../wiki/regionUtils#createpathregions) made for a region.
 
@@ -221,7 +221,7 @@ function getActivity(region: RegionDocument):
   | undefined;
 ```
 
-Defined in: [utilities/regionUtils.mjs:18](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L18)
+Defined in: [utilities/regionUtils.mjs:18](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L18)
 
 The activity that placed this region.
 
@@ -246,7 +246,7 @@ Undefined when the region was not placed by an activity.
 function getArea(region: RegionDocument): object;
 ```
 
-Defined in: [utilities/regionUtils.mjs:199](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L199)
+Defined in: [utilities/regionUtils.mjs:213](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L213)
 
 The circle this region covers.
 
@@ -294,7 +294,7 @@ function getCastData(region: RegionDocument):
   | undefined;
 ```
 
-Defined in: [utilities/regionUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L36)
+Defined in: [utilities/regionUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L36)
 
 Cast data stamped on this region when it was placed.
 
@@ -328,7 +328,7 @@ function getIntersections(
 ): boolean | object[];
 ```
 
-Defined in: [utilities/regionUtils.mjs:69](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L69)
+Defined in: [utilities/regionUtils.mjs:79](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L79)
 
 Every point where the segment AB crosses this region's boundary.
 
@@ -338,11 +338,11 @@ Every point where the segment AB crosses this region's boundary.
 | ------ | ------ | ------ | ------ |
 | `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | `undefined` | Region to test against. |
 | `A` | \{ `x`: `number`; `y`: `number`; \} | `undefined` | Start of the segment, in canvas pixels. |
-| `A.x` | `number` | `undefined` | - |
-| `A.y` | `number` | `undefined` | - |
+| `A.x` | `number` | `undefined` | Canvas x in pixels. |
+| `A.y` | `number` | `undefined` | Canvas y in pixels. |
 | `B` | \{ `x`: `number`; `y`: `number`; \} | `undefined` | End of the segment, in canvas pixels. |
-| `B.x` | `number` | `undefined` | - |
-| `B.y` | `number` | `undefined` | - |
+| `B.x` | `number` | `undefined` | Canvas x in pixels. |
+| `B.y` | `number` | `undefined` | Canvas y in pixels. |
 | `boolOnly?` | `boolean` | `false` | Stop at the first crossing and return a boolean instead. |
 
 #### Returns
@@ -361,7 +361,7 @@ function getPlacedRegions(scene: Scene, document:
   | BaseActivityData): RegionDocument[];
 ```
 
-Defined in: [utilities/regionUtils.mjs:28](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L28)
+Defined in: [utilities/regionUtils.mjs:28](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L28)
 
 Regions on the scene placed by this item or activity, oldest first.
 
@@ -384,7 +384,7 @@ Regions on the scene placed by this item or activity, oldest first.
 function getRegionMovementTokens(region: RegionDocument, locationData: object): object;
 ```
 
-Defined in: [utilities/regionUtils.mjs:141](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L141)
+Defined in: [utilities/regionUtils.mjs:155](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L155)
 
 Sort every token on the scene by how this region's movement affected it, sampling along the path so a region swept over a token still counts.
 
@@ -394,10 +394,10 @@ Sort every token on the scene by how this region's movement affected it, samplin
 | ------ | ------ | ------ |
 | `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region in its new position. |
 | `locationData` | \{ `oldBottom`: `number`; `oldTop`: `number`; `oldX`: `number`; `oldY`: `number`; \} | Where the region was before it moved. |
-| `locationData.oldBottom` | `number` | - |
-| `locationData.oldTop` | `number` | - |
-| `locationData.oldX` | `number` | - |
-| `locationData.oldY` | `number` | - |
+| `locationData.oldBottom` | `number` | Previous bottom elevation. |
+| `locationData.oldTop` | `number` | Previous top elevation. |
+| `locationData.oldX` | `number` | Previous x in pixels. |
+| `locationData.oldY` | `number` | Previous y in pixels. |
 
 #### Returns
 
@@ -437,7 +437,7 @@ through: Set;
 function getShapeAnchor(shape: object): object;
 ```
 
-Defined in: [utilities/regionUtils.mjs:127](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L127)
+Defined in: [utilities/regionUtils.mjs:137](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L137)
 
 The point a region shape is positioned from, used to measure how far it has moved.
 
@@ -473,7 +473,7 @@ y: number;
 function hasOverlap(region: RegionDocument, otherRegion: RegionDocument): boolean;
 ```
 
-Defined in: [utilities/regionUtils.mjs:103](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L103)
+Defined in: [utilities/regionUtils.mjs:113](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L113)
 
 True when the two regions overlap.
 
@@ -496,7 +496,7 @@ True when the two regions overlap.
 function intersection(region: RegionDocument, otherRegion: RegionDocument): object[];
 ```
 
-Defined in: [lib/regionShapes.mjs:180](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L180)
+Defined in: [lib/regionShapes.mjs:182](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/lib/regionShapes.mjs#L182)
 
 Returns a path for the overlapping area of both regions.
 
@@ -523,7 +523,7 @@ function isBetweenTokens(
 ): boolean;
 ```
 
-Defined in: [utilities/regionUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L55)
+Defined in: [utilities/regionUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L61)
 
 Whether the line between two tokens crosses this region.
 
@@ -547,7 +547,7 @@ Whether the line between two tokens crosses this region.
 function isMagicalDarkness(region: RegionDocument): boolean | undefined;
 ```
 
-Defined in: [utilities/regionUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L119)
+Defined in: [utilities/regionUtils.mjs:129](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L129)
 
 Whether this region counts as magical darkness.
 
@@ -571,7 +571,7 @@ Undefined when the region carries no visibility flag.
 function isObscured(region: RegionDocument): boolean | undefined;
 ```
 
-Defined in: [utilities/regionUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L111)
+Defined in: [utilities/regionUtils.mjs:121](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L121)
 
 Whether this region blocks sight of the creatures inside it.
 
@@ -595,7 +595,7 @@ Undefined when the region carries no visibility flag.
 function isSpellWard(region: RegionDocument): boolean;
 ```
 
-Defined in: [utilities/regionUtils.mjs:501](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L501)
+Defined in: [utilities/regionUtils.mjs:518](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L518)
 
 Whether this region is a spell ward.
 
@@ -622,7 +622,7 @@ function isSpellWarded(
 ): boolean;
 ```
 
-Defined in: [utilities/regionUtils.mjs:512](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L512)
+Defined in: [utilities/regionUtils.mjs:529](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L529)
 
 Whether a ward region the token stands in blocks a spell cast from outside it.
 
@@ -647,7 +647,7 @@ Whether a ward region the token stands in blocks a spell cast from outside it.
 function pathBand(path: WallPath, thickness: number): object[];
 ```
 
-Defined in: [lib/regionShapes.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L54)
+Defined in: [lib/regionShapes.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/lib/regionShapes.mjs#L54)
 
 Thicken a path into region polygon shapes.
 
@@ -676,7 +676,7 @@ function pathSegments(path: WallPath): [{
 }][];
 ```
 
-Defined in: [lib/regionShapes.mjs:62](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L62)
+Defined in: [lib/regionShapes.mjs:62](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/lib/regionShapes.mjs#L62)
 
 The segments of a path as point pairs, including the closing segment of a closed path.
 
@@ -704,7 +704,7 @@ The segments of a path as point pairs, including the closing segment of a closed
 function rayIntersectsRegion(region: RegionDocument, ray: object): boolean;
 ```
 
-Defined in: [utilities/regionUtils.mjs:45](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L45)
+Defined in: [utilities/regionUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L51)
 
 Whether a ray crosses this region's boundary.
 
@@ -714,12 +714,12 @@ Whether a ray crosses this region's boundary.
 | ------ | ------ | ------ |
 | `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to test against. |
 | `ray` | \{ `A`: \{ `x`: `number`; `y`: `number`; \}; `B`: \{ `x`: `number`; `y`: `number`; \}; \} | Ray with start and end points. |
-| `ray.A` | \{ `x`: `number`; `y`: `number`; \} | - |
-| `ray.A.x` | `number` | - |
-| `ray.A.y` | `number` | - |
-| `ray.B` | \{ `x`: `number`; `y`: `number`; \} | - |
-| `ray.B.x` | `number` | - |
-| `ray.B.y` | `number` | - |
+| `ray.A` | \{ `x`: `number`; `y`: `number`; \} | Start point. |
+| `ray.A.x` | `number` | Canvas x in pixels. |
+| `ray.A.y` | `number` | Canvas y in pixels. |
+| `ray.B` | \{ `x`: `number`; `y`: `number`; \} | End point. |
+| `ray.B.x` | `number` | Canvas x in pixels. |
+| `ray.B.y` | `number` | Canvas y in pixels. |
 
 #### Returns
 
@@ -733,7 +733,7 @@ Whether a ray crosses this region's boundary.
 function reshapePathRegion(region: RegionDocument, path: WallPath): Promise<void>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:462](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L462)
+Defined in: [utilities/regionUtils.mjs:479](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L479)
 
 Give a path region made by [createPathRegions](../wiki/regionUtils#createpathregions) a new path: its shapes follow the new path and its Wall documents are rebuilt along it.
 
@@ -756,7 +756,7 @@ Give a path region made by [createPathRegions](../wiki/regionUtils#createpathreg
 function spreadAroundCorners(region: RegionDocument, options?: object): Promise<void>;
 ```
 
-Defined in: [utilities/regionUtils.mjs:213](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L213)
+Defined in: [utilities/regionUtils.mjs:230](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L230)
 
 Reshape a circular region so it spreads around wall corners. Token-attached regions are skipped.
 
@@ -767,9 +767,9 @@ Reshape a circular region so it spreads around wall corners. Token-attached regi
 | `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to reshape. |
 | `options?` | \{ `area?`: \{ `radius`: `number`; `x`: `number`; `y`: `number`; \}; `depth?`: `number`; \} | Additional options. |
 | `options.area?` | \{ `radius`: `number`; `x`: `number`; `y`: `number`; \} | Circle to spread from instead of the region's own shape, such as when the area moves. |
-| `options.area.radius` | `number` | - |
-| `options.area.x` | `number` | - |
-| `options.area.y` | `number` | - |
+| `options.area.radius` | `number` | Radius in pixels. |
+| `options.area.x` | `number` | Canvas x in pixels. |
+| `options.area.y` | `number` | Canvas y in pixels. |
 | `options.depth?` | `number` | How many corners the area may turn. |
 
 #### Returns
@@ -784,7 +784,7 @@ Reshape a circular region so it spreads around wall corners. Token-attached regi
 function subtractShapes(shapes: object[], cut: object[]): object[];
 ```
 
-Defined in: [lib/regionShapes.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L149)
+Defined in: [lib/regionShapes.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/lib/regionShapes.mjs#L151)
 
 Cut one set of polygon shapes out of another.
 
@@ -811,7 +811,7 @@ function tokensOnPath(
 ): Token[];
 ```
 
-Defined in: [utilities/regionUtils.mjs:265](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L265)
+Defined in: [utilities/regionUtils.mjs:282](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/regionUtils.mjs#L282)
 
 Tokens on a scene whose footprint a path crosses or touches.
 
@@ -836,7 +836,7 @@ Tokens on a scene whose footprint a path crosses or touches.
 function trimPath(points: object[], length: number): object[];
 ```
 
-Defined in: [lib/regionShapes.mjs:158](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L158)
+Defined in: [lib/regionShapes.mjs:160](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/lib/regionShapes.mjs#L160)
 
 Shorten a connected path by a length, removing it from the end.
 

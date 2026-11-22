@@ -19,7 +19,7 @@ function getDocumentByIdentifier(
 | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L60)
+Defined in: [utilities/compendiumUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L60)
 
 Fetch a compendium document by its system or CAT identifier.
 
@@ -57,7 +57,7 @@ function getDocumentByName(
 | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:106](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L106)
+Defined in: [utilities/compendiumUtils.mjs:106](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L106)
 
 Fetch a compendium document by exact name.
 
@@ -84,7 +84,7 @@ Fetch a compendium document by exact name.
 function getDocumentsBySlug(packId: string, slugs: string[]): Promise<Document[]>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:120](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L120)
+Defined in: [utilities/compendiumUtils.mjs:120](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L120)
 
 Documents in a compendium whose slugified names match, in the order of the slugs given.
 
@@ -109,7 +109,7 @@ Empty when the compendium is missing.
 function getDocumentUuidByIdentifier(packId: string, identifier: string): Promise<string | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:293](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L293)
+Defined in: [utilities/compendiumUtils.mjs:293](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L293)
 
 Find the compendium uuid of a document by its identifier, without loading the document.
 
@@ -132,7 +132,7 @@ Find the compendium uuid of a document by its identifier, without loading the do
 function getEnabledCompendiumIds(settingKey: string): string[];
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:142](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L142)
+Defined in: [utilities/compendiumUtils.mjs:142](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L142)
 
 Pack ids for an enabled compendium setting, in priority order.
 
@@ -154,7 +154,7 @@ Pack ids for an enabled compendium setting, in priority order.
 function getFilteredActors(options?: object): Promise<object[]>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:267](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L267)
+Defined in: [utilities/compendiumUtils.mjs:267](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L267)
 
 Filter the monster compendiums by CR, creature type, subtype and name without opening the compendium browser.
 
@@ -183,7 +183,7 @@ Index entries, one per actor name, sorted by CR then name.
 function getPackLabel(pack: CompendiumCollection): string;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:172](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L172)
+Defined in: [utilities/compendiumUtils.mjs:172](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L172)
 
 Single-line picker label for a compendium: its title followed by its origin.
 
@@ -207,7 +207,7 @@ e.g. "Monsters (Player's Handbook • Sources / 2024)".
 function getPackOrigin(pack: CompendiumCollection): object;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L161)
+Defined in: [utilities/compendiumUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L161)
 
 Where a compendium comes from: the package that provides it and its sidebar folder path.
 
@@ -246,7 +246,7 @@ function getSpell(identifier: string, options?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:326](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L326)
+Defined in: [utilities/compendiumUtils.mjs:326](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L326)
 
 Fetch a compendium spell by identifier.
 
@@ -281,7 +281,7 @@ Undefined when no spell compendium is configured.
 function getSpellUuid(identifier: string, options?: object): Promise<string | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:306](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L306)
+Defined in: [utilities/compendiumUtils.mjs:306](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L306)
 
 Find the compendium uuid of a spell by its identifier, searching the configured spell compendiums in priority order.
 
@@ -305,7 +305,7 @@ Find the compendium uuid of a spell by its identifier, searching the configured 
 function isSpellPack(pack: CompendiumCollection): boolean;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:153](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L153)
+Defined in: [utilities/compendiumUtils.mjs:153](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L153)
 
 Whether an Item compendium holds any spells.
 
@@ -329,7 +329,7 @@ function selectActor(options?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:237](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L237)
+Defined in: [utilities/compendiumUtils.mjs:237](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L237)
 
 Open the compendium browser for a choice of actor document.
 
@@ -365,7 +365,7 @@ function selectFromCompendiumBrowser(tab: string, options?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L26)
+Defined in: [utilities/compendiumUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L26)
 
 Prompt the compendium browser for a selection of documents.
 
@@ -404,7 +404,7 @@ function selectSpellFromLists(listKeys: string[], options?: object): Promise<
 | undefined>;
 ```
 
-Defined in: [utilities/compendiumUtils.mjs:191](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L191)
+Defined in: [utilities/compendiumUtils.mjs:191](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/compendiumUtils.mjs#L191)
 
 Open the compendium browser for a choice of spell from the provided classes.
 

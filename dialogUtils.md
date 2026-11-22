@@ -18,7 +18,7 @@ function abilityDialog(
 ): Promise<string | false>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L89)
+Defined in: [utilities/dialogUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L89)
 
 Prompt the actor's owner to pick one of their abilities.
 
@@ -52,7 +52,7 @@ function buildBonusInputs(bonuses: DamageBonus[] | D20Bonus[], options?: object)
 | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:337](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L337)
+Defined in: [utilities/dialogUtils.mjs:343](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L343)
 
 Builds the input tree for one optional bonus dialog phase.
 
@@ -92,7 +92,7 @@ function buttonDialog(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L68)
+Defined in: [utilities/dialogUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L68)
 
 Prompt with a row of buttons.
 
@@ -123,7 +123,7 @@ The chosen value, or false if dismissed.
 function clearRemembered(scopeId?: string): void;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:719](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L719)
+Defined in: [utilities/dialogUtils.mjs:727](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L727)
 
 Forget remembered dialog choices.
 
@@ -149,7 +149,7 @@ function confirm(
 ): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:794](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L794)
+Defined in: [utilities/dialogUtils.mjs:802](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L802)
 
 Ask a yes or no question.
 
@@ -180,7 +180,7 @@ function confirmRecoverUses(
 ): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:862](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L862)
+Defined in: [utilities/dialogUtils.mjs:870](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L870)
 
 Ask whether to use a document to recover another document's uses.
 
@@ -212,7 +212,7 @@ function confirmUseExtraCost(
 ): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:821](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L821)
+Defined in: [utilities/dialogUtils.mjs:829](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L829)
 
 Ask whether to use a document at an additional resource cost.
 
@@ -244,7 +244,7 @@ function confirmUseForRollTotal(
 ): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:848](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L848)
+Defined in: [utilities/dialogUtils.mjs:856](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L856)
 
 Ask whether to use a document against a named roll, showing what that roll would become.
 
@@ -271,7 +271,7 @@ Ask whether to use a document against a named roll, showing what that roll would
 function confirmUseItem(document: Document, options?: object): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:807](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L807)
+Defined in: [utilities/dialogUtils.mjs:815](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L815)
 
 Ask whether to use a document.
 
@@ -300,7 +300,7 @@ function confirmUseRollTotal(
 ): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:834](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L834)
+Defined in: [utilities/dialogUtils.mjs:842](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L842)
 
 Ask whether to use a document, showing what the roll would become.
 
@@ -331,7 +331,7 @@ function distanceDialog(
 ): Promise<number>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:108](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L108)
+Defined in: [utilities/dialogUtils.mjs:108](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L108)
 
 Offer distance buttons in feet, labelled in the scene's units.
 
@@ -361,7 +361,7 @@ The chosen distance in feet, 0 for none.
 function getSpellSlotOptions(actor: Actor): object[];
 ```
 
-Defined in: [utilities/dialogUtils.mjs:624](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L624)
+Defined in: [utilities/dialogUtils.mjs:630](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L630)
 
 Combobox options for this actor's spell slots that have a use left, lowest level first.
 
@@ -383,7 +383,7 @@ Combobox options for this actor's spell slots that have a use left, lowest level
 function getTokenName(token: TokenDocument, options?: object): string;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:19](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L19)
+Defined in: [utilities/dialogUtils.mjs:19](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L19)
 
 A token's name for display, replaced with a generic label when names are hidden.
 
@@ -414,7 +414,7 @@ function numberDialog(
 ): Promise<number | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:122](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L122)
+Defined in: [utilities/dialogUtils.mjs:125](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L125)
 
 Prompt for a single number.
 
@@ -425,9 +425,9 @@ Prompt for a single number.
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the inputs. |
 | `input?` | \{ `label`: `string`; `name`: `string`; `options`: `object`; \} | Input label, name and options. |
-| `input.label` | `string` | - |
-| `input.name` | `string` | - |
-| `input.options` | `object` | - |
+| `input.label` | `string` | Label, localized. |
+| `input.name` | `string` | Input name. |
+| `input.options` | `object` | Number input options, such as `min` and `max`. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `userId?`: `string`; \} | Additional options. |
 | `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
 | `options.userId?` | `string` | User the dialog is shown to. |
@@ -448,7 +448,7 @@ function queuedConfirmDialog(
 ): Promise<boolean | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:874](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L874)
+Defined in: [utilities/dialogUtils.mjs:882](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L882)
 
 [confirm](../wiki/dialogUtils#confirm), queued so this user is not shown two dialogs at once.
 
@@ -480,7 +480,7 @@ function runDialog(
 ): Promise<object | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L36)
+Defined in: [utilities/dialogUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L36)
 
 Show a dialog to a user, through a query when it is not the current user. `DialogApp.dialog` reroutes it by the Who Answers Dialogs setting.
 
@@ -516,7 +516,7 @@ function runQueuedDialog(
 ): Promise<object | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L50)
+Defined in: [utilities/dialogUtils.mjs:50](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L50)
 
 [runDialog](../wiki/dialogUtils#rundialog), queued so this user is not shown two dialogs at once.
 
@@ -548,7 +548,7 @@ function selectDamageType(
 ): Promise<string | false>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:696](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L696)
+Defined in: [utilities/dialogUtils.mjs:704](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L704)
 
 Prompt for one damage type, with the system's icons.
 
@@ -562,9 +562,9 @@ Prompt for one damage type, with the system's icons.
 | `options?` | \{ `addNo?`: `boolean`; `remember?`: `"combat"` \| `"cast"`; `rememberKey?`: \{ `scopeId`: `string`; `uuid`: `string`; \}; `sort?`: `"alphabetical"` \| `null`; `userId?`: `string`; \} | Additional options. |
 | `options.addNo?` | `boolean` | Append a decline button returning false. |
 | `options.remember?` | `"combat"` \| `"cast"` | Offer to reuse the choice for the rest of this combat or cast. |
-| `options.rememberKey?` | \{ `scopeId`: `string`; `uuid`: `string`; \} | Combat or workflow id, and the uuid of the document asking. |
-| `options.rememberKey.scopeId` | `string` | - |
-| `options.rememberKey.uuid` | `string` | - |
+| `options.rememberKey?` | \{ `scopeId`: `string`; `uuid`: `string`; \} | Key the remembered choice is stored under. |
+| `options.rememberKey.scopeId` | `string` | Combat or workflow id. |
+| `options.rememberKey.uuid` | `string` | Uuid of the document asking. |
 | `options.sort?` | `"alphabetical"` \| `null` | How the entries are ordered. |
 | `options.userId?` | `string` | User the dialog is shown to. |
 
@@ -585,7 +585,7 @@ function selectDialog(
 ): Promise<any>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:146](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L146)
+Defined in: [utilities/dialogUtils.mjs:152](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L152)
 
 Prompt for one entry from a dropdown. Bare strings are accepted in place of `{value, label}` pairs.
 
@@ -596,9 +596,9 @@ Prompt for one entry from a dropdown. Bare strings are accepted in place of `{va
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the inputs. |
 | `input?` | \{ `label`: `string`; `name`: `string`; `options`: `object`; \} | Input label, name and options. |
-| `input.label` | `string` | - |
-| `input.name` | `string` | - |
-| `input.options` | `object` | - |
+| `input.label` | `string` | Label, localized. |
+| `input.name` | `string` | Input name. |
+| `input.options` | `object` | Input options, with the entries under `options`. |
 | `options?` | \{ `buttons?`: `string` \| `any`[]; `sort?`: `"alphabetical"` \| `null`; `userId?`: `string`; \} | Additional options. |
 | `options.buttons?` | `string` \| `any`[] | Button set for the dialog. |
 | `options.sort?` | `"alphabetical"` \| `null` | How the entries are ordered. |
@@ -623,7 +623,7 @@ function selectDie(
 ): Promise<false | string[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:967](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L967)
+Defined in: [utilities/dialogUtils.mjs:975](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L975)
 
 Prompt for individual dice across evaluated rolls, skipping deterministic terms.
 Fetch selected dice like so:
@@ -673,7 +673,7 @@ function selectDocumentDialog(
 | object[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L195)
+Defined in: [utilities/dialogUtils.mjs:201](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L201)
 
 Prompt for one or more documents. Accepts world documents and compendium index entries.
 
@@ -726,7 +726,7 @@ function selectHitDie(
 ): Promise<false | any[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:735](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L735)
+Defined in: [utilities/dialogUtils.mjs:743](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L743)
 
 Prompt for hit dice across this actor's classes, and optionally other items with uses.
 
@@ -761,7 +761,7 @@ function selectLanguage(
 ): Promise<string | undefined>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:642](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L642)
+Defined in: [utilities/dialogUtils.mjs:648](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L648)
 
 Prompt for one of this actor's languages, skipping the prompt when it knows one or none.
 
@@ -790,7 +790,7 @@ function selectSpellSlots(
 ): Promise<object[]>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:659](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L659)
+Defined in: [utilities/dialogUtils.mjs:665](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L665)
 
 Prompt for spell slots to spend or recover.
 
@@ -830,7 +830,7 @@ function selectTargetDialog(
 | null>;
 ```
 
-Defined in: [utilities/dialogUtils.mjs:906](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/dialogUtils.mjs#L906)
+Defined in: [utilities/dialogUtils.mjs:914](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/dialogUtils.mjs#L914)
 
 Prompt for one or more tokens, optionally assigning an amount to each.
 

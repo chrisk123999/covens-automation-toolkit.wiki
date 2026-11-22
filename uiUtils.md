@@ -12,7 +12,7 @@ Window placement and UI helpers.
 function applyStoredWindowPosition(options: object): void;
 ```
 
-Defined in: [utilities/uiUtils.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L54)
+Defined in: [utilities/uiUtils.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L54)
 
 Restore a remembered position onto a window's initial options, leaving auto-sized axes auto.
 
@@ -34,7 +34,7 @@ Restore a remembered position onto a window's initial options, leaving auto-size
 function bringToFront(app: ApplicationV2): void;
 ```
 
-Defined in: [utilities/uiUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L161)
+Defined in: [utilities/uiUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L161)
 
 Raise an application above the other windows and mark it active.
 
@@ -56,7 +56,7 @@ Raise an application above the other windows and mark it active.
 function centerWindow(app: ApplicationV2, options?: object): void;
 ```
 
-Defined in: [utilities/uiUtils.mjs:174](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L174)
+Defined in: [utilities/uiUtils.mjs:174](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L174)
 
 Center an application in the viewport.
 
@@ -81,7 +81,7 @@ Center an application in the viewport.
 function detachContext(app: ApplicationV2, options?: object): object;
 ```
 
-Defined in: [utilities/uiUtils.mjs:150](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L150)
+Defined in: [utilities/uiUtils.mjs:150](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L150)
 
 Header context for the detach button, so its label and glyph match the window's state.
 
@@ -120,7 +120,7 @@ function enableWindowDrag(
 ): void;
 ```
 
-Defined in: [utilities/uiUtils.mjs:86](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L86)
+Defined in: [utilities/uiUtils.mjs:86](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L86)
 
 Let an application be dragged by an element that is not its header, bound to the app element so re-renders do not re-wire it.
 
@@ -146,7 +146,7 @@ Let an application be dragged by an element that is not its header, bound to the
 function enrichHTML(html: string, rollData?: object): Promise<string>;
 ```
 
-Defined in: [utilities/uiUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L188)
+Defined in: [utilities/uiUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L188)
 
 Resolve the enrichers in a block of html so it can be displayed.
 
@@ -171,7 +171,7 @@ Enriched html content.
 function fadeOut(element: HTMLElement, timeout?: number): Promise<void>;
 ```
 
-Defined in: [utilities/uiUtils.mjs:22](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L22)
+Defined in: [utilities/uiUtils.mjs:22](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L22)
 
 Play an element's closing transition and resolve once it finishes.
 
@@ -194,7 +194,7 @@ Play an element's closing transition and resolve once it finishes.
 function fallbackIcon(value: string): string | null;
 ```
 
-Defined in: [utilities/uiUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L10)
+Defined in: [utilities/uiUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L10)
 
 The sidebar icon for whatever document type a uuid points at, for use when a document has no image.
 
@@ -222,7 +222,7 @@ function followAnchor(
 ): Function;
 ```
 
-Defined in: [utilities/uiUtils.mjs:206](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L206)
+Defined in: [utilities/uiUtils.mjs:206](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L206)
 
 Keep a popover under its anchor every frame until stopped.
 
@@ -248,7 +248,7 @@ Stops following.
 function isDetached(app: ApplicationV2, options?: object): boolean;
 ```
 
-Defined in: [utilities/uiUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L139)
+Defined in: [utilities/uiUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L139)
 
 Whether a window is detached, reading the pending state from the render options first.
 
@@ -271,7 +271,7 @@ Whether a window is detached, reading the pending state from the render options 
 function minimizeWindows(): Promise<Function>;
 ```
 
-Defined in: [utilities/uiUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L227)
+Defined in: [utilities/uiUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L227)
 
 Minimize every open window.
 
@@ -289,7 +289,7 @@ Restores them.
 function showDC(actor?: Actor): boolean;
 ```
 
-Defined in: [utilities/uiUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L196)
+Defined in: [utilities/uiUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L196)
 
 Evaluate dnd5e's challenge visibility setting.
 
@@ -311,7 +311,7 @@ Evaluate dnd5e's challenge visibility setting.
 function storedWindowPosition(options: object): object | undefined;
 ```
 
-Defined in: [utilities/uiUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L37)
+Defined in: [utilities/uiUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L37)
 
 Restore a window's remembered position.
 
@@ -335,7 +335,7 @@ Stored {left, top, width, height}, if any.
 function toggleDetached(app: ApplicationV2): Promise<any>;
 ```
 
-Defined in: [utilities/uiUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L111)
+Defined in: [utilities/uiUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/uiUtils.mjs#L111)
 
 Detach an application into its own popout, or re-attach it when it is already detached.
 

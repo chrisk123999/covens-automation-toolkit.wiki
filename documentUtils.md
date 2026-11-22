@@ -19,7 +19,7 @@ function createEmbeddedDocuments(
 | undefined>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:146](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L146)
+Defined in: [utilities/documentUtils.mjs:146](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L146)
 
 Create embedded documents, delegating to a GM when the user lacks permission.
 
@@ -46,7 +46,7 @@ Create embedded documents, delegating to a GM when the user lacks permission.
 function deleteDocument(document: Document, options?: object): Promise<Document>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L119)
+Defined in: [utilities/documentUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L119)
 
 Delete a document, delegating to a GM when the user lacks permission.
 
@@ -80,7 +80,7 @@ function deleteEmbeddedDocuments(
 | undefined>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:99](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L99)
+Defined in: [utilities/documentUtils.mjs:99](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L99)
 
 Delete embedded documents, delegating to a GM when the user lacks permission.
 
@@ -109,7 +109,7 @@ Delete embedded documents, delegating to a GM when the user lacks permission.
 function exportDocument(document: Document, options?: object): void;
 ```
 
-Defined in: [utilities/documentUtils.mjs:342](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L342)
+Defined in: [utilities/documentUtils.mjs:342](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L342)
 
 Save a document's JSON with every description blanked.
 
@@ -133,7 +133,7 @@ Save a document's JSON with every description blanked.
 function getBaseEffectData(document: Document, options?: object): object;
 ```
 
-Defined in: [utilities/documentUtils.mjs:291](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L291)
+Defined in: [utilities/documentUtils.mjs:291](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L291)
 
 Build effect data from scratch, rather than from an effect already on a document.
 
@@ -172,7 +172,7 @@ function getEffectByIdentifier(
   | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:216](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L216)
+Defined in: [utilities/documentUtils.mjs:216](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L216)
 
 Get an effect on this document by its identifier.
 
@@ -207,7 +207,7 @@ function getEffectData(
 ): object | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:266](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L266)
+Defined in: [utilities/documentUtils.mjs:266](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L266)
 
 Build an effect based on one attached to an item.
 
@@ -236,7 +236,7 @@ Undefined when the effect is missing.
 function getIdentifier(document: Document, options?: object): string | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:34](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L34)
+Defined in: [utilities/documentUtils.mjs:34](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L34)
 
 Get the identifier macros use to look this document up.
 
@@ -260,7 +260,7 @@ Get the identifier macros use to look this document up.
 function getMatchFeatType(document: Document): string | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L55)
+Defined in: [utilities/documentUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L55)
 
 The feature type used for automation matching. Features on an NPC with a class item match class automations like a PC's.
 
@@ -282,7 +282,7 @@ The feature type used for automation matching. Features on an NPC with a class i
 function getMonsterIdentifier(document: Document): string | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:46](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L46)
+Defined in: [utilities/documentUtils.mjs:46](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L46)
 
 Get the monster identifier for a document's automations.
 
@@ -304,7 +304,7 @@ Get the monster identifier for a document's automations.
 function getRules(document: Document, options?: object): "2014" | "2024" | "all" | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L16)
+Defined in: [utilities/documentUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L16)
 
 The rules edition this document belongs to. Items carry it on their source data; everything else carries it on the automation flag.
 
@@ -328,7 +328,7 @@ The rules edition this document belongs to. Items carry it on their source data;
 function getSavedCastData(document: Document): object;
 ```
 
-Defined in: [utilities/documentUtils.mjs:72](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L72)
+Defined in: [utilities/documentUtils.mjs:72](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L72)
 
 Get the cast data stashed on any supported document type.
 
@@ -370,7 +370,7 @@ saveDC: number;
 function getSource(document: Document): string | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:24](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L24)
+Defined in: [utilities/documentUtils.mjs:24](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L24)
 
 Get the module that registered this document's automation.
 
@@ -392,7 +392,7 @@ Get the module that registered this document's automation.
 function getVersion(document: Document): string | undefined;
 ```
 
-Defined in: [utilities/documentUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L64)
+Defined in: [utilities/documentUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L64)
 
 Get the version of the automation registered on this document.
 
@@ -414,7 +414,7 @@ Get the version of the automation registered on this document.
 function makeDependent(parentDocument: Document, childDocuments?: Document[]): Promise<void>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:233](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L233)
+Defined in: [utilities/documentUtils.mjs:233](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L233)
 
 Tie documents to a parent so they are deleted along with it.
 
@@ -437,7 +437,7 @@ Tie documents to a parent so they are deleted along with it.
 function modifyBatch(operations: DatabaseWriteOperation[]): Promise<Document[][]>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:242](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L242)
+Defined in: [utilities/documentUtils.mjs:242](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L242)
 
 Run several document operations in one batch, applied all or nothing, delegating to a GM when the user lacks permission.
 
@@ -464,7 +464,7 @@ function setFlag(
 ): Promise<Document>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L196)
+Defined in: [utilities/documentUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L196)
 
 Set a flag on a document, delegating to a GM when the user lacks permission.
 
@@ -489,7 +489,7 @@ Set a flag on a document, delegating to a GM when the user lacks permission.
 function stripDescriptions(data: any, inside?: boolean): any;
 ```
 
-Defined in: [utilities/documentUtils.mjs:313](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L313)
+Defined in: [utilities/documentUtils.mjs:313](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L313)
 
 Blank every string nested under a description key, at any depth.
 
@@ -518,7 +518,7 @@ function update(
 | undefined>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:162](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L162)
+Defined in: [utilities/documentUtils.mjs:162](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L162)
 
 Update a document, delegating to a GM when the user lacks permission.
 
@@ -551,7 +551,7 @@ function updateEmbeddedDocuments(
 ): Promise<Document[]>;
 ```
 
-Defined in: [utilities/documentUtils.mjs:179](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L179)
+Defined in: [utilities/documentUtils.mjs:179](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/documentUtils.mjs#L179)
 
 Update embedded documents, delegating to a GM when the user lacks permission.
 

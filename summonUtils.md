@@ -16,7 +16,7 @@ function createSummon(
 ): Promise<Summon>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L35)
+Defined in: [utilities/summonUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L35)
 
 Create a summon's sidebar actor, ready to be placed on the canvas.
 
@@ -63,7 +63,7 @@ The summon, whose token is placed separately.
 function deleteSummon(summon: Summon, options?: object): Promise<void>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L119)
+Defined in: [utilities/summonUtils.mjs:121](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L121)
 
 Remove a summon's tokens and delete its actor.
 
@@ -88,7 +88,7 @@ Remove a summon's tokens and delete its actor.
 function getSummonData(actor: Actor5e): Summon | undefined;
 ```
 
-Defined in: [utilities/summonUtils.mjs:146](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L146)
+Defined in: [utilities/summonUtils.mjs:148](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L148)
 
 The summon an actor is, rather than the summons it owns.
 
@@ -112,7 +112,7 @@ Undefined when the actor is not a summon.
 function getSummons(actor: Actor5e): Summon[];
 ```
 
-Defined in: [utilities/summonUtils.mjs:138](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L138)
+Defined in: [utilities/summonUtils.mjs:140](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L140)
 
 Every summon belonging to this actor.
 
@@ -134,7 +134,7 @@ Every summon belonging to this actor.
 function getSummonsByIdentifier(identifier: string, options?: object): Summon[];
 ```
 
-Defined in: [utilities/summonUtils.mjs:195](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L195)
+Defined in: [utilities/summonUtils.mjs:197](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L197)
 
 Every summon matching an identifier, which defaults to the source actor's.
 
@@ -158,7 +158,7 @@ Every summon matching an identifier, which defaults to the source actor's.
 function getSummonsBySource(document: Document): Summon[];
 ```
 
-Defined in: [utilities/summonUtils.mjs:154](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L154)
+Defined in: [utilities/summonUtils.mjs:156](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L156)
 
 Every summon created by this item or activity, across all owners.
 
@@ -180,7 +180,7 @@ Every summon created by this item or activity, across all owners.
 function makeDependentOnParent(actor: Actor5e, documents: Document[]): Promise<void>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:204](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L204)
+Defined in: [utilities/summonUtils.mjs:206](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L206)
 
 Tie documents to the parent of a summoned actor, such as its spell's concentration, so they end with it.
 
@@ -209,7 +209,7 @@ function placeAllSourceSummons(
 | undefined>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:177](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L177)
+Defined in: [utilities/summonUtils.mjs:179](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L179)
 
 Place every unplaced summon created by this item or activity.
 
@@ -242,7 +242,7 @@ function placeSummon(
 | undefined>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:93](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L93)
+Defined in: [utilities/summonUtils.mjs:93](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L93)
 
 Place a summon on the canvas with a crosshair.
 
@@ -281,7 +281,7 @@ function placeSummons(
 | undefined>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:166](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L166)
+Defined in: [utilities/summonUtils.mjs:168](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L168)
 
 Place several summons in turn, stopping if one is cancelled.
 
@@ -311,7 +311,7 @@ The tokens placed before any cancellation.
 function recallAllSourceSummons(document: Document): Promise<void[]>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:185](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L185)
+Defined in: [utilities/summonUtils.mjs:187](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L187)
 
 Take every summon created by this item or activity off the canvas, keeping their actors.
 
@@ -333,7 +333,7 @@ Take every summon created by this item or activity off the canvas, keeping their
 function removeSummon(summon: Summon, options?: object): Promise<void>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:130](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L130)
+Defined in: [utilities/summonUtils.mjs:132](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L132)
 
 Remove a summon's token from the canvas, keeping its actor.
 
@@ -365,7 +365,7 @@ function spawnSummon(
 | undefined>;
 ```
 
-Defined in: [utilities/summonUtils.mjs:108](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/summonUtils.mjs#L108)
+Defined in: [utilities/summonUtils.mjs:110](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/summonUtils.mjs#L110)
 
 Place a summon at a known position, without a crosshair.
 
@@ -376,8 +376,8 @@ Place a summon at a known position, without a crosshair.
 | `summon` | `Summon` | Summon to place. |
 | `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene to place it on. |
 | `location` | \{ `x`: `number`; `y`: `number`; \} | Canvas position to place it at. |
-| `location.x` | `number` | - |
-| `location.y` | `number` | - |
+| `location.x` | `number` | Canvas x in pixels. |
+| `location.y` | `number` | Canvas y in pixels. |
 | `options?` | \{ `alpha?`: `number`; `elevation?`: `number`; `postAnimation?`: [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function); `preAnimation?`: [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function); \} | Additional options. |
 | `options.alpha?` | `number` | Opacity the token fades in from. |
 | `options.elevation?` | `number` | Token elevation. Defaults to the owner's. |

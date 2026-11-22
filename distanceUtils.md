@@ -12,7 +12,7 @@ Distance conversion and measurement.
 function convertDistance(scene: Scene, distanceFt: number): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L11)
+Defined in: [utilities/distanceUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L11)
 
 Convert feet to scene units without rounding to the grid. Unrecognized values are passed through as feet.
 
@@ -35,7 +35,7 @@ Convert feet to scene units without rounding to the grid. Unrecognized values ar
 function formatDistance(scene: Scene, distanceFt: number): string;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L52)
+Defined in: [utilities/distanceUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L52)
 
 Label feet in scene units.
 
@@ -58,7 +58,7 @@ Label feet in scene units.
 function fromGridSpaces(scene: Scene, spaces: number): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:92](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L92)
+Defined in: [utilities/distanceUtils.mjs:92](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L92)
 
 Inverse of [toGridSpaces](../wiki/distanceUtils#togridspaces).
 
@@ -85,7 +85,7 @@ function isWithinRange(
 ): boolean;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L43)
+Defined in: [utilities/distanceUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L43)
 
 Whether a distance is within a range snapped by [toRangeUnits](../wiki/distanceUtils#torangeunits).
 
@@ -109,7 +109,7 @@ Whether a distance is within a range snapped by [toRangeUnits](../wiki/distanceU
 function lengthToFeet(value: string | number, units: string): number | undefined;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L64)
+Defined in: [utilities/distanceUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L64)
 
 Convert a document's distance to feet.
 
@@ -134,7 +134,7 @@ Undefined for zero, empty values and non-length units.
 function measureDistance(scene: Scene, waypoints: object[]): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:101](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L101)
+Defined in: [utilities/distanceUtils.mjs:101](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L101)
 
 Measure a path in feet using the grid's diagonal rule.
 
@@ -157,7 +157,7 @@ Measure a path in feet using the grid's diagonal rule.
 function toFeet(scene: Scene, distance: number): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:21](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L21)
+Defined in: [utilities/distanceUtils.mjs:21](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L21)
 
 Inverse of [convertDistance](../wiki/distanceUtils#convertdistance).
 
@@ -180,7 +180,7 @@ Inverse of [convertDistance](../wiki/distanceUtils#convertdistance).
 function toGridSpaces(scene: Scene, distanceFt: number): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:83](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L83)
+Defined in: [utilities/distanceUtils.mjs:83](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L83)
 
 Convert feet to grid spaces, which can be fractional.
 
@@ -203,7 +203,7 @@ Convert feet to grid spaces, which can be fractional.
 function toPixels(scene: Scene, distanceFt: number): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:74](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L74)
+Defined in: [utilities/distanceUtils.mjs:74](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L74)
 
 Convert feet to canvas pixels without snapping to the grid.
 
@@ -226,7 +226,7 @@ Convert feet to canvas pixels without snapping to the grid.
 function toRangeUnits(scene: Scene, rangeFt: number): number;
 ```
 
-Defined in: [utilities/distanceUtils.mjs:31](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L31)
+Defined in: [utilities/distanceUtils.mjs:31](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/distanceUtils.mjs#L31)
 
 Convert a range to scene units, snapped to whole grid spaces with a minimum of one.
 

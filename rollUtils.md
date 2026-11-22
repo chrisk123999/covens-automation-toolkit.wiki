@@ -8,7 +8,7 @@ Dice rolls, roll changes and roll requests.
 
 ### DamageOptions
 
-Defined in: [utilities/rollUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L10)
+Defined in: [utilities/rollUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L10)
 
 #### Properties
 
@@ -18,7 +18,7 @@ Defined in: [utilities/rollUtils.mjs:10](https://github.com/chrisk123999/covens-
 critOptions?: any;
 ```
 
-Defined in: [utilities/rollUtils.mjs:15](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L15)
+Defined in: [utilities/rollUtils.mjs:15](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L15)
 
 ##### flavor?
 
@@ -26,7 +26,7 @@ Defined in: [utilities/rollUtils.mjs:15](https://github.com/chrisk123999/covens-
 flavor?: string;
 ```
 
-Defined in: [utilities/rollUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L11)
+Defined in: [utilities/rollUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L11)
 
 ##### isCritical?
 
@@ -34,7 +34,7 @@ Defined in: [utilities/rollUtils.mjs:11](https://github.com/chrisk123999/covens-
 isCritical?: boolean;
 ```
 
-Defined in: [utilities/rollUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L12)
+Defined in: [utilities/rollUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L12)
 
 Treat the roll as critical by applying `CritOptions`.
 
@@ -44,7 +44,7 @@ Treat the roll as critical by applying `CritOptions`.
 properties?: string[];
 ```
 
-Defined in: [utilities/rollUtils.mjs:13](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L13)
+Defined in: [utilities/rollUtils.mjs:13](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L13)
 
 Mark relevant properties, such as 'mwak', 'mgc', 'sil'.
 
@@ -54,13 +54,13 @@ Mark relevant properties, such as 'mwak', 'mgc', 'sil'.
 type?: string;
 ```
 
-Defined in: [utilities/rollUtils.mjs:14](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L14)
+Defined in: [utilities/rollUtils.mjs:14](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L14)
 
 ***
 
 ### EvaluateOptions
 
-Defined in: [utilities/rollUtils.mjs:19](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L19)
+Defined in: [utilities/rollUtils.mjs:19](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L19)
 
 #### Properties
 
@@ -70,7 +70,7 @@ Defined in: [utilities/rollUtils.mjs:19](https://github.com/chrisk123999/covens-
 maximize?: boolean;
 ```
 
-Defined in: [utilities/rollUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L20)
+Defined in: [utilities/rollUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L20)
 
 ##### minimize?
 
@@ -78,7 +78,7 @@ Defined in: [utilities/rollUtils.mjs:20](https://github.com/chrisk123999/covens-
 minimize?: boolean;
 ```
 
-Defined in: [utilities/rollUtils.mjs:21](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L21)
+Defined in: [utilities/rollUtils.mjs:21](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L21)
 
 ## Functions
 
@@ -92,7 +92,7 @@ function addToRoll(
 ): Promise<Roll>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:159](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L159)
+Defined in: [utilities/rollUtils.mjs:159](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L159)
 
 Append a formula to an existing roll, preserving the original roll data.
 
@@ -117,7 +117,7 @@ Append a formula to an existing roll, preserving the original roll data.
 function contestedRoll(params: object): Promise<number | undefined>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:323](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L323)
+Defined in: [utilities/rollUtils.mjs:323](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L323)
 
 Returns a number representing the target's roll total subtracted from the source's roll total, or undefined for actorless tokens and invalid abilities.
 
@@ -152,7 +152,7 @@ function damageRoll(
 ): Promise<DamageRoll>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:136](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L136)
+Defined in: [utilities/rollUtils.mjs:136](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L136)
 
 Roll damage from a formula, using a document for roll data.
 
@@ -193,7 +193,7 @@ The evaluated roll.
 function getChangedDamageRoll(origRoll: DamageRoll, newType: string): Promise<DamageRoll>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:148](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L148)
+Defined in: [utilities/rollUtils.mjs:148](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L148)
 
 Rebuild a damage roll with every flavoured term retyped.
 
@@ -220,7 +220,7 @@ function getCriticalFormula(
 ): string;
 ```
 
-Defined in: [utilities/rollUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L111)
+Defined in: [utilities/rollUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L111)
 
 The formula this damage would use on a critical hit.
 
@@ -250,7 +250,7 @@ The formula this damage would use on a critical hit.
 function getRollsTotal(rolls: Roll[]): number;
 ```
 
-Defined in: [utilities/rollUtils.mjs:94](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L94)
+Defined in: [utilities/rollUtils.mjs:94](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L94)
 
 Add up the totals of several rolls.
 
@@ -272,7 +272,7 @@ Add up the totals of several rolls.
 function hasDuplicateDie(rolls: Roll[]): boolean;
 ```
 
-Defined in: [utilities/rollUtils.mjs:169](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L169)
+Defined in: [utilities/rollUtils.mjs:169](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L169)
 
 Whether any die result is repeated across the given rolls.
 
@@ -294,7 +294,7 @@ Whether any die result is repeated across the given rolls.
 function maximizeRoll(roll: Roll): Promise<Roll>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:86](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L86)
+Defined in: [utilities/rollUtils.mjs:86](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L86)
 
 Re-evaluate a roll with every die at its highest result.
 
@@ -318,7 +318,7 @@ A new evaluated roll of the same class.
 function replaceD20(roll: Roll, number: number): Roll;
 ```
 
-Defined in: [utilities/rollUtils.mjs:210](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L210)
+Defined in: [utilities/rollUtils.mjs:210](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L210)
 
 Set the active result of the first d20 in `roll` to a number, counted as a natural result so a 20 still crits.
 
@@ -341,7 +341,7 @@ Set the active result of the first d20 in `roll` to a number, counted as a natur
 function replaceRollShowDiscarded(roll: Roll, newRoll: Roll): Roll;
 ```
 
-Defined in: [utilities/rollUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L188)
+Defined in: [utilities/rollUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L188)
 
 Discard all terms in `roll`. Use the terms and total from `newRoll`.
 
@@ -369,7 +369,7 @@ function requestRoll(
 ): Promise<D20Roll>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:274](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L274)
+Defined in: [utilities/rollUtils.mjs:274](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L274)
 
 Note - tools will roll '-1' if the associated item is not present on the character sheet.
 
@@ -404,7 +404,7 @@ function rerollDice(
 ): Promise<Roll[]>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:379](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L379)
+Defined in: [utilities/rollUtils.mjs:379](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L379)
 
 Reroll terms selected by [dialogUtils.selectDie](../wiki/dialogUtils#selectdie). Replace the roll, keep the highest, or take the lowest.
 
@@ -435,7 +435,7 @@ function resolveManualRolls(
 ): Promise<Roll[]>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:45](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L45)
+Defined in: [utilities/rollUtils.mjs:45](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L45)
 
 Replace rolls with manually entered results when manual rolls are enabled for the actor.
 
@@ -461,7 +461,7 @@ Replace rolls with manually entered results when manual rolls are enabled for th
 function rollDice(formula: string, options?: object): Promise<Roll>;
 ```
 
-Defined in: [utilities/rollUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L68)
+Defined in: [utilities/rollUtils.mjs:68](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L68)
 
 Roll a formula, optionally posting it to chat.
 
@@ -492,7 +492,7 @@ Roll a formula, optionally posting it to chat.
 function rollDiceSync(formula: string, options?: object): Roll;
 ```
 
-Defined in: [utilities/rollUtils.mjs:33](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L33)
+Defined in: [utilities/rollUtils.mjs:33](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L33)
 
 Roll a formula synchronously, for data preparation and other places that cannot await.
 
@@ -503,7 +503,7 @@ Roll a formula synchronously, for data preparation and other places that cannot 
 | `formula` | `string` | Formula to roll. |
 | `options?` | \{ `document?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); `options?`: [`EvaluateOptions`](../wiki/rollUtils#evaluateoptions) & `object`; `workflow?`: `Workflow`; \} | Additional options. |
 | `options.document?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document supplying roll data. An active effect will provide parent data, with effect origin data under `@effect.source`. |
-| `options.options?` | [`EvaluateOptions`](../wiki/rollUtils#evaluateoptions) & `object` | - |
+| `options.options?` | [`EvaluateOptions`](../wiki/rollUtils#evaluateoptions) & `object` | Roll evaluation options. |
 | `options.workflow?` | `Workflow` | Add workflow data for formula evaluation. |
 
 #### Returns
@@ -518,7 +518,7 @@ Roll a formula synchronously, for data preparation and other places that cannot 
 function setTotalWithBonus(roll: Roll, total: number): Roll;
 ```
 
-Defined in: [utilities/rollUtils.mjs:224](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L224)
+Defined in: [utilities/rollUtils.mjs:224](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L224)
 
 Discards rolled terms and brings the total to the given value by adding a bonus.
 
@@ -541,7 +541,7 @@ Discards rolled terms and brings the total to the given value by adding a bonus.
 function shouldFastForward(rollType: "check" | "save" | "skill" | "tool" | "attack" | "damage", user?: User): boolean;
 ```
 
-Defined in: [utilities/rollUtils.mjs:346](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L346)
+Defined in: [utilities/rollUtils.mjs:346](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L346)
 
 Whether midi's settings skip the roll dialog for this user.
 
@@ -564,7 +564,7 @@ Whether midi's settings skip the roll dialog for this user.
 function simplify(roll: Roll): Roll;
 ```
 
-Defined in: [utilities/rollUtils.mjs:355](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/rollUtils.mjs#L355)
+Defined in: [utilities/rollUtils.mjs:355](https://github.com/chrisk123999/covens-automation-toolkit/blob/8968193b0558d180e8be6536feecb8b36cc16d89/scripts/utilities/rollUtils.mjs#L355)
 
 Replaces deterministic parenthetical terms with their result, e.g. `(1+1)d6 -> 2d6`
 
