@@ -6,11 +6,11 @@ Dice rolls, changes to rolls that have already been made, and roll requests sent
 
 ## Interfaces
 
-### [DamageOptions](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L10)
+### [DamageOptions](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L10)
 
 #### Properties
 
-##### [critOptions?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L15)
+##### [critOptions?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L15)
 
 ```ts
 critOptions?: any;
@@ -18,7 +18,7 @@ critOptions?: any;
 
 Critical hit handling.
 
-##### [flavor?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L11)
+##### [flavor?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L11)
 
 ```ts
 flavor?: string;
@@ -26,7 +26,7 @@ flavor?: string;
 
 Flavor text shown on the roll.
 
-##### [isCritical?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L12)
+##### [isCritical?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L12)
 
 ```ts
 isCritical?: boolean;
@@ -34,7 +34,7 @@ isCritical?: boolean;
 
 Treat the roll as critical by applying `CritOptions`.
 
-##### [properties?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L13)
+##### [properties?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L13)
 
 ```ts
 properties?: string[];
@@ -42,7 +42,7 @@ properties?: string[];
 
 Mark relevant properties, such as 'mwak', 'mgc', 'sil'.
 
-##### [type?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L14)
+##### [type?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L14)
 
 ```ts
 type?: string;
@@ -52,11 +52,11 @@ Damage type, a key of `CONFIG.DND5E.damageTypes`.
 
 ***
 
-### [EvaluateOptions](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L19)
+### [EvaluateOptions](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L19)
 
 #### Properties
 
-##### [maximize?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L20)
+##### [maximize?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L20)
 
 ```ts
 maximize?: boolean;
@@ -64,7 +64,7 @@ maximize?: boolean;
 
 Take the highest result on every die.
 
-##### [minimize?](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L21)
+##### [minimize?](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L21)
 
 ```ts
 minimize?: boolean;
@@ -74,7 +74,7 @@ Take the lowest result on every die.
 
 ## Functions
 
-### [addToRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L200)
+### [addToRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L200)
 
 ```ts
 function addToRoll(
@@ -106,7 +106,7 @@ const newRoll = await rollUtils.addToRoll(workflow.attackRoll, '1d4', {rollData:
 
 ***
 
-### [contestedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L392)
+### [contestedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L392)
 
 ```ts
 function contestedRoll(params: object): Promise<number | undefined>;
@@ -143,7 +143,7 @@ if (result > 0) await effectUtils.createEffects(target.actor, [effectData]);
 
 ***
 
-### [damageRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L166)
+### [damageRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L166)
 
 ```ts
 function damageRoll(
@@ -190,7 +190,7 @@ const roll = await rollUtils.damageRoll('2d6', workflow.activity, {type: 'fire',
 
 ***
 
-### [getChangedDamageRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L181)
+### [getChangedDamageRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L181)
 
 ```ts
 function getChangedDamageRoll(origRoll: DamageRoll, newType: string): Promise<DamageRoll>;
@@ -216,7 +216,7 @@ workflow.damageRolls[0] = await rollUtils.getChangedDamageRoll(workflow.damageRo
 
 ***
 
-### [getCriticalFormula()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L135)
+### [getCriticalFormula()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L135)
 
 ```ts
 function getCriticalFormula(
@@ -252,7 +252,7 @@ rollUtils.getCriticalFormula('1d8 + 3', item); // '2d8 + 3'
 
 ***
 
-### [getRollsTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L115)
+### [getRollsTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L115)
 
 ```ts
 function getRollsTotal(rolls: Roll[]): number;
@@ -276,7 +276,7 @@ const damage = rollUtils.getRollsTotal(workflow.damageRolls);
 
 ***
 
-### [hasDuplicateDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L212)
+### [hasDuplicateDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L212)
 
 ```ts
 function hasDuplicateDie(rolls: Roll[]): boolean;
@@ -300,7 +300,7 @@ const doubles = rollUtils.hasDuplicateDie(workflow.damageRolls);
 
 ***
 
-### [maximizeRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L105)
+### [maximizeRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L105)
 
 ```ts
 function maximizeRoll(roll: Roll): Promise<Roll>;
@@ -324,7 +324,7 @@ const maxRoll = await rollUtils.maximizeRoll(workflow.damageRolls[0]);
 
 ***
 
-### [replaceD20()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L260)
+### [replaceD20()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L260)
 
 ```ts
 function replaceD20(roll: Roll, number: number): Roll;
@@ -350,7 +350,7 @@ rollUtils.replaceD20(workflow.attackRoll, 20);
 
 ***
 
-### [replaceRollShowDiscarded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L235)
+### [replaceRollShowDiscarded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L235)
 
 ```ts
 function replaceRollShowDiscarded(roll: Roll, newRoll: Roll): Roll;
@@ -377,7 +377,7 @@ rollUtils.replaceRollShowDiscarded(workflow.attackRoll, newRoll);
 
 ***
 
-### [requestRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L334)
+### [requestRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L334)
 
 ```ts
 function requestRoll(
@@ -420,7 +420,7 @@ if (roll?.total >= 15) return;
 
 ***
 
-### [rerollDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L459)
+### [rerollDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L459)
 
 ```ts
 function rerollDice(
@@ -452,7 +452,7 @@ if (selection?.length) await rollUtils.rerollDice(workflow.damageRolls, selectio
 
 ***
 
-### [resolveManualRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L55)
+### [resolveManualRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L55)
 
 ```ts
 function resolveManualRolls(
@@ -487,7 +487,7 @@ const rolls = await rollUtils.resolveManualRolls([roll], actor, item.name);
 
 ***
 
-### [rollDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L85)
+### [rollDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L85)
 
 ```ts
 function rollDice(formula: string, options?: object): Promise<
@@ -532,7 +532,7 @@ const {roll: d4} = await rollUtils.rollDice('1d4', {document: actor, message: tr
 
 ***
 
-### [rollDiceSync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L38)
+### [rollDiceSync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L38)
 
 ```ts
 function rollDiceSync(formula: string, options?: object): Roll;
@@ -561,7 +561,7 @@ const bonus = rollUtils.rollDiceSync('@prof', {document: actor}).total;
 
 ***
 
-### [setTotalWithBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L277)
+### [setTotalWithBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L277)
 
 ```ts
 function setTotalWithBonus(roll: Roll, total: number): Roll;
@@ -587,7 +587,7 @@ rollUtils.setTotalWithBonus(workflow.damageRolls[0], 12);
 
 ***
 
-### [shouldFastForward()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L419)
+### [shouldFastForward()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L419)
 
 ```ts
 function shouldFastForward(rollType: "check" | "save" | "skill" | "tool" | "attack" | "damage", user?: User): boolean;
@@ -613,7 +613,7 @@ const fast = rollUtils.shouldFastForward('save', queryUtils.firstOwner(target.ac
 
 ***
 
-### [simplify()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/rollUtils.mjs#L431)
+### [simplify()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/rollUtils.mjs#L431)
 
 ```ts
 function simplify(roll: Roll): Roll;
