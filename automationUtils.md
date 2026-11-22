@@ -7,7 +7,7 @@ macro config, animation selections stored in config, and called events.
 
 ## Functions
 
-### [calledEvent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L875)
+### [calledEvent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L875)
 
 ```ts
 function calledEvent(
@@ -42,7 +42,7 @@ const edits = await automationUtils.calledEvent('preCreateRageEffect', workflow.
 
 ***
 
-### [calledEventSync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L891)
+### [calledEventSync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L891)
 
 ```ts
 function calledEventSync(
@@ -76,7 +76,7 @@ const bonuses = automationUtils.calledEventSync('myPass', actor, {multiResult: t
 
 ***
 
-### [getActorAutomationStatus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L70)
+### [getActorAutomationStatus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L70)
 
 ```ts
 function getActorAutomationStatus(actor: Actor5e): number;
@@ -100,7 +100,7 @@ const status = automationUtils.getActorAutomationStatus(actor);
 
 ***
 
-### [getAllGenericConfigs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L290)
+### [getAllGenericConfigs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L290)
 
 ```ts
 function getAllGenericConfigs(item: Item5e): object;
@@ -126,7 +126,7 @@ const myConfig = configs['my-module']?.myGeneric;
 
 ***
 
-### [getAnimationConfig()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L666)
+### [getAnimationConfig()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L666)
 
 ```ts
 function getAnimationConfig(
@@ -157,7 +157,7 @@ const color = automationUtils.getAnimationConfig(workflow.item, 'animation', 'co
 
 ***
 
-### [getAnyAutomationStatus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L482)
+### [getAnyAutomationStatus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L482)
 
 ```ts
 function getAnyAutomationStatus(document: ClientDocument): Promise<number>;
@@ -182,7 +182,7 @@ const status = await automationUtils.getAnyAutomationStatus(activity);
 
 ***
 
-### [getAppliedOrPreferredAutomation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L413)
+### [getAppliedOrPreferredAutomation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L413)
 
 ```ts
 function getAppliedOrPreferredAutomation(item: Item5e): Automation | undefined;
@@ -206,7 +206,7 @@ const automation = automationUtils.getAppliedOrPreferredAutomation(item);
 
 ***
 
-### [getAutomationSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L312)
+### [getAutomationSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L312)
 
 ```ts
 function getAutomationSources(options?: object): string[];
@@ -231,7 +231,7 @@ const [preferredSource] = automationUtils.getAutomationSources();
 
 ***
 
-### [getAutomationStatus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L56)
+### [getAutomationStatus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L56)
 
 ```ts
 function getAutomationStatus(document: ClientDocument): number;
@@ -258,7 +258,7 @@ if (status === constants.automationStatus.OUTDATED) await automationUtils.update
 
 ***
 
-### [getAvailableAutomations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L139)
+### [getAvailableAutomations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L139)
 
 ```ts
 function getAvailableAutomations(item: Item5e, options?: object): Automation[];
@@ -286,7 +286,7 @@ const automations = automationUtils.getAvailableAutomations(item, {excludeSource
 
 ***
 
-### [getCompendiumDocumentByName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L940)
+### [getCompendiumDocumentByName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L940)
 
 ```ts
 function getCompendiumDocumentByName(
@@ -320,7 +320,7 @@ const wolf = await automationUtils.getCompendiumDocumentByName('Wolf', 'monster'
 
 ***
 
-### [getConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L154)
+### [getConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L154)
 
 ```ts
 function getConfigValue(item: Document, key: string): any;
@@ -346,7 +346,7 @@ const formula = automationUtils.getConfigValue(workflow.item, 'formula');
 
 ***
 
-### [getConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L221)
+### [getConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L221)
 
 ```ts
 function getConfigValues(item: Document, keys?: string[]): object;
@@ -371,7 +371,7 @@ const {formula, bonus} = automationUtils.getConfigValues(workflow.item, ['formul
 
 ***
 
-### [getCurrentAutomation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L19)
+### [getCurrentAutomation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L19)
 
 ```ts
 function getCurrentAutomation(item: Item5e): Automation | undefined;
@@ -398,7 +398,7 @@ if (automation) console.log(automation.source, automation.version);
 
 ***
 
-### [getDataIssues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L758)
+### [getDataIssues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L758)
 
 ```ts
 function getDataIssues(item: Item5e): Promise<string[]>;
@@ -425,7 +425,7 @@ if (issues.length) await automationUtils.updateItem(item);
 
 ***
 
-### [getGenericAnimationConfig()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L653)
+### [getGenericAnimationConfig()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L653)
 
 ```ts
 function getGenericAnimationConfig(
@@ -460,7 +460,7 @@ const color = automationUtils.getGenericAnimationConfig(item, 'my-module', 'myGe
 
 ***
 
-### [getGenericConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L184)
+### [getGenericConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L184)
 
 ```ts
 function getGenericConfigValue(
@@ -496,7 +496,7 @@ const range = automationUtils.getGenericConfigValue(item, 'my-module', 'myGeneri
 
 ***
 
-### [getGenericConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L241)
+### [getGenericConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L241)
 
 ```ts
 function getGenericConfigValues(
@@ -532,7 +532,7 @@ const config = automationUtils.getGenericConfigValues(item, 'my-module', 'myGene
 
 ***
 
-### [getMassApplyAutomations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L363)
+### [getMassApplyAutomations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L363)
 
 ```ts
 function getMassApplyAutomations(item: Item5e, options?: object): Automation[];
@@ -559,7 +559,7 @@ if (automationUtils.getMassApplyAutomations(item).length) await automationUtils.
 
 ***
 
-### [getOriginConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L166)
+### [getOriginConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L166)
 
 ```ts
 function getOriginConfigValue(document: Document, key: string): any;
@@ -585,7 +585,7 @@ const bonus = automationUtils.getOriginConfigValue(effect, 'bonus');
 
 ***
 
-### [getResolvedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L912)
+### [getResolvedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L912)
 
 ```ts
 function getResolvedAnimation(
@@ -635,7 +635,7 @@ if (animation?.macros?.play) animation.macros.play(workflow.token.document, targ
 
 ***
 
-### [getSourceDataSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L393)
+### [getSourceDataSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L393)
 
 ```ts
 function getSourceDataSources(type: "Monster" | "Item" | "Spell" | "Macro", options?: object): string[] | undefined;
@@ -662,7 +662,7 @@ const spellPacks = automationUtils.getSourceDataSources('Spell');
 
 ***
 
-### [getSourceDocumentByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L850)
+### [getSourceDocumentByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L850)
 
 ```ts
 function getSourceDocumentByIdentifier(identifier: string, type: "Monster" | "Item" | "Spell" | "Macro"): Promise<
@@ -690,7 +690,7 @@ const spell = await automationUtils.getSourceDocumentByIdentifier('fireball', 'S
 
 ***
 
-### [getSourceName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L376)
+### [getSourceName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L376)
 
 ```ts
 function getSourceName(id: string): string;
@@ -715,7 +715,7 @@ automationUtils.getSourceName(automation.source);
 
 ***
 
-### [isContentSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L326)
+### [isContentSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L326)
 
 ```ts
 function isContentSource(source: string): boolean;
@@ -741,7 +741,7 @@ automationUtils.isContentSource('chris-premades'); // false
 
 ***
 
-### [isMassApplyBlocked()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L350)
+### [isMassApplyBlocked()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L350)
 
 ```ts
 function isMassApplyBlocked(item: Item5e, source: string): boolean;
@@ -767,7 +767,7 @@ if (automationUtils.isMassApplyBlocked(item, automation.source)) return;
 
 ***
 
-### [isMassApplySource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L338)
+### [isMassApplySource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L338)
 
 ```ts
 function isMassApplySource(source: string, entry?: object): boolean;
@@ -793,7 +793,7 @@ if (!automationUtils.isMassApplySource(automation.source)) return;
 
 ***
 
-### [isSelfAutomation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L43)
+### [isSelfAutomation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L43)
 
 ```ts
 function isSelfAutomation(item: Item5e, options?: object): boolean;
@@ -819,7 +819,7 @@ if (automationUtils.isSelfAutomation(item)) return;
 
 ***
 
-### [isUpToDate()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L114)
+### [isUpToDate()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L114)
 
 ```ts
 function isUpToDate(item: Item5e, options?: object): boolean;
@@ -846,7 +846,7 @@ if (!automationUtils.isUpToDate(item)) await automationUtils.updateItem(item);
 
 ***
 
-### [setAllGenericConfigs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L301)
+### [setAllGenericConfigs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L301)
 
 ```ts
 function setAllGenericConfigs(item: Item5e, configData: object): Promise<
@@ -873,7 +873,7 @@ await automationUtils.setAllGenericConfigs(targetItem, automationUtils.getAllGen
 
 ***
 
-### [setConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L196)
+### [setConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L196)
 
 ```ts
 function setConfigValue(
@@ -903,7 +903,7 @@ await automationUtils.setConfigValue(item, 'formula', '2d6');
 
 ***
 
-### [setConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L256)
+### [setConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L256)
 
 ```ts
 function setConfigValues(item: Document, values?: object): Promise<
@@ -930,7 +930,7 @@ await automationUtils.setConfigValues(item, {formula: '2d6', bonus: 2});
 
 ***
 
-### [setGenericConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L210)
+### [setGenericConfigValue()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L210)
 
 ```ts
 function setGenericConfigValue(
@@ -964,7 +964,7 @@ await automationUtils.setGenericConfigValue(item, 'my-module', 'myGeneric', 'ran
 
 ***
 
-### [setGenericConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L273)
+### [setGenericConfigValues()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L273)
 
 ```ts
 function setGenericConfigValues(
@@ -998,7 +998,7 @@ await automationUtils.setGenericConfigValues(item, 'my-module', 'myGeneric', {ra
 
 ***
 
-### [sortByPriority()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L424)
+### [sortByPriority()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L424)
 
 ```ts
 function sortByPriority(automations: Automation[]): Automation[];
@@ -1023,7 +1023,7 @@ const [best] = automationUtils.sortByPriority(automationUtils.getAvailableAutoma
 
 ***
 
-### [updateItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L583)
+### [updateItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L583)
 
 ```ts
 function updateItem(item: Item5e, options?: object): Promise<void>;
@@ -1056,7 +1056,7 @@ await automationUtils.updateItem(item, {source: 'chris-premades', openSheet: tru
 
 ***
 
-### [updateScales()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3a180b91859e9cf47f5b42d0184d738a47097850/scripts/utilities/automationUtils.mjs#L711)
+### [updateScales()](https://github.com/chrisk123999/covens-automation-toolkit/blob/a7e806ed42305f3c4ea446e81bcff5dc894b1afd/scripts/utilities/automationUtils.mjs#L711)
 
 ```ts
 function updateScales(item: Item5e, options?: object): Promise<void>;
