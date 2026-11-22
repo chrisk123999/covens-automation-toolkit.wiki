@@ -2,19 +2,21 @@
 
 # automationUtils
 
-```ts
-automationUtils: object;
-```
+Automation status, config values and source lookups.
 
-Defined in: [utilities/automationUtils.mjs:807](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/automationUtils.mjs#L807)
+## Functions
 
-## Type Declaration
-
-### calledEvent
+### calledEvent()
 
 ```ts
-calledEvent: (pass: string, actor: Actor5e, options?: object) => Promise<any>;
+function calledEvent(
+   pass: string, 
+   actor: Actor5e, 
+   options?: object
+): Promise<any>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:764](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L764)
 
 Run a called event, letting macros respond to something that is not a workflow.
 
@@ -23,7 +25,7 @@ Run a called event, letting macros respond to something that is not a workflow.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `pass` | `string` | Called event pass to run. |
-| `actor` | `Actor5e` | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
 | `options?` | \{ `canOverlap?`: `boolean`; `data?`: `object`; `multiResult?`: `boolean`; \} | Additional options. |
 | `options.canOverlap?` | `boolean` | Allow several macros with the same name to run. |
 | `options.data?` | `object` | Passed to the macros. |
@@ -31,22 +33,30 @@ Run a called event, letting macros respond to something that is not a workflow.
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>
 
-### calledEventSync
+***
+
+### calledEventSync()
 
 ```ts
-calledEventSync: (pass: string, actor: Actor5e, options?: object) => any;
+function calledEventSync(
+   pass: string, 
+   actor: Actor5e, 
+   options?: object
+): any;
 ```
 
-calledEvent for synchronous callers, such as data preparation.
+Defined in: [utilities/automationUtils.mjs:777](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L777)
+
+[calledEvent](../wiki/automationUtils#calledevent) for synchronous callers, such as data preparation.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `pass` | `string` | Called event pass to run. |
-| `actor` | `Actor5e` | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
 | `options?` | \{ `canOverlap?`: `boolean`; `data?`: `object`; `multiResult?`: `boolean`; \} | Additional options. |
 | `options.canOverlap?` | `boolean` | Allow several macros with the same name to run. |
 | `options.data?` | `object` | Passed to the macros. |
@@ -56,31 +66,15 @@ calledEvent for synchronous callers, such as data preparation.
 
 `any`
 
-### countDescendantGenerics
+***
+
+### getActorAutomationStatus()
 
 ```ts
-countDescendantGenerics: (document: ClientDocument) => number;
+function getActorAutomationStatus(actor: Actor5e): number;
 ```
 
-How many documents nested under this one have a generic automation applied.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `ClientDocument` | Document to act on. |
-
-#### Returns
-
-`number`
-
-Count of descendants carrying a generic config.
-
-### getActorAutomationStatus
-
-```ts
-getActorAutomationStatus: (actor: Actor5e) => number;
-```
+Defined in: [utilities/automationUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L55)
 
 The lowest automation status across this actor's items, ignoring items with nothing to automate.
 
@@ -88,19 +82,23 @@ The lowest automation status across this actor's items, ignoring items with noth
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | `Actor5e` | Actor to act on. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to act on. |
 
 #### Returns
 
 `number`
 
-A constants.automationStatus value, or -2 when no item qualifies.
+A `constants.automationStatus` value, or -2 when no item qualifies.
 
-### getAllGenericConfigs
+***
+
+### getAllGenericConfigs()
 
 ```ts
-getAllGenericConfigs: (item: Item5e) => object;
+function getAllGenericConfigs(item: Item5e): object;
 ```
+
+Defined in: [utilities/automationUtils.mjs:238](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L238)
 
 Every generic macro config stored on this item, keyed by source and then identifier.
 
@@ -108,17 +106,25 @@ Every generic macro config stored on this item, keyed by source and then identif
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 
 #### Returns
 
 `object`
 
-### getAnimationConfig
+***
+
+### getAnimationConfig()
 
 ```ts
-getAnimationConfig: (document: Document, settingKey: string, key: string) => any;
+function getAnimationConfig(
+   document: Document, 
+   settingKey: string, 
+   key: string
+): any;
 ```
+
+Defined in: [utilities/automationUtils.mjs:572](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L572)
 
 One animation config value for an animation chosen through an automation's own config.
 
@@ -126,7 +132,7 @@ One animation config value for an animation chosen through an automation's own c
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `settingKey` | `string` | Config key holding the animation selection. |
 | `key` | `string` | Animation config key. |
 
@@ -136,11 +142,15 @@ One animation config value for an animation chosen through an automation's own c
 
 Undefined when no animation is selected.
 
-### getAnyAutomationStatus
+***
+
+### getAnyAutomationStatus()
 
 ```ts
-getAnyAutomationStatus: (document: ClientDocument) => Promise<number>;
+function getAnyAutomationStatus(document: ClientDocument): Promise<number>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:400](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L400)
 
 The medkit status of any document, including the spell a cast activity points at.
 
@@ -148,19 +158,23 @@ The medkit status of any document, including the spell a cast activity points at
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `ClientDocument` | Document to act on. |
+| `document` | [`ClientDocument`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
-`Promise`\<`number`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`number`\>
 
-A constants.automationStatus value.
+A `constants.automationStatus` value.
 
-### getAppliedOrPreferredAutomation
+***
+
+### getAppliedOrPreferredAutomation()
 
 ```ts
-getAppliedOrPreferredAutomation: (item: Item5e) => any;
+function getAppliedOrPreferredAutomation(item: Item5e): Automation | undefined;
 ```
+
+Defined in: [utilities/automationUtils.mjs:337](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L337)
 
 The automation already applied to this item, or the best available one by source priority.
 
@@ -168,17 +182,21 @@ The automation already applied to this item, or the best available one by source
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 
 #### Returns
 
-`any`
+`Automation` \| `undefined`
 
-### getAutomationSources
+***
+
+### getAutomationSources()
 
 ```ts
-getAutomationSources: (options?: object) => string[];
+function getAutomationSources(options?: object): string[];
 ```
+
+Defined in: [utilities/automationUtils.mjs:256](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L256)
 
 Enabled automation source ids, in the priority order the user configured.
 
@@ -193,11 +211,15 @@ Enabled automation source ids, in the priority order the user configured.
 
 `string`[]
 
-### getAutomationStatus
+***
+
+### getAutomationStatus()
 
 ```ts
-getAutomationStatus: (document: ClientDocument) => number;
+function getAutomationStatus(document: ClientDocument): number;
 ```
+
+Defined in: [utilities/automationUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L43)
 
 Automation status of an item, the lowest across an actor's items, or configurable for anything else carrying CAT config.
 
@@ -205,39 +227,23 @@ Automation status of an item, the lowest across an actor's items, or configurabl
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `ClientDocument` | Document to act on. |
+| `document` | [`ClientDocument`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
 `number`
 
-A constants.automationStatus value.
+A `constants.automationStatus` value.
 
-### getAutomationTree
+***
 
-```ts
-getAutomationTree: (document: ClientDocument) => Promise<any[]>;
-```
-
-Every medkit-editable document beneath this one, pruned to branches that hold an automation.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `ClientDocument` | Document to act on. |
-
-#### Returns
-
-`Promise`\<`any`[]\>
-
-Nested {uuid, documentName, name, status, automated, children} nodes.
-
-### getAvailableAutomations
+### getAvailableAutomations()
 
 ```ts
-getAvailableAutomations: (item: Item5e, options?: object) => Automation[];
+function getAvailableAutomations(item: Item5e, options?: object): Automation[];
 ```
+
+Defined in: [utilities/automationUtils.mjs:116](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L116)
 
 Every registered automation that could be applied to this item, across all sources.
 
@@ -245,7 +251,7 @@ Every registered automation that could be applied to this item, across all sourc
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 | `options?` | \{ `excludeSources?`: `string`[]; `rules?`: `string`; \} | Additional options. |
 | `options.excludeSources?` | `string`[] | Sources to leave out. |
 | `options.rules?` | `string` | Rules version to look up instead of the item's own. |
@@ -254,31 +260,21 @@ Every registered automation that could be applied to this item, across all sourc
 
 `Automation`[]
 
-### getCatConfigKinds
+***
+
+### getCompendiumDocumentByName()
 
 ```ts
-getCatConfigKinds: (document: ClientDocument) => string[];
+function getCompendiumDocumentByName(
+   name: string, 
+   type: "monster" | "item" | "spell" | "macro", 
+   options?: object
+): Promise<
+  | Document
+| undefined>;
 ```
 
-Which kinds of CAT configuration a document carries.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `ClientDocument` | Document to act on. |
-
-#### Returns
-
-`string`[]
-
-Flag keys holding content, in declaration order.
-
-### getCompendiumDocumentByName
-
-```ts
-getCompendiumDocumentByName: (name: string, type: "monster" | "item" | "spell" | "macro", options?: object) => Promise<any>;
-```
+Defined in: [utilities/automationUtils.mjs:811](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L811)
 
 Find a document by name, searching the configured compendiums for that type in priority order.
 
@@ -293,13 +289,19 @@ Find a document by name, searching the configured compendiums for that type in p
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### getConfigValue
+***
+
+### getConfigValue()
 
 ```ts
-getConfigValue: (item: Document, key: string) => any;
+function getConfigValue(item: Document, key: string): any;
 ```
+
+Defined in: [utilities/automationUtils.mjs:128](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L128)
 
 One config value for the automation on this document, falling back to the registered default.
 
@@ -307,26 +309,30 @@ One config value for the automation on this document, falling back to the regist
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Document` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item to act on. |
 | `key` | `string` | Config key. |
 
 #### Returns
 
 `any`
 
-### getConfigValues
+***
+
+### getConfigValues()
 
 ```ts
-getConfigValues: (item: Document, keys?: string[]) => object;
+function getConfigValues(item: Document, keys?: string[]): object;
 ```
 
-getConfigValue for several keys at once.
+Defined in: [utilities/automationUtils.mjs:182](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L182)
+
+[getConfigValue](../wiki/automationUtils#getconfigvalue) for several keys at once.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `item` | `Document` | `undefined` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | `undefined` | Item to act on. |
 | `keys?` | `string`[] | `[]` | Config keys to read. |
 
 #### Returns
@@ -335,11 +341,15 @@ getConfigValue for several keys at once.
 
 Values keyed by config key.
 
-### getCurrentAutomation
+***
+
+### getCurrentAutomation()
 
 ```ts
-getCurrentAutomation: (item: Item5e) => any;
+function getCurrentAutomation(item: Item5e): Automation | undefined;
 ```
+
+Defined in: [utilities/automationUtils.mjs:13](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L13)
 
 The registered automation currently applied to this item, matched on its identifier, rules and source. With no source flagged, only an embedded macro automation belonging to this item matches.
 
@@ -347,17 +357,21 @@ The registered automation currently applied to this item, matched on its identif
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 
 #### Returns
 
-`any`
+`Automation` \| `undefined`
 
-### getDataIssues
+***
+
+### getDataIssues()
 
 ```ts
-getDataIssues: (item: Item5e) => Promise<string[]>;
+function getDataIssues(item: Item5e): Promise<string[]>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:654](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L654)
 
 Automation-relevant data where this item no longer matches its applied automation's source.
 
@@ -365,38 +379,29 @@ Automation-relevant data where this item no longer matches its applied automatio
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 
 #### Returns
 
-`Promise`\<`string`[]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
 
 Drifted areas: `uses`, `activities`, `consumption` and `effects`.
 
-### getDocumentHash
+***
+
+### getGenericAnimationConfig()
 
 ```ts
-getDocumentHash: (document: Document) => number;
+function getGenericAnimationConfig(
+   document: Document, 
+   source: string, 
+   identifier: string, 
+   settingKey: string, 
+   key: string
+): any;
 ```
 
-Hash of this document's meaningful data, ignoring ids, sorting, ownership,
-artwork and any path the medkit preserves across an update.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
-
-#### Returns
-
-`number`
-
-### getGenericAnimationConfig
-
-```ts
-getGenericAnimationConfig: (document: Document, source: string, identifier: string, settingKey: string, key: string) => any;
-```
+Defined in: [utilities/automationUtils.mjs:562](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L562)
 
 One animation config value for an animation chosen through a generic macro's config.
 
@@ -404,7 +409,7 @@ One animation config value for an animation chosen through a generic macro's con
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `source` | `string` | Module that registered the generic macro. |
 | `identifier` | `string` | Generic macro identifier. |
 | `settingKey` | `string` | Config key holding the animation selection. |
@@ -414,11 +419,21 @@ One animation config value for an animation chosen through a generic macro's con
 
 `any`
 
-### getGenericConfigValue
+***
+
+### getGenericConfigValue()
 
 ```ts
-getGenericConfigValue: (item: Document, source: string, identifier: string, key: string, options?: object) => any;
+function getGenericConfigValue(
+   item: Document, 
+   source: string, 
+   identifier: string, 
+   key: string, 
+   options?: object
+): any;
 ```
+
+Defined in: [utilities/automationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L151)
 
 One config value for a generic macro applied to this document, falling back to its default.
 
@@ -426,30 +441,39 @@ One config value for a generic macro applied to this document, falling back to i
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Document` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item to act on. |
 | `source` | `string` | Module that registered the generic macro. |
 | `identifier` | `string` | Generic macro identifier. |
 | `key` | `string` | Config key. |
-| `options?` | \{ `rules?`: `"all"` \| `"2014"` \| `"2024"`; \} | Additional options. |
-| `options.rules?` | `"all"` \| `"2014"` \| `"2024"` | Defaults to the document's own rules. |
+| `options?` | \{ `rules?`: `"2014"` \| `"2024"` \| `"all"`; \} | Additional options. |
+| `options.rules?` | `"2014"` \| `"2024"` \| `"all"` | Defaults to the document's own rules. |
 
 #### Returns
 
 `any`
 
-### getGenericConfigValues
+***
+
+### getGenericConfigValues()
 
 ```ts
-getGenericConfigValues: (item: Document, source: string, identifier: string, keys?: string[]) => object;
+function getGenericConfigValues(
+   item: Document, 
+   source: string, 
+   identifier: string, 
+   keys?: string[]
+): object;
 ```
 
-getGenericConfigValue for several keys at once.
+Defined in: [utilities/automationUtils.mjs:197](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L197)
+
+[getGenericConfigValue](../wiki/automationUtils#getgenericconfigvalue) for several keys at once.
 
 #### Parameters
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `item` | `Document` | `undefined` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | `undefined` | Item to act on. |
 | `source` | `string` | `undefined` | Module that registered the generic macro. |
 | `identifier` | `string` | `undefined` | Generic macro identifier. |
 | `keys?` | `string`[] | `[]` | Config keys to read. |
@@ -460,11 +484,15 @@ getGenericConfigValue for several keys at once.
 
 Values keyed by config key.
 
-### getMassApplyAutomations
+***
+
+### getMassApplyAutomations()
 
 ```ts
-getMassApplyAutomations: (item: Item5e, options?: object) => Automation[];
+function getMassApplyAutomations(item: Item5e, options?: object): Automation[];
 ```
+
+Defined in: [utilities/automationUtils.mjs:295](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L295)
 
 Automations mass apply may put on this item.
 
@@ -472,7 +500,7 @@ Automations mass apply may put on this item.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 | `options?` | \{ `rules?`: `string`; \} | Additional options. |
 | `options.rules?` | `string` | Rules version to look up instead of the item's own. |
 
@@ -480,31 +508,15 @@ Automations mass apply may put on this item.
 
 `Automation`[]
 
-### getMedkitChildren
+***
+
+### getOriginConfigValue()
 
 ```ts
-getMedkitChildren: (document: ClientDocument) => any[];
+function getOriginConfigValue(document: Document, key: string): any;
 ```
 
-Documents nested under this one that have their own medkit.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `ClientDocument` | Document to act on. |
-
-#### Returns
-
-`any`[]
-
-Child documents, in display order.
-
-### getOriginConfigValue
-
-```ts
-getOriginConfigValue: (document: Document, key: string) => any;
-```
+Defined in: [utilities/automationUtils.mjs:137](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L137)
 
 One config value for the automation on this document, reading an effect's origin item when the document is an effect.
 
@@ -512,18 +524,26 @@ One config value for the automation on this document, reading an effect's origin
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `key` | `string` | Config key. |
 
 #### Returns
 
 `any`
 
-### getResolvedAnimation
+***
+
+### getResolvedAnimation()
 
 ```ts
-getResolvedAnimation: (document: Document, settingKey: string, options?: object) => object;
+function getResolvedAnimation(
+   document: Document, 
+   settingKey: string, 
+   options?: object
+): object;
 ```
+
+Defined in: [utilities/automationUtils.mjs:791](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L791)
 
 The animation selected in a config key, together with its own config values.
 Pass a source and identifier when the selection lives in a generic macro's config rather than an automation's.
@@ -532,11 +552,11 @@ Pass a source and identifier when the selection lives in a generic macro's confi
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `settingKey` | `string` | Config key holding the animation selection. |
-| `options?` | \{ `identifier?`: `string`; `rules?`: `"all"` \| `"2014"` \| `"2024"`; `source?`: `string`; \} | Additional options. |
+| `options?` | \{ `identifier?`: `string`; `rules?`: `"2014"` \| `"2024"` \| `"all"`; `source?`: `string`; \} | Additional options. |
 | `options.identifier?` | `string` | Generic macro identifier. |
-| `options.rules?` | `"all"` \| `"2014"` \| `"2024"` | Rules edition. Defaults to the document's own. |
+| `options.rules?` | `"2014"` \| `"2024"` \| `"all"` | Rules edition. Defaults to the document's own. |
 | `options.source?` | `string` | Module that registered the generic macro. |
 
 #### Returns
@@ -557,11 +577,15 @@ animation: Animation | undefined;
 options: object;
 ```
 
-### getSourceDataSources
+***
+
+### getSourceDataSources()
 
 ```ts
-getSourceDataSources: (type: "Monster" | "Item" | "Spell" | "Macro", options?: object) => string[] | undefined;
+function getSourceDataSources(type: "Monster" | "Item" | "Spell" | "Macro", options?: object): string[] | undefined;
 ```
+
+Defined in: [utilities/automationUtils.mjs:319](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L319)
 
 Enabled compendium ids for one kind of source document, in the priority order the user configured.
 
@@ -579,11 +603,17 @@ Enabled compendium ids for one kind of source document, in the priority order th
 
 Undefined for an unsupported type.
 
-### getSourceDocumentByIdentifier
+***
+
+### getSourceDocumentByIdentifier()
 
 ```ts
-getSourceDocumentByIdentifier: (identifier: string, type: "Monster" | "Item" | "Spell" | "Macro") => Promise<any>;
+function getSourceDocumentByIdentifier(identifier: string, type: "Monster" | "Item" | "Spell" | "Macro"): Promise<
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:743](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L743)
 
 Find a source document by identifier, searching the configured compendiums in priority order.
 
@@ -596,13 +626,19 @@ Find a source document by identifier, searching the configured compendiums in pr
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### getSourceName
+***
+
+### getSourceName()
 
 ```ts
-getSourceName: (id: string) => string;
+function getSourceName(id: string): string;
 ```
+
+Defined in: [utilities/automationUtils.mjs:305](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L305)
 
 Display name for an automation source, resolving registered names, compendiums, modules and the system.
 
@@ -618,29 +654,15 @@ Display name for an automation source, resolving registered names, compendiums, 
 
 The id itself when nothing else matches.
 
-### getStoredHash
+***
+
+### isContentSource()
 
 ```ts
-getStoredHash: (document: Document) => number | undefined;
+function isContentSource(source: string): boolean;
 ```
 
-The hash stored by setDocumentHash, if any.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
-
-#### Returns
-
-`number` \| `undefined`
-
-### isContentSource
-
-```ts
-isContentSource: (source: string) => boolean;
-```
+Defined in: [utilities/automationUtils.mjs:267](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L267)
 
 Whether a source supplies plain content rather than automations: the system, official books, or DDBI
 A single compendium is assumed to contain custom automations.
@@ -655,11 +677,15 @@ A single compendium is assumed to contain custom automations.
 
 `boolean`
 
-### isMassApplyBlocked
+***
+
+### isMassApplyBlocked()
 
 ```ts
-isMassApplyBlocked: (item: Item5e, source: string) => boolean;
+function isMassApplyBlocked(item: Item5e, source: string): boolean;
 ```
+
+Defined in: [utilities/automationUtils.mjs:285](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L285)
 
 Whether mass apply must never put this source's automation on this item: content sources reset class advancement.
 
@@ -667,18 +693,22 @@ Whether mass apply must never put this source's automation on this item: content
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 | `source` | `string` | Source id. |
 
 #### Returns
 
 `boolean`
 
-### isMassApplySource
+***
+
+### isMassApplySource()
 
 ```ts
-isMassApplySource: (source: string, entry?: object) => boolean;
+function isMassApplySource(source: string, entry?: object): boolean;
 ```
+
+Defined in: [utilities/automationUtils.mjs:276](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L276)
 
 Whether a source takes part in mass apply, defaulting to off for content sources.
 
@@ -693,11 +723,15 @@ Whether a source takes part in mass apply, defaulting to off for content sources
 
 `boolean`
 
-### isSelfAutomation
+***
+
+### isSelfAutomation()
 
 ```ts
-isSelfAutomation: (item: Item5e, options?: object) => boolean;
+function isSelfAutomation(item: Item5e, options?: object): boolean;
 ```
+
+Defined in: [utilities/automationUtils.mjs:35](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L35)
 
 Whether this document is a registered automation rather than one an automation was applied to.
 
@@ -705,19 +739,23 @@ Whether this document is a registered automation rather than one an automation w
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
-| `options?` | \{ `automation?`: `any`; \} | Additional options. |
-| `options.automation?` | `any` | Already-resolved automation, to save a registry scan. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
+| `options?` | \{ `automation?`: `Automation`; \} | Additional options. |
+| `options.automation?` | `Automation` | Already-resolved automation, to save a registry scan. |
 
 #### Returns
 
 `boolean`
 
-### isUpToDate
+***
+
+### isUpToDate()
 
 ```ts
-isUpToDate: (item: Item5e, __namedParameters: object) => boolean;
+function isUpToDate(item: Item5e, options?: object): boolean;
 ```
+
+Defined in: [utilities/automationUtils.mjs:94](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L94)
 
 Whether the applied automation is current: a registered automation is compared by version, an embedded one by content hash. True when nothing is applied.
 
@@ -725,18 +763,25 @@ Whether the applied automation is current: a registered automation is compared b
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
-| `__namedParameters?` | \{ \} | - |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
+| `options?` | \{ `automation?`: `Automation`; \} | Additional options. |
+| `options.automation?` | `Automation` | Automation to compare. Defaults to the applied one. |
 
 #### Returns
 
 `boolean`
 
-### setAllGenericConfigs
+***
+
+### setAllGenericConfigs()
 
 ```ts
-setAllGenericConfigs: (item: Item5e, configData: object) => Promise<any>;
+function setAllGenericConfigs(item: Item5e, configData: object): Promise<
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:247](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L247)
 
 Replace every generic macro config on this item.
 
@@ -744,18 +789,28 @@ Replace every generic macro config on this item.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 | `configData` | `object` | Keyed by source and then identifier. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### setConfigValue
+***
+
+### setConfigValue()
 
 ```ts
-setConfigValue: (item: Document, key: string, value: any) => Promise<Document>;
+function setConfigValue(
+   item: Document, 
+   key: string, 
+   value: any
+): Promise<Document>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L161)
 
 Store one config value for the automation on this document.
 
@@ -763,19 +818,25 @@ Store one config value for the automation on this document.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Document` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item to act on. |
 | `key` | `string` | Config key. |
 | `value` | `any` | Value to store. |
 
 #### Returns
 
-`Promise`\<`Document`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)\>
 
-### setConfigValues
+***
+
+### setConfigValues()
 
 ```ts
-setConfigValues: (item: Document, values?: object) => Promise<any>;
+function setConfigValues(item: Document, values?: object): Promise<
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:210](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L210)
 
 Store several automation config values in one update.
 
@@ -783,37 +844,30 @@ Store several automation config values in one update.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Document` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item to act on. |
 | `values?` | `object` | Values keyed by config key. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### setDocumentHash
+***
 
-```ts
-setDocumentHash: (document: Document, hash: number) => Promise<Document>;
-```
-
-Store a document hash so later edits can be detected.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
-| `hash` | `number` | Hash to store. |
-
-#### Returns
-
-`Promise`\<`Document`\>
-
-### setGenericConfigValue
+### setGenericConfigValue()
 
 ```ts
-setGenericConfigValue: (item: Document, source: string, identifier: string, key: string, value: any) => Promise<Document>;
+function setGenericConfigValue(
+   item: Document, 
+   source: string, 
+   identifier: string, 
+   key: string, 
+   value: any
+): Promise<Document>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:173](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L173)
 
 Store one config value for a generic macro applied to this document.
 
@@ -821,7 +875,7 @@ Store one config value for a generic macro applied to this document.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Document` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item to act on. |
 | `source` | `string` | Module that registered the generic macro. |
 | `identifier` | `string` | Generic macro identifier. |
 | `key` | `string` | Config key. |
@@ -829,13 +883,24 @@ Store one config value for a generic macro applied to this document.
 
 #### Returns
 
-`Promise`\<`Document`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)\>
 
-### setGenericConfigValues
+***
+
+### setGenericConfigValues()
 
 ```ts
-setGenericConfigValues: (item: Document, source: string, identifier: string, values?: object) => Promise<any>;
+function setGenericConfigValues(
+   item: Document, 
+   source: string, 
+   identifier: string, 
+   values?: object
+): Promise<
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:225](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L225)
 
 Store several generic macro config values in one update.
 
@@ -843,20 +908,26 @@ Store several generic macro config values in one update.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Document` | Item to act on. |
+| `item` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item to act on. |
 | `source` | `string` | Module that registered the generic macro. |
 | `identifier` | `string` | Generic macro identifier. |
 | `values?` | `object` | Values keyed by config key. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### sortByPriority
+***
+
+### sortByPriority()
 
 ```ts
-sortByPriority: (automations: Automation[]) => Automation[];
+function sortByPriority(automations: Automation[]): Automation[];
 ```
+
+Defined in: [utilities/automationUtils.mjs:345](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L345)
 
 Order automations by the configured source priority. Registered sources the setting doesn't list, such as modules, follow in registration order.
 
@@ -872,11 +943,15 @@ Order automations by the configured source priority. Registered sources the sett
 
 A new, sorted array.
 
-### updateItem
+***
+
+### updateItem()
 
 ```ts
-updateItem: (item: Item5e, options?: object) => Promise<void>;
+function updateItem(item: Item5e, options?: object): Promise<void>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:495](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L495)
 
 Apply an automation to an item, replacing it with the source document.
 
@@ -884,7 +959,7 @@ Apply an automation to an item, replacing it with the source document.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
 | `options?` | \{ `massApply?`: `boolean`; `openSheet?`: `boolean`; `rules?`: `string`; `skipEvent?`: `boolean`; `source?`: `string`; \} | Additional options. |
 | `options.massApply?` | `boolean` | Tell medkit macros to take defaults instead of prompting. |
 | `options.openSheet?` | `boolean` | Render the item sheet afterwards. |
@@ -894,13 +969,17 @@ Apply an automation to an item, replacing it with the source document.
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### updateScales
+***
+
+### updateScales()
 
 ```ts
-updateScales: (item: Item5e, options?: object) => Promise<void>;
+function updateScales(item: Item5e, options?: object): Promise<void>;
 ```
+
+Defined in: [utilities/automationUtils.mjs:612](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/automationUtils.mjs#L612)
 
 Write the scales an automation registers onto the actor's class or subclass, as named by the automation's
 classIdentifier and subclassIdentifier config. Scales already matching are left alone.
@@ -909,10 +988,10 @@ classIdentifier and subclassIdentifier config. Scales already matching are left 
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | Item to act on. |
-| `options?` | \{ `automation?`: `any`; \} | Additional options. |
-| `options.automation?` | `any` | Defaults to the automation currently applied. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item to act on. |
+| `options?` | \{ `automation?`: `Automation`; \} | Additional options. |
+| `options.automation?` | `Automation` | Defaults to the automation currently applied. |
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>

@@ -2,19 +2,24 @@
 
 # documentUtils
 
-```ts
-documentUtils: object;
-```
+Document writes routed through a GM, flags, identifiers and effect data.
 
-Defined in: [utilities/documentUtils.mjs:349](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/documentUtils.mjs#L349)
+## Functions
 
-## Type Declaration
-
-### createEmbeddedDocuments
+### createEmbeddedDocuments()
 
 ```ts
-createEmbeddedDocuments: (document: Document, type: string, updates: object[], options?: object) => Promise<Document[] | undefined>;
+function createEmbeddedDocuments(
+   document: Document, 
+   type: string, 
+   updates: object[], 
+   options?: object
+): Promise<
+  | Document[]
+| undefined>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:146](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L146)
 
 Create embedded documents, delegating to a GM when the user lacks permission.
 
@@ -22,20 +27,26 @@ Create embedded documents, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `type` | `string` | Embedded document name, such as `Item`. |
 | `updates` | `object`[] | Document data to apply. |
 | `options?` | `object` | Additional options. |
 
 #### Returns
 
-`Promise`\<`Document`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[]
+  \| `undefined`\>
 
-### deleteDocument
+***
+
+### deleteDocument()
 
 ```ts
-deleteDocument: (document: Document, options?: object) => Promise<Document>;
+function deleteDocument(document: Document, options?: object): Promise<Document>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L119)
 
 Delete a document, delegating to a GM when the user lacks permission.
 
@@ -43,22 +54,33 @@ Delete a document, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `options?` | \{ `forceGM?`: `boolean`; `options?`: `object`; \} | Additional options. |
 | `options.forceGM?` | `boolean` | Delete through a GM even when the user has permission. |
 | `options.options?` | `object` | Passed to the deletion. |
 
 #### Returns
 
-`Promise`\<`Document`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)\>
 
 The now deleted document. Already deleted or in-flight deletions are skipped.
 
-### deleteEmbeddedDocuments
+***
+
+### deleteEmbeddedDocuments()
 
 ```ts
-deleteEmbeddedDocuments: (document: Document, type: string, ids: string[], options?: object) => Promise<Document[] | undefined>;
+function deleteEmbeddedDocuments(
+   document: Document, 
+   type: string, 
+   ids: string[], 
+   options?: object
+): Promise<
+  | Document[]
+| undefined>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:99](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L99)
 
 Delete embedded documents, delegating to a GM when the user lacks permission.
 
@@ -66,7 +88,7 @@ Delete embedded documents, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `type` | `string` | Embedded document name, such as `ActiveEffect`. |
 | `ids` | `string`[] | Ids of the embedded documents to delete. |
 | `options?` | \{ `forceGM?`: `boolean`; `options?`: `object`; \} | Additional options. |
@@ -75,13 +97,19 @@ Delete embedded documents, delegating to a GM when the user lacks permission.
 
 #### Returns
 
-`Promise`\<`Document`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[]
+  \| `undefined`\>
 
-### exportDocument
+***
+
+### exportDocument()
 
 ```ts
-exportDocument: (document: Document, options?: object) => void;
+function exportDocument(document: Document, options?: object): void;
 ```
+
+Defined in: [utilities/documentUtils.mjs:342](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L342)
 
 Save a document's JSON with every description blanked.
 
@@ -89,7 +117,7 @@ Save a document's JSON with every description blanked.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `options?` | \{ `automation?`: `boolean`; \} | Additional options. |
 | `options.automation?` | `boolean` | Include CAT automation info for the document and its items. |
 
@@ -97,11 +125,15 @@ Save a document's JSON with every description blanked.
 
 `void`
 
-### getBaseEffectData
+***
+
+### getBaseEffectData()
 
 ```ts
-getBaseEffectData: (document: Document, options?: object) => object;
+function getBaseEffectData(document: Document, options?: object): object;
 ```
+
+Defined in: [utilities/documentUtils.mjs:291](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L291)
 
 Build effect data from scratch, rather than from an effect already on a document.
 
@@ -109,9 +141,9 @@ Build effect data from scratch, rather than from an effect already on a document
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | An activity supplies the duration when one is not passed. A spell or magical item makes the effect magical. |
-| `options?` | \{ `buildOptions?`: `CatEffectData`; `changes?`: `object`[]; `duration?`: `any`; `identifier?`: `string`; `img?`: `string`; `name?`: `string`; `origin?`: `string`; \} | Additional options. |
-| `options.buildOptions?` | `CatEffectData` | See CatEffectData |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | An activity supplies the duration when one is not passed. A spell or magical item makes the effect magical. |
+| `options?` | \{ `buildOptions?`: [`CatEffectData`](../wiki/dataUtils#cateffectdata); `changes?`: `object`[]; `duration?`: `any`; `identifier?`: `string`; `img?`: `string`; `name?`: `string`; `origin?`: `string`; \} | Additional options. |
+| `options.buildOptions?` | [`CatEffectData`](../wiki/dataUtils#cateffectdata) | See `CatEffectData` |
 | `options.changes?` | `object`[] | Stored as `system.changes`. |
 | `options.duration?` | `any` | Effect duration data. |
 | `options.identifier?` | `string` | The CAT identifier other macros will look this effect up by. |
@@ -125,11 +157,22 @@ Build effect data from scratch, rather than from an effect already on a document
 
 Effect data ready for creation.
 
-### getEffectByIdentifier
+***
+
+### getEffectByIdentifier()
 
 ```ts
-getEffectByIdentifier: (document: Document, identifier: string, options?: object) => any;
+function getEffectByIdentifier(
+   document: Document, 
+   identifier: string, 
+   options?: object
+): 
+  | ActiveEffect
+  | ActiveEffect[]
+  | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:216](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L216)
 
 Get an effect on this document by its identifier.
 
@@ -137,22 +180,34 @@ Get an effect on this document by its identifier.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `identifier` | `string` | Identifier to match. |
-| `options?` | \{ `includeItemEffects?`: `boolean`; `multiple?`: `boolean`; `sourceActor?`: `any`; \} | Additional options. |
+| `options?` | \{ `includeItemEffects?`: `boolean`; `multiple?`: `boolean`; `sourceActor?`: [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs); \} | Additional options. |
 | `options.includeItemEffects?` | `boolean` | Also search the effects on the actor's items. |
 | `options.multiple?` | `boolean` | Return every match rather than the first. |
-| `options.sourceActor?` | `any` | Only match effects whose origin activity belongs to this actor. |
+| `options.sourceActor?` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Only match effects whose origin activity belongs to this actor. |
 
 #### Returns
 
-`any`
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
+  \| `undefined`
 
-### getEffectData
+***
+
+### getEffectData()
 
 ```ts
-getEffectData: (document: any, id: string, options?: object) => any;
+function getEffectData(
+   document: 
+  | Item
+  | BaseActivityData, 
+   id: string, 
+   options?: object
+): object | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:266](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L266)
 
 Build an effect based on one attached to an item.
 
@@ -160,22 +215,28 @@ Build an effect based on one attached to an item.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `any` | An item or activity from which to fetch an effect by id. |
+| `document` | \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) \| [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | An item or activity from which to fetch an effect by `id`. |
 | `id` | `string` | Id of the effect on the source document. |
-| `options?` | \{ `catData?`: `CatEffectData`; `concentrationItem?`: `any`; `duration?`: `any`; \} | Additional options. |
-| `options.catData?` | `CatEffectData` | See CatEffectData |
-| `options.concentrationItem?` | `any` | An item used to fetch a concentration effect, which is assigned as the origin for this effect. |
-| `options.duration?` | `any` | Effect duration, fetched from document if absent. |
+| `options?` | \{ `catData?`: [`CatEffectData`](../wiki/dataUtils#cateffectdata); `concentrationItem?`: [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html); `duration?`: `any`; \} | Additional options. |
+| `options.catData?` | [`CatEffectData`](../wiki/dataUtils#cateffectdata) | CAT effect flags. |
+| `options.concentrationItem?` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | An item used to fetch a concentration effect, which is assigned as the origin for this effect. |
+| `options.duration?` | `any` | Effect duration, fetched from `document` if absent. |
 
 #### Returns
 
-`any`
+`object` \| `undefined`
 
-### getIdentifier
+Undefined when the effect is missing.
+
+***
+
+### getIdentifier()
 
 ```ts
-getIdentifier: (document: Document, options?: object) => string | undefined;
+function getIdentifier(document: Document, options?: object): string | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:34](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L34)
 
 Get the identifier macros use to look this document up.
 
@@ -183,7 +244,7 @@ Get the identifier macros use to look this document up.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `options?` | \{ `documentType?`: `string`; \} | Additional options. |
 | `options.documentType?` | `string` | Override the type used to pick where the identifier lives. |
 
@@ -191,11 +252,15 @@ Get the identifier macros use to look this document up.
 
 `string` \| `undefined`
 
-### getMatchFeatType
+***
+
+### getMatchFeatType()
 
 ```ts
-getMatchFeatType: (document: Document) => string | undefined;
+function getMatchFeatType(document: Document): string | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L55)
 
 The feature type used for automation matching. Features on an NPC with a class item match class automations like a PC's.
 
@@ -203,17 +268,21 @@ The feature type used for automation matching. Features on an NPC with a class i
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
 `string` \| `undefined`
 
-### getMonsterIdentifier
+***
+
+### getMonsterIdentifier()
 
 ```ts
-getMonsterIdentifier: (document: Document) => string | undefined;
+function getMonsterIdentifier(document: Document): string | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:46](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L46)
 
 Get the monster identifier for a document's automations.
 
@@ -221,17 +290,21 @@ Get the monster identifier for a document's automations.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
 `string` \| `undefined`
 
-### getRules
+***
+
+### getRules()
 
 ```ts
-getRules: (document: Document, options?: object) => "all" | "2014" | "2024" | undefined;
+function getRules(document: Document, options?: object): "2014" | "2024" | "all" | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:16](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L16)
 
 The rules edition this document belongs to. Items carry it on their source data; everything else carries it on the automation flag.
 
@@ -239,19 +312,23 @@ The rules edition this document belongs to. Items carry it on their source data;
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `options?` | \{ `documentType?`: `string`; \} | Additional options. |
 | `options.documentType?` | `string` | Override the type used to pick where the rules live. |
 
 #### Returns
 
-`"all"` \| `"2014"` \| `"2024"` \| `undefined`
+`"2014"` \| `"2024"` \| `"all"` \| `undefined`
 
-### getSavedCastData
+***
+
+### getSavedCastData()
 
 ```ts
-getSavedCastData: (document: Document) => object;
+function getSavedCastData(document: Document): object;
 ```
+
+Defined in: [utilities/documentUtils.mjs:72](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L72)
 
 Get the cast data stashed on any supported document type.
 
@@ -259,7 +336,7 @@ Get the cast data stashed on any supported document type.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
@@ -285,11 +362,15 @@ castLevel: number;
 saveDC: number;
 ```
 
-### getSource
+***
+
+### getSource()
 
 ```ts
-getSource: (document: Document) => string | undefined;
+function getSource(document: Document): string | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:24](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L24)
 
 Get the module that registered this document's automation.
 
@@ -297,17 +378,21 @@ Get the module that registered this document's automation.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
 `string` \| `undefined`
 
-### getVersion
+***
+
+### getVersion()
 
 ```ts
-getVersion: (document: Document) => string | undefined;
+function getVersion(document: Document): string | undefined;
 ```
+
+Defined in: [utilities/documentUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L64)
 
 Get the version of the automation registered on this document.
 
@@ -315,17 +400,21 @@ Get the version of the automation registered on this document.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 
 #### Returns
 
 `string` \| `undefined`
 
-### makeDependent
+***
+
+### makeDependent()
 
 ```ts
-makeDependent: (parentDocument: Document, childDocuments?: Document[]) => Promise<void>;
+function makeDependent(parentDocument: Document, childDocuments?: Document[]): Promise<void>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:233](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L233)
 
 Tie documents to a parent so they are deleted along with it.
 
@@ -333,18 +422,22 @@ Tie documents to a parent so they are deleted along with it.
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `parentDocument` | `Document` | `undefined` | Document the others depend on. |
-| `childDocuments?` | `Document`[] | `[]` | Documents deleted alongside the parent. |
+| `parentDocument` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | `undefined` | Document the others depend on. |
+| `childDocuments?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[] | `[]` | Documents deleted alongside the parent. |
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### modifyBatch
+***
+
+### modifyBatch()
 
 ```ts
-modifyBatch: (operations: DatabaseWriteOperation[]) => Promise<Document[][]>;
+function modifyBatch(operations: DatabaseWriteOperation[]): Promise<Document[][]>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:242](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L242)
 
 Run several document operations in one batch, applied all or nothing, delegating to a GM when the user lacks permission.
 
@@ -356,13 +449,22 @@ Run several document operations in one batch, applied all or nothing, delegating
 
 #### Returns
 
-`Promise`\<`Document`[][]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[][]\>
 
-### setFlag
+***
+
+### setFlag()
 
 ```ts
-setFlag: (document: Document, scope: string, key: string, value: any) => Promise<Document>;
+function setFlag(
+   document: Document, 
+   scope: string, 
+   key: string, 
+   value: any
+): Promise<Document>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L196)
 
 Set a flag on a document, delegating to a GM when the user lacks permission.
 
@@ -370,20 +472,24 @@ Set a flag on a document, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `scope` | `string` | Module id owning the flag. |
 | `key` | `string` | Flag key, below the scope. |
 | `value` | `any` | Value to store. |
 
 #### Returns
 
-`Promise`\<`Document`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)\>
 
-### stripDescriptions
+***
+
+### stripDescriptions()
 
 ```ts
-stripDescriptions: (data: any, inside?: boolean) => any;
+function stripDescriptions(data: any, inside?: boolean): any;
 ```
+
+Defined in: [utilities/documentUtils.mjs:313](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L313)
 
 Blank every string nested under a description key, at any depth.
 
@@ -398,11 +504,21 @@ Blank every string nested under a description key, at any depth.
 
 `any`
 
-### update
+***
+
+### update()
 
 ```ts
-update: (document: Document, updates: object, options?: object) => Promise<any>;
+function update(
+   document: Document, 
+   updates: object, 
+   options?: object
+): Promise<
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:162](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L162)
 
 Update a document, delegating to a GM when the user lacks permission.
 
@@ -410,21 +526,32 @@ Update a document, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `updates` | `object` | Document data to apply. |
 | `options?` | `object` | Additional options. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
 Only returned when the update went through a GM.
 
-### updateEmbeddedDocuments
+***
+
+### updateEmbeddedDocuments()
 
 ```ts
-updateEmbeddedDocuments: (document: Document, type: string, updates: object[], options?: object) => Promise<Document[]>;
+function updateEmbeddedDocuments(
+   document: Document, 
+   type: string, 
+   updates: object[], 
+   options?: object
+): Promise<Document[]>;
 ```
+
+Defined in: [utilities/documentUtils.mjs:179](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/documentUtils.mjs#L179)
 
 Update embedded documents, delegating to a GM when the user lacks permission.
 
@@ -432,11 +559,11 @@ Update embedded documents, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document to act on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document to act on. |
 | `type` | `string` | Embedded document name, such as `Token`. |
 | `updates` | `object`[] | Each entry needs an `_id`. |
 | `options?` | `object` | Additional options. |
 
 #### Returns
 
-`Promise`\<`Document`[]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[]\>

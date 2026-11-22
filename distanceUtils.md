@@ -2,19 +2,17 @@
 
 # distanceUtils
 
-```ts
-distanceUtils: object;
-```
+Distance conversion and measurement.
 
-Defined in: [utilities/distanceUtils.mjs:100](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/distanceUtils.mjs#L100)
+## Functions
 
-## Type Declaration
-
-### convertDistance
+### convertDistance()
 
 ```ts
-convertDistance: (scene: Scene, distanceFt: number) => number;
+function convertDistance(scene: Scene, distanceFt: number): number;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L11)
 
 Convert feet to scene units without rounding to the grid. Unrecognized values are passed through as feet.
 
@@ -22,18 +20,22 @@ Convert feet to scene units without rounding to the grid. Unrecognized values ar
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the target units. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the target units. |
 | `distanceFt` | `number` | Distance in feet. |
 
 #### Returns
 
 `number`
 
-### formatDistance
+***
+
+### formatDistance()
 
 ```ts
-formatDistance: (scene: Scene, distanceFt: number) => string;
+function formatDistance(scene: Scene, distanceFt: number): string;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L52)
 
 Label feet in scene units.
 
@@ -41,45 +43,57 @@ Label feet in scene units.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the units. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the units. |
 | `distanceFt` | `number` | Distance in feet. |
 
 #### Returns
 
 `string`
 
-### fromGridSpaces
+***
+
+### fromGridSpaces()
 
 ```ts
-fromGridSpaces: (scene: Scene, spaces: number) => number;
+function fromGridSpaces(scene: Scene, spaces: number): number;
 ```
 
-Inverse of toGridSpaces.
+Defined in: [utilities/distanceUtils.mjs:92](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L92)
+
+Inverse of [toGridSpaces](../wiki/distanceUtils#togridspaces).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the grid. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the grid. |
 | `spaces` | `number` | Number of grid spaces. |
 
 #### Returns
 
 `number`
 
-### isWithinRange
+***
+
+### isWithinRange()
 
 ```ts
-isWithinRange: (scene: Scene, distanceFt: number, rangeFt: string | number) => boolean;
+function isWithinRange(
+   scene: Scene, 
+   distanceFt: number, 
+   rangeFt: string | number
+): boolean;
 ```
 
-Whether a distance is within a range snapped by toRangeUnits.
+Defined in: [utilities/distanceUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L43)
+
+Whether a distance is within a range snapped by [toRangeUnits](../wiki/distanceUtils#torangeunits).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the grid. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the grid. |
 | `distanceFt` | `number` | Measured distance in feet. |
 | `rangeFt` | `string` \| `number` | Range in feet. |
 
@@ -87,11 +101,15 @@ Whether a distance is within a range snapped by toRangeUnits.
 
 `boolean`
 
-### lengthToFeet
+***
+
+### lengthToFeet()
 
 ```ts
-lengthToFeet: (value: string | number, units: string) => number | undefined;
+function lengthToFeet(value: string | number, units: string): number | undefined;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:64](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L64)
 
 Convert a document's distance to feet.
 
@@ -108,11 +126,15 @@ Convert a document's distance to feet.
 
 Undefined for zero, empty values and non-length units.
 
-### measureDistance
+***
+
+### measureDistance()
 
 ```ts
-measureDistance: (scene: Scene, waypoints: object[]) => number;
+function measureDistance(scene: Scene, waypoints: object[]): number;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:101](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L101)
 
 Measure a path in feet using the grid's diagonal rule.
 
@@ -120,37 +142,45 @@ Measure a path in feet using the grid's diagonal rule.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the grid. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the grid. |
 | `waypoints` | `object`[] | Canvas points in pixels. |
 
 #### Returns
 
 `number`
 
-### toFeet
+***
+
+### toFeet()
 
 ```ts
-toFeet: (scene: Scene, distance: number) => number;
+function toFeet(scene: Scene, distance: number): number;
 ```
 
-Inverse of convertDistance.
+Defined in: [utilities/distanceUtils.mjs:21](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L21)
+
+Inverse of [convertDistance](../wiki/distanceUtils#convertdistance).
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the source units. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the source units. |
 | `distance` | `number` | Distance in scene units. |
 
 #### Returns
 
 `number`
 
-### toGridSpaces
+***
+
+### toGridSpaces()
 
 ```ts
-toGridSpaces: (scene: Scene, distanceFt: number) => number;
+function toGridSpaces(scene: Scene, distanceFt: number): number;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:83](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L83)
 
 Convert feet to grid spaces, which can be fractional.
 
@@ -158,18 +188,22 @@ Convert feet to grid spaces, which can be fractional.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the grid. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the grid. |
 | `distanceFt` | `number` | Distance in feet. |
 
 #### Returns
 
 `number`
 
-### toPixels
+***
+
+### toPixels()
 
 ```ts
-toPixels: (scene: Scene, distanceFt: number) => number;
+function toPixels(scene: Scene, distanceFt: number): number;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:74](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L74)
 
 Convert feet to canvas pixels without snapping to the grid.
 
@@ -177,18 +211,22 @@ Convert feet to canvas pixels without snapping to the grid.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the grid. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the grid. |
 | `distanceFt` | `number` | Distance in feet. |
 
 #### Returns
 
 `number`
 
-### toRangeUnits
+***
+
+### toRangeUnits()
 
 ```ts
-toRangeUnits: (scene: Scene, rangeFt: number) => number;
+function toRangeUnits(scene: Scene, rangeFt: number): number;
 ```
+
+Defined in: [utilities/distanceUtils.mjs:31](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/distanceUtils.mjs#L31)
 
 Convert a range to scene units, snapped to whole grid spaces with a minimum of one.
 
@@ -196,7 +234,7 @@ Convert a range to scene units, snapped to whole grid spaces with a minimum of o
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene with the grid. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene with the grid. |
 | `rangeFt` | `number` | Range in feet. |
 
 #### Returns

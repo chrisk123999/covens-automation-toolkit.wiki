@@ -2,19 +2,24 @@
 
 # compendiumUtils
 
-```ts
-compendiumUtils: object;
-```
+Compendium lookups and pickers.
 
-Defined in: [utilities/compendiumUtils.mjs:330](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/compendiumUtils.mjs#L330)
+## Functions
 
-## Type Declaration
-
-### getDocumentByIdentifier
+### getDocumentByIdentifier()
 
 ```ts
-getDocumentByIdentifier: (packId: string, identifier: string, options?: object) => Promise<any>;
+function getDocumentByIdentifier(
+   packId: string, 
+   identifier: string, 
+   options?: object
+): Promise<
+  | object
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:60](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L60)
 
 Fetch a compendium document by its system or CAT identifier.
 
@@ -33,13 +38,26 @@ Fetch a compendium document by its system or CAT identifier.
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| `object`
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### getDocumentByName
+***
+
+### getDocumentByName()
 
 ```ts
-getDocumentByName: (packId: string, name: string, options?: object) => Promise<any>;
+function getDocumentByName(
+   packId: string, 
+   name: string, 
+   options?: object
+): Promise<
+  | Document
+| undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:106](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L106)
 
 Fetch a compendium document by exact name.
 
@@ -54,13 +72,19 @@ Fetch a compendium document by exact name.
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)
+  \| `undefined`\>
 
-### getDocumentsBySlug
+***
+
+### getDocumentsBySlug()
 
 ```ts
-getDocumentsBySlug: (packId: string, slugs: string[]) => Promise<Document[]>;
+function getDocumentsBySlug(packId: string, slugs: string[]): Promise<Document[]>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:120](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L120)
 
 Documents in a compendium whose slugified names match, in the order of the slugs given.
 
@@ -73,15 +97,19 @@ Documents in a compendium whose slugified names match, in the order of the slugs
 
 #### Returns
 
-`Promise`\<`Document`[]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[]\>
 
 Empty when the compendium is missing.
 
-### getDocumentUuidByIdentifier
+***
+
+### getDocumentUuidByIdentifier()
 
 ```ts
-getDocumentUuidByIdentifier: (packId: string, identifier: string) => Promise<string | undefined>;
+function getDocumentUuidByIdentifier(packId: string, identifier: string): Promise<string | undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:293](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L293)
 
 Find the compendium uuid of a document by its identifier, without loading the document.
 
@@ -94,13 +122,17 @@ Find the compendium uuid of a document by its identifier, without loading the do
 
 #### Returns
 
-`Promise`\<`string` \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `undefined`\>
 
-### getEnabledCompendiumIds
+***
+
+### getEnabledCompendiumIds()
 
 ```ts
-getEnabledCompendiumIds: (settingKey: string) => string[];
+function getEnabledCompendiumIds(settingKey: string): string[];
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:142](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L142)
 
 Pack ids for an enabled compendium setting, in priority order.
 
@@ -114,11 +146,15 @@ Pack ids for an enabled compendium setting, in priority order.
 
 `string`[]
 
-### getFilteredActors
+***
+
+### getFilteredActors()
 
 ```ts
-getFilteredActors: (options?: object) => Promise<object[]>;
+function getFilteredActors(options?: object): Promise<object[]>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:267](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L267)
 
 Filter the monster compendiums by CR, creature type, subtype and name without opening the compendium browser.
 
@@ -135,15 +171,19 @@ Filter the monster compendiums by CR, creature type, subtype and name without op
 
 #### Returns
 
-`Promise`\<`object`[]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object`[]\>
 
 Index entries, one per actor name, sorted by CR then name.
 
-### getPackLabel
+***
+
+### getPackLabel()
 
 ```ts
-getPackLabel: (pack: CompendiumCollection) => string;
+function getPackLabel(pack: CompendiumCollection): string;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:172](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L172)
 
 Single-line picker label for a compendium: its title followed by its origin.
 
@@ -151,7 +191,7 @@ Single-line picker label for a compendium: its title followed by its origin.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `pack` | `CompendiumCollection` | Compendium to label. |
+| `pack` | [`CompendiumCollection`](https://foundryvtt.com/api/v14/classes/foundry.documents.collections.CompendiumCollection.html) | Compendium to label. |
 
 #### Returns
 
@@ -159,11 +199,15 @@ Single-line picker label for a compendium: its title followed by its origin.
 
 e.g. "Monsters (Player's Handbook • Sources / 2024)".
 
-### getPackOrigin
+***
+
+### getPackOrigin()
 
 ```ts
-getPackOrigin: (pack: CompendiumCollection) => object;
+function getPackOrigin(pack: CompendiumCollection): object;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L161)
 
 Where a compendium comes from: the package that provides it and its sidebar folder path.
 
@@ -171,7 +215,7 @@ Where a compendium comes from: the package that provides it and its sidebar fold
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `pack` | `CompendiumCollection` | Compendium to describe. |
+| `pack` | [`CompendiumCollection`](https://foundryvtt.com/api/v14/classes/foundry.documents.collections.CompendiumCollection.html) | Compendium to describe. |
 
 #### Returns
 
@@ -191,11 +235,18 @@ folders: string;
 source: string;
 ```
 
-### getSpell
+***
+
+### getSpell()
 
 ```ts
-getSpell: (identifier: string, options?: object) => Promise<any>;
+function getSpell(identifier: string, options?: object): Promise<
+  | object
+  | Item5e
+| undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:326](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L326)
 
 Fetch a compendium spell by identifier.
 
@@ -204,8 +255,8 @@ Fetch a compendium spell by identifier.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `identifier` | `string` | Identifier to match. |
-| `options?` | \{ `actor?`: `any`; `description?`: `string`; `flatAttack?`: `number`; `flatDC?`: `number`; `object?`: `boolean`; `packIds?`: `string`[]; `translate?`: `string`; \} | Additional options. |
-| `options.actor?` | `any` | An actor parent for the spell. Used only when object is false. |
+| `options?` | \{ `actor?`: [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html); `description?`: `string`; `flatAttack?`: `number`; `flatDC?`: `number`; `object?`: `boolean`; `packIds?`: `string`[]; `translate?`: `string`; \} | Additional options. |
+| `options.actor?` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | An actor parent for the spell. Used only when `object` is false. |
 | `options.description?` | `string` | Set the description. |
 | `options.flatAttack?` | `number` | Set a flat attack bonus. |
 | `options.flatDC?` | `number` | Set a flat save DC. |
@@ -215,13 +266,22 @@ Fetch a compendium spell by identifier.
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| `object`
+  \| [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)
+  \| `undefined`\>
 
-### getSpellUuid
+Undefined when no spell compendium is configured.
+
+***
+
+### getSpellUuid()
 
 ```ts
-getSpellUuid: (identifier: string, options?: object) => Promise<string | undefined>;
+function getSpellUuid(identifier: string, options?: object): Promise<string | undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:306](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L306)
 
 Find the compendium uuid of a spell by its identifier, searching the configured spell compendiums in priority order.
 
@@ -235,13 +295,17 @@ Find the compendium uuid of a spell by its identifier, searching the configured 
 
 #### Returns
 
-`Promise`\<`string` \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string` \| `undefined`\>
 
-### isSpellPack
+***
+
+### isSpellPack()
 
 ```ts
-isSpellPack: (pack: CompendiumCollection) => boolean;
+function isSpellPack(pack: CompendiumCollection): boolean;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:153](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L153)
 
 Whether an Item compendium holds any spells.
 
@@ -249,17 +313,23 @@ Whether an Item compendium holds any spells.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `pack` | `CompendiumCollection` | Item compendium to check. |
+| `pack` | [`CompendiumCollection`](https://foundryvtt.com/api/v14/classes/foundry.documents.collections.CompendiumCollection.html) | Item compendium to check. |
 
 #### Returns
 
 `boolean`
 
-### selectActor
+***
+
+### selectActor()
 
 ```ts
-selectActor: (options?: object) => Promise<Actor[] | undefined>;
+function selectActor(options?: object): Promise<
+  | Actor[]
+| undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:237](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L237)
 
 Open the compendium browser for a choice of actor document.
 
@@ -281,13 +351,21 @@ Open the compendium browser for a choice of actor document.
 
 #### Returns
 
-`Promise`\<`Actor`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html)[]
+  \| `undefined`\>
 
-### selectFromCompendiumBrowser
+***
+
+### selectFromCompendiumBrowser()
 
 ```ts
-selectFromCompendiumBrowser: (tab: string, options?: object) => Promise<Document[] | undefined>;
+function selectFromCompendiumBrowser(tab: string, options?: object): Promise<
+  | Document[]
+| undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L26)
 
 Prompt the compendium browser for a selection of documents.
 
@@ -296,10 +374,10 @@ Prompt the compendium browser for a selection of documents.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `tab` | `string` | The browser tab to open, e.g. 'spells' or 'monsters'. |
-| `options?` | \{ `exceptionIdentifiers?`: `string`[]; `exceptionUuids?`: `string`[]; `filterPredicate?`: `Function`; `filters?`: `object`[]; `hint?`: `string`; `icon?`: `string`; `lockedFilters?`: `object`; `maxAmount?`: `number`; `minAmount?`: `number`; `packIds?`: `string`[]; `position?`: `object`; `title?`: `string`; \} | Additional options. |
+| `options?` | \{ `exceptionIdentifiers?`: `string`[]; `exceptionUuids?`: `string`[]; `filterPredicate?`: [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function); `filters?`: `object`[]; `hint?`: `string`; `icon?`: `string`; `lockedFilters?`: `object`; `maxAmount?`: `number`; `minAmount?`: `number`; `packIds?`: `string`[]; `position?`: `object`; `title?`: `string`; \} | Additional options. |
 | `options.exceptionIdentifiers?` | `string`[] | Identifiers offered despite failing other filters. |
 | `options.exceptionUuids?` | `string`[] | Uuids offered despite failing other filters. |
-| `options.filterPredicate?` | `Function` | Receives each index entry; only entries returning true are offered. |
+| `options.filterPredicate?` | [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) | Receives each index entry; only entries returning true are offered. |
 | `options.filters?` | `object`[] | Additional filters, see dnd5e.Filter. |
 | `options.hint?` | `string` | Hint shown above the list. |
 | `options.icon?` | `string` | Window icon. |
@@ -312,13 +390,21 @@ Prompt the compendium browser for a selection of documents.
 
 #### Returns
 
-`Promise`\<`Document`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html)[]
+  \| `undefined`\>
 
-### selectSpellFromLists
+***
+
+### selectSpellFromLists()
 
 ```ts
-selectSpellFromLists: (listKeys: string[], options?: object) => Promise<Item[] | undefined>;
+function selectSpellFromLists(listKeys: string[], options?: object): Promise<
+  | Item[]
+| undefined>;
 ```
+
+Defined in: [utilities/compendiumUtils.mjs:191](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/compendiumUtils.mjs#L191)
 
 Open the compendium browser for a choice of spell from the provided classes.
 
@@ -340,4 +426,6 @@ Open the compendium browser for a choice of spell from the provided classes.
 
 #### Returns
 
-`Promise`\<`Item`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html)[]
+  \| `undefined`\>

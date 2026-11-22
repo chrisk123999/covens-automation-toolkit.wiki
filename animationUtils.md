@@ -2,19 +2,17 @@
 
 # animationUtils
 
-```ts
-animationUtils: object;
-```
+Animation lookups, Sequencer helpers and animation module checks.
 
-Defined in: [utilities/animationUtils.mjs:206](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/animationUtils.mjs#L206)
+## Functions
 
-## Type Declaration
-
-### aseCheck
+### aseCheck()
 
 ```ts
-aseCheck: () => boolean;
+function aseCheck(): boolean;
 ```
+
+Defined in: [utilities/animationUtils.mjs:141](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L141)
 
 Whether Animated Spell Effects: Cartoon is active.
 
@@ -22,11 +20,15 @@ Whether Animated Spell Effects: Cartoon is active.
 
 `boolean`
 
-### buildColorOptions
+***
+
+### buildColorOptions()
 
 ```ts
-buildColorOptions: (colorMap: Record<string, string>, options?: object) => Record<string, object>;
+function buildColorOptions(colorMap: Record<string, string>, options?: object): Record<string, object>;
 ```
+
+Defined in: [utilities/animationUtils.mjs:89](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L89)
 
 Build animation config colour options, gating non-free colours behind requirements.
 
@@ -46,11 +48,15 @@ Build animation config colour options, gating non-free colours behind requiremen
 
 `Record`\<`string`, `object`\>
 
-### colorMatrix
+***
+
+### colorMatrix()
 
 ```ts
-colorMatrix: (animation: string, color: string) => object;
+function colorMatrix(animation: string, color: string): object;
 ```
+
+Defined in: [utilities/animationUtils.mjs:151](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L151)
 
 Colour matrix filter values recolouring an animation, or the default matrix if either key is unknown.
 
@@ -65,11 +71,15 @@ Colour matrix filter values recolouring an animation, or the default matrix if e
 
 `object`
 
-### deferredToAABLFX
+***
+
+### deferredToAABLFX()
 
 ```ts
-deferredToAABLFX: (item?: any) => boolean;
+function deferredToAABLFX(item?: Item5e): boolean;
 ```
+
+Defined in: [utilities/animationUtils.mjs:193](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L193)
 
 Whether CAT Animations defers to AA/BLFX for this item.
 
@@ -77,17 +87,21 @@ Whether CAT Animations defers to AA/BLFX for this item.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item?` | `any` | The item to check. |
+| `item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
 
 #### Returns
 
 `boolean`
 
-### getAnimation
+***
+
+### getAnimation()
 
 ```ts
-getAnimation: (reference: object, options?: object) => object | undefined;
+function getAnimation(reference: object, options?: object): object | undefined;
 ```
+
+Defined in: [utilities/animationUtils.mjs:25](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L25)
 
 Look up a registered animation, treating 'none' as unset.
 
@@ -98,18 +112,22 @@ Look up a registered animation, treating 'none' as unset.
 | `reference` | \{ `identifier`: `string`; `source`: `string`; \} | Animation selection. |
 | `reference.identifier` | `string` | Animation identifier. |
 | `reference.source` | `string` | Module that registered the animation. |
-| `options?` | \{ `item?`: `any`; \} | - |
-| `options.item?` | `any` | Item the animation belongs to, skipped when CAT Animations defers to AA/BLFX for it. |
+| `options?` | \{ `item?`: [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs); \} | Additional options. |
+| `options.item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item the animation belongs to, skipped when CAT Animations defers to AA/BLFX for it. |
 
 #### Returns
 
 `object` \| `undefined`
 
-### getCredits
+***
+
+### getCredits()
 
 ```ts
-getCredits: (author?: string) => object;
+function getCredits(author?: string): object;
 ```
+
+Defined in: [utilities/animationUtils.mjs:104](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L104)
 
 Credit details for an animation's author.
 
@@ -143,11 +161,15 @@ name: string;
 patreon?: string;
 ```
 
-### getModuleAnimationNotices
+***
+
+### getModuleAnimationNotices()
 
 ```ts
-getModuleAnimationNotices: (item: Item5e) => string[];
+function getModuleAnimationNotices(item: Item5e): string[];
 ```
+
+Defined in: [utilities/animationUtils.mjs:202](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L202)
 
 Notices for AA/BLFX animations that still play alongside the item's CAT animation.
 
@@ -155,17 +177,21 @@ Notices for AA/BLFX animations that still play alongside the item's CAT animatio
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | The item to check. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
 
 #### Returns
 
 `string`[]
 
-### hasAutomatedAnimation
+***
+
+### hasAutomatedAnimation()
 
 ```ts
-hasAutomatedAnimation: (item: Item5e) => boolean;
+function hasAutomatedAnimation(item: Item5e): boolean;
 ```
+
+Defined in: [utilities/animationUtils.mjs:166](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L166)
 
 Whether Automated Animations would animate the item, from its own flags or its Automatic Recognition menus.
 
@@ -173,17 +199,21 @@ Whether Automated Animations would animate the item, from its own flags or its A
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | The item to check. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
 
 #### Returns
 
 `boolean`
 
-### hasBossLootAnimation
+***
+
+### hasBossLootAnimation()
 
 ```ts
-hasBossLootAnimation: (item: Item5e) => boolean;
+function hasBossLootAnimation(item: Item5e): boolean;
 ```
+
+Defined in: [utilities/animationUtils.mjs:185](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L185)
 
 Whether an active Boss Loot FX module has an animation macro assigned to the item.
 
@@ -191,17 +221,21 @@ Whether an active Boss Loot FX module has an animation macro assigned to the ite
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `item` | `Item5e` | The item to check. |
+| `item` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | The item to check. |
 
 #### Returns
 
 `boolean`
 
-### jb2aCheck
+***
+
+### jb2aCheck()
 
 ```ts
-jb2aCheck: () => false | "patreon" | "free";
+function jb2aCheck(): false | "patreon" | "free";
 ```
+
+Defined in: [utilities/animationUtils.mjs:130](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L130)
 
 Which JB2A module is active, preferring patreon.
 
@@ -209,11 +243,15 @@ Which JB2A module is active, preferring patreon.
 
 `false` \| `"patreon"` \| `"free"`
 
-### meetsRequirement
+***
+
+### meetsRequirement()
 
 ```ts
-meetsRequirement: (requirement: string) => boolean;
+function meetsRequirement(requirement: string): boolean;
 ```
+
+Defined in: [utilities/animationUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L41)
 
 Whether an animation requirement is met: a known asset tier or an active module.
 
@@ -227,11 +265,15 @@ Whether an animation requirement is met: a known asset tier or an active module.
 
 `boolean`
 
-### preloadAnimations
+***
+
+### preloadAnimations()
 
 ```ts
-preloadAnimations: (animations: string[], options?: object) => Promise<boolean>;
+function preloadAnimations(animations: string[], options?: object): Promise<boolean>;
 ```
+
+Defined in: [utilities/animationUtils.mjs:51](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L51)
 
 Preload animation files for all clients.
 
@@ -245,13 +287,17 @@ Preload animation files for all clients.
 
 #### Returns
 
-`Promise`\<`boolean`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
-### sequencerCheck
+***
+
+### sequencerCheck()
 
 ```ts
-sequencerCheck: () => boolean;
+function sequencerCheck(): boolean;
 ```
+
+Defined in: [utilities/animationUtils.mjs:115](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L115)
 
 Whether animations can play, warning once per session when Sequencer is missing or outdated.
 
@@ -259,11 +305,20 @@ Whether animations can play, warning once per session when Sequencer is missing 
 
 `boolean`
 
-### simpleAttack
+***
+
+### simpleAttack()
 
 ```ts
-simpleAttack: (sourceToken: TokenDocument, targetToken: TokenDocument, animation: string, options?: object) => void;
+function simpleAttack(
+   sourceToken: TokenDocument, 
+   targetToken: TokenDocument, 
+   animation: string, 
+   options?: object
+): void;
 ```
+
+Defined in: [utilities/animationUtils.mjs:63](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/animationUtils.mjs#L63)
 
 Play a ranged attack effect stretched from one token to another.
 
@@ -271,8 +326,8 @@ Play a ranged attack effect stretched from one token to another.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `sourceToken` | `TokenDocument` | Token making the attack. |
-| `targetToken` | `TokenDocument` | Token being attacked. |
+| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token making the attack. |
+| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token being attacked. |
 | `animation` | `string` | Sequencer database path or file path. |
 | `options?` | \{ `missed?`: `boolean`; `sound?`: `string`; \} | Additional options. |
 | `options.missed?` | `boolean` | Play the miss variant. |

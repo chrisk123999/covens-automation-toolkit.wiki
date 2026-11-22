@@ -2,19 +2,23 @@
 
 # regionUtils
 
-```ts
-regionUtils: object;
-```
+Region lookups, geometry and path regions.
 
-Defined in: [utilities/regionUtils.mjs:533](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/regionUtils.mjs#L533)
+## Functions
 
-## Type Declaration
-
-### addRegionTimer
+### addRegionTimer()
 
 ```ts
-addRegionTimer: (activity: Activity, region: RegionDocument, rounds?: number) => Promise<any>;
+function addRegionTimer(
+   activity: Activity, 
+   region: RegionDocument, 
+   rounds?: number
+): Promise<
+  | ActiveEffect
+| undefined>;
 ```
+
+Defined in: [utilities/regionUtils.mjs:485](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L485)
 
 Remove a region after a number of rounds, by tying it to a timer effect on the activity's actor.
 
@@ -22,46 +26,56 @@ Remove a region after a number of rounds, by tying it to a timer effect on the a
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `activity` | `Activity` | Activity that placed the region; names the timer and owns it. |
-| `region` | `RegionDocument` | Region to remove. |
+| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity that placed the region; names the timer and owns it. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to remove. |
 | `rounds?` | `number` | Rounds before removal, ending at the end of the actor's turn. Defaults to the activity's duration. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
+  \| `undefined`\>
 
 The timer effect.
 
-### addWallPanels
+***
+
+### addWallPanels()
 
 ```ts
-addWallPanels: (region: RegionDocument, options: object) => Promise<TokenDocument[]>;
+function addWallPanels(region: RegionDocument, options?: object): Promise<TokenDocument[]>;
 ```
 
+Defined in: [utilities/regionUtils.mjs:409](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L409)
+
 Give each wall segment of a path region a panel token, so the panels can be attacked and destroyed one at a time.
-Flat panels made by createPathRegions get one too. When a panel token drops to 0 hit points, its wall segment or flat region is removed, the region shrinks to the remaining panels and the region's `panelBroken` pass runs.
+Flat panels made by [createPathRegions](../wiki/regionUtils#createpathregions) get one too. When a panel token drops to 0 hit points, its wall segment or flat region is removed, the region shrinks to the remaining panels and the region's `panelBroken` pass runs.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Path region made by createPathRegions with walls. |
-| `options?` | \{ `owner`: `Actor5e`; `parent?`: `any`; `sourceActor`: `Actor5e`; `sourceDocument?`: `any`; `updates?`: `object`; \} | Additional options. |
-| `options.owner` | `Actor5e` | Actor the panels belong to, usually the caster. |
-| `options.parent?` | `any` | Document the panels depend on, such as a concentration effect. |
-| `options.sourceActor` | `Actor5e` | Actor each panel token is copied from. |
-| `options.sourceDocument?` | `any` | Item or activity that made the wall. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Path region made by [createPathRegions](../wiki/regionUtils#createpathregions) with walls. |
+| `options?` | \{ `owner`: [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs); `parent?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); `sourceActor`: [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs); `sourceDocument?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); `updates?`: `object`; \} | Additional options. |
+| `options.owner` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor the panels belong to, usually the caster. |
+| `options.parent?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document the panels depend on, such as a concentration effect. |
+| `options.sourceActor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor each panel token is copied from. |
+| `options.sourceDocument?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Item or activity that made the wall. |
 | `options.updates?` | `object` | Merged over each panel actor's data, such as hit points, armor class and damage traits. |
 
 #### Returns
 
-`Promise`\<`TokenDocument`[]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html)[]\>
 
-### breakWallPanel
+***
+
+### breakWallPanel()
 
 ```ts
-breakWallPanel: (actor: Actor5e) => Promise<void>;
+function breakWallPanel(actor: Actor5e): Promise<void>;
 ```
+
+Defined in: [utilities/regionUtils.mjs:434](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L434)
 
 Remove a destroyed wall panel: its wall segment or flat region and its token go, the region shrinks to the remaining panels and its `panelBroken` pass runs.
 
@@ -69,17 +83,21 @@ Remove a destroyed wall panel: its wall segment or flat region and its token go,
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | `Actor5e` | Panel actor at 0 hit points. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Panel actor at 0 hit points. |
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### containsPoint
+***
+
+### containsPoint()
 
 ```ts
-containsPoint: (shapes: object[], point: object) => boolean = regionShapes.containsPoint;
+function containsPoint(shapes: object[], point: object): boolean;
 ```
+
+Defined in: [lib/regionShapes.mjs:75](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L75)
 
 Whether a point lies in polygon shapes, counting points on an edge as inside and honouring holes.
 
@@ -87,7 +105,7 @@ Whether a point lies in polygon shapes, counting points on an edge as inside and
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `shapes` | `object`[] | Shapes from pathBand or sideBand, or region polygon shape data. |
+| `shapes` | `object`[] | Shapes from [regionUtils.pathBand](../wiki/regionUtils#pathband) or `sideBand`, or region polygon shape data. |
 | `point` | \{ `x`: `number`; `y`: `number`; \} | Point in canvas pixels. |
 | `point.x` | `number` | - |
 | `point.y` | `number` | - |
@@ -96,15 +114,23 @@ Whether a point lies in polygon shapes, counting points on an edge as inside and
 
 `boolean`
 
-### createPathRegions
+***
+
+### createPathRegions()
 
 ```ts
-createPathRegions: (scene: Scene, path: any, options: object) => Promise<{
+function createPathRegions(
+   scene: Scene, 
+   path: WallPath & object, 
+   options?: object
+): Promise<{
   flats?: RegionDocument[];
-  region?: any;
-  side?: any;
+  region?: RegionDocument;
+  side?: RegionDocument;
 }>;
 ```
+
+Defined in: [utilities/regionUtils.mjs:288](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L288)
 
 Create a region along a path, with optional side region and walls. Everything else is deleted with the path region.
 
@@ -112,8 +138,8 @@ Create a region along a path, with optional side region and walls. Everything el
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene to create on. |
-| `path` | `any` | Result of `crosshairUtils.drawPath`. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene to create on. |
+| `path` | `WallPath` & `object` | Result of [crosshairUtils.drawPath](../wiki/crosshairUtils#drawpath). |
 | `options?` | \{ `height?`: `number`; `push?`: `boolean`; `regionData?`: `object`; `sectionLength?`: `number`; `sideData?`: `object`; `sideDepth?`: `number`; `thickness`: `number`; `walls?`: `object` \| `"opaque"` \| `"solid"` \| `"clear"`; \} | Additional options. |
 | `options.height?` | `number` | Path and side region height in feet. |
 | `options.push?` | `boolean` | Push creatures out of the path. |
@@ -126,19 +152,25 @@ Create a region along a path, with optional side region and walls. Everything el
 
 #### Returns
 
-`Promise`\<\{
-  `flats?`: `RegionDocument`[];
-  `region?`: `any`;
-  `side?`: `any`;
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<\{
+  `flats?`: [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html)[];
+  `region?`: [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html);
+  `side?`: [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html);
 \}\>
 
 `flats` has one surface region per flat panel.
 
-### createRegionLight
+***
+
+### createRegionLight()
 
 ```ts
-createRegionLight: (region: RegionDocument, config?: object) => Promise<any>;
+function createRegionLight(region: RegionDocument, config?: object): Promise<
+  | AmbientLightDocument
+| undefined>;
 ```
+
+Defined in: [utilities/regionUtils.mjs:525](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L525)
 
 Place a light at a region's center that is deleted with the region.
 
@@ -146,38 +178,50 @@ Place a light at a region's center that is deleted with the region.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region the light belongs to. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region the light belongs to. |
 | `config?` | \{ `bright?`: `number`; `dim?`: `number`; \} | Light config, with radii in feet. |
 | `config.bright?` | `number` | Bright radius in feet. |
 | `config.dim?` | `number` | Dim radius in feet. Defaults to the region's radius. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`AmbientLightDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.AmbientLightDocument.html)
+  \| `undefined`\>
 
-### deletePathWalls
+***
+
+### deletePathWalls()
 
 ```ts
-deletePathWalls: (region: RegionDocument) => Promise<void>;
+function deletePathWalls(region: RegionDocument): Promise<void>;
 ```
 
-Delete the Wall documents createPathRegions made for a region.
+Defined in: [utilities/regionUtils.mjs:474](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L474)
+
+Delete the Wall documents [createPathRegions](../wiki/regionUtils#createpathregions) made for a region.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Path region being deleted. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Path region being deleted. |
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### getActivity
+***
+
+### getActivity()
 
 ```ts
-getActivity: (region: RegionDocument) => any;
+function getActivity(region: RegionDocument): 
+  | Activity
+  | undefined;
 ```
+
+Defined in: [utilities/regionUtils.mjs:18](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L18)
 
 The activity that placed this region.
 
@@ -185,19 +229,24 @@ The activity that placed this region.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to resolve the origin of. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to resolve the origin of. |
 
 #### Returns
 
-`any`
+  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
+  \| `undefined`
 
 Undefined when the region was not placed by an activity.
 
-### getArea
+***
+
+### getArea()
 
 ```ts
-getArea: (region: RegionDocument) => object;
+function getArea(region: RegionDocument): object;
 ```
+
+Defined in: [utilities/regionUtils.mjs:199](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L199)
 
 The circle this region covers.
 
@@ -205,7 +254,7 @@ The circle this region covers.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to read. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to read. |
 
 #### Returns
 
@@ -231,10 +280,12 @@ x: number;
 y: number;
 ```
 
-### getCastData
+***
+
+### getCastData()
 
 ```ts
-getCastData: (region: RegionDocument) => 
+function getCastData(region: RegionDocument): 
   | {
   baseLevel: number;
   castLevel: number;
@@ -243,13 +294,15 @@ getCastData: (region: RegionDocument) =>
   | undefined;
 ```
 
+Defined in: [utilities/regionUtils.mjs:36](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L36)
+
 Cast data stamped on this region when it was placed.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to read the flag from. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to read the flag from. |
 
 #### Returns
 
@@ -262,11 +315,20 @@ Cast data stamped on this region when it was placed.
 
 Undefined when nothing was stamped.
 
-### getIntersections
+***
+
+### getIntersections()
 
 ```ts
-getIntersections: (region: RegionDocument, A: object, B: object, boolOnly?: boolean) => boolean | object[];
+function getIntersections(
+   region: RegionDocument, 
+   A: object, 
+   B: object, 
+   boolOnly?: boolean
+): boolean | object[];
 ```
+
+Defined in: [utilities/regionUtils.mjs:69](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L69)
 
 Every point where the segment AB crosses this region's boundary.
 
@@ -274,7 +336,7 @@ Every point where the segment AB crosses this region's boundary.
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `region` | `RegionDocument` | `undefined` | Region to test against. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | `undefined` | Region to test against. |
 | `A` | \{ `x`: `number`; `y`: `number`; \} | `undefined` | Start of the segment, in canvas pixels. |
 | `A.x` | `number` | `undefined` | - |
 | `A.y` | `number` | `undefined` | - |
@@ -289,11 +351,17 @@ Every point where the segment AB crosses this region's boundary.
 
 Intersection points, or whether any exists.
 
-### getPlacedRegions
+***
+
+### getPlacedRegions()
 
 ```ts
-getPlacedRegions: (scene: Scene, document: any) => RegionDocument[];
+function getPlacedRegions(scene: Scene, document: 
+  | Item5e
+  | BaseActivityData): RegionDocument[];
 ```
+
+Defined in: [utilities/regionUtils.mjs:28](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L28)
 
 Regions on the scene placed by this item or activity, oldest first.
 
@@ -301,18 +369,22 @@ Regions on the scene placed by this item or activity, oldest first.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene to search. |
-| `document` | `any` | Item or activity that placed the regions. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene to search. |
+| `document` | \| [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) \| [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | Item or activity that placed the regions. |
 
 #### Returns
 
-`RegionDocument`[]
+[`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html)[]
 
-### getRegionMovementTokens
+***
+
+### getRegionMovementTokens()
 
 ```ts
-getRegionMovementTokens: (region: RegionDocument, locationData: object) => object;
+function getRegionMovementTokens(region: RegionDocument, locationData: object): object;
 ```
+
+Defined in: [utilities/regionUtils.mjs:141](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L141)
 
 Sort every token on the scene by how this region's movement affected it, sampling along the path so a region swept over a token still counts.
 
@@ -320,7 +392,7 @@ Sort every token on the scene by how this region's movement affected it, samplin
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region in its new position. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region in its new position. |
 | `locationData` | \{ `oldBottom`: `number`; `oldTop`: `number`; `oldX`: `number`; `oldY`: `number`; \} | Where the region was before it moved. |
 | `locationData.oldBottom` | `number` | - |
 | `locationData.oldTop` | `number` | - |
@@ -357,11 +429,15 @@ stayed: Set;
 through: Set;
 ```
 
-### getShapeAnchor
+***
+
+### getShapeAnchor()
 
 ```ts
-getShapeAnchor: (shape: object) => object;
+function getShapeAnchor(shape: object): object;
 ```
+
+Defined in: [utilities/regionUtils.mjs:127](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L127)
 
 The point a region shape is positioned from, used to measure how far it has moved.
 
@@ -389,11 +465,15 @@ x: number;
 y: number;
 ```
 
-### hasOverlap
+***
+
+### hasOverlap()
 
 ```ts
-hasOverlap: (region: RegionDocument, otherRegion: RegionDocument) => boolean;
+function hasOverlap(region: RegionDocument, otherRegion: RegionDocument): boolean;
 ```
+
+Defined in: [utilities/regionUtils.mjs:103](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L103)
 
 True when the two regions overlap.
 
@@ -401,18 +481,22 @@ True when the two regions overlap.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | - |
-| `otherRegion` | `RegionDocument` | - |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to check. |
+| `otherRegion` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to compare against. |
 
 #### Returns
 
 `boolean`
 
-### intersection
+***
+
+### intersection()
 
 ```ts
-intersection: (region: RegionDocument, otherRegion: RegionDocument) => object[] = regionShapes.intersection;
+function intersection(region: RegionDocument, otherRegion: RegionDocument): object[];
 ```
+
+Defined in: [lib/regionShapes.mjs:180](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L180)
 
 Returns a path for the overlapping area of both regions.
 
@@ -420,18 +504,26 @@ Returns a path for the overlapping area of both regions.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | - |
-| `otherRegion` | `RegionDocument` | - |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to check. |
+| `otherRegion` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to compare against. |
 
 #### Returns
 
 `object`[]
 
-### isBetweenTokens
+***
+
+### isBetweenTokens()
 
 ```ts
-isBetweenTokens: (region: RegionDocument, sourceToken: TokenDocument, targetToken: TokenDocument) => boolean;
+function isBetweenTokens(
+   region: RegionDocument, 
+   sourceToken: TokenDocument, 
+   targetToken: TokenDocument
+): boolean;
 ```
+
+Defined in: [utilities/regionUtils.mjs:55](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L55)
 
 Whether the line between two tokens crosses this region.
 
@@ -439,19 +531,23 @@ Whether the line between two tokens crosses this region.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to test against. |
-| `sourceToken` | `TokenDocument` | Token the line starts from. |
-| `targetToken` | `TokenDocument` | Token the line ends at. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to test against. |
+| `sourceToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token the line starts from. |
+| `targetToken` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token the line ends at. |
 
 #### Returns
 
 `boolean`
 
-### isMagicalDarkness
+***
+
+### isMagicalDarkness()
 
 ```ts
-isMagicalDarkness: (region: RegionDocument) => boolean | undefined;
+function isMagicalDarkness(region: RegionDocument): boolean | undefined;
 ```
+
+Defined in: [utilities/regionUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L119)
 
 Whether this region counts as magical darkness.
 
@@ -459,7 +555,7 @@ Whether this region counts as magical darkness.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to read the flag from. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to read the flag from. |
 
 #### Returns
 
@@ -467,11 +563,15 @@ Whether this region counts as magical darkness.
 
 Undefined when the region carries no visibility flag.
 
-### isObscured
+***
+
+### isObscured()
 
 ```ts
-isObscured: (region: RegionDocument) => boolean | undefined;
+function isObscured(region: RegionDocument): boolean | undefined;
 ```
+
+Defined in: [utilities/regionUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L111)
 
 Whether this region blocks sight of the creatures inside it.
 
@@ -479,7 +579,7 @@ Whether this region blocks sight of the creatures inside it.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to read the flag from. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to read the flag from. |
 
 #### Returns
 
@@ -487,11 +587,15 @@ Whether this region blocks sight of the creatures inside it.
 
 Undefined when the region carries no visibility flag.
 
-### isSpellWard
+***
+
+### isSpellWard()
 
 ```ts
-isSpellWard: (region: RegionDocument) => boolean;
+function isSpellWard(region: RegionDocument): boolean;
 ```
+
+Defined in: [utilities/regionUtils.mjs:501](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L501)
 
 Whether this region is a spell ward.
 
@@ -499,17 +603,26 @@ Whether this region is a spell ward.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to check. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to check. |
 
 #### Returns
 
 `boolean`
 
-### isSpellWarded
+***
+
+### isSpellWarded()
 
 ```ts
-isSpellWarded: (token: TokenDocument, item?: any, castLevel?: number, sourceToken?: any) => boolean;
+function isSpellWarded(
+   token: TokenDocument, 
+   item?: Item5e, 
+   castLevel?: number, 
+   sourceToken?: TokenDocument
+): boolean;
 ```
+
+Defined in: [utilities/regionUtils.mjs:512](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L512)
 
 Whether a ward region the token stands in blocks a spell cast from outside it.
 
@@ -517,20 +630,24 @@ Whether a ward region the token stands in blocks a spell cast from outside it.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `token` | `TokenDocument` | Token the spell would affect. |
-| `item?` | `any` | Item behind the effect. |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token the spell would affect. |
+| `item?` | [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) | Item behind the effect. |
 | `castLevel?` | `number` | Level the spell was cast at. |
-| `sourceToken?` | `any` | The caster's token. |
+| `sourceToken?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | The caster's token. |
 
 #### Returns
 
 `boolean`
 
-### pathBand
+***
+
+### pathBand()
 
 ```ts
-pathBand: (path: WallPath, thickness: number) => object[] = regionShapes.pathBand;
+function pathBand(path: WallPath, thickness: number): object[];
 ```
+
+Defined in: [lib/regionShapes.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L54)
 
 Thicken a path into region polygon shapes.
 
@@ -545,17 +662,21 @@ Thicken a path into region polygon shapes.
 
 `object`[]
 
-### pathSegments
+***
+
+### pathSegments()
 
 ```ts
-pathSegments: (path: WallPath) => [{
+function pathSegments(path: WallPath): [{
   x: number;
   y: number;
 }, {
   x: number;
   y: number;
-}][] = regionShapes.pathSegments;
+}][];
 ```
+
+Defined in: [lib/regionShapes.mjs:62](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L62)
 
 The segments of a path as point pairs, including the closing segment of a closed path.
 
@@ -575,11 +696,15 @@ The segments of a path as point pairs, including the closing segment of a closed
   `y`: `number`;
 \}\][]
 
-### rayIntersectsRegion
+***
+
+### rayIntersectsRegion()
 
 ```ts
-rayIntersectsRegion: (region: RegionDocument, ray: object) => boolean;
+function rayIntersectsRegion(region: RegionDocument, ray: object): boolean;
 ```
+
+Defined in: [utilities/regionUtils.mjs:45](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L45)
 
 Whether a ray crosses this region's boundary.
 
@@ -587,7 +712,7 @@ Whether a ray crosses this region's boundary.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to test against. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to test against. |
 | `ray` | \{ `A`: \{ `x`: `number`; `y`: `number`; \}; `B`: \{ `x`: `number`; `y`: `number`; \}; \} | Ray with start and end points. |
 | `ray.A` | \{ `x`: `number`; `y`: `number`; \} | - |
 | `ray.A.x` | `number` | - |
@@ -600,30 +725,38 @@ Whether a ray crosses this region's boundary.
 
 `boolean`
 
-### reshapePathRegion
+***
+
+### reshapePathRegion()
 
 ```ts
-reshapePathRegion: (region: RegionDocument, path: WallPath) => Promise<void>;
+function reshapePathRegion(region: RegionDocument, path: WallPath): Promise<void>;
 ```
 
-Give a path region made by createPathRegions a new path: its shapes follow the new path and its Wall documents are rebuilt along it.
+Defined in: [utilities/regionUtils.mjs:462](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L462)
+
+Give a path region made by [createPathRegions](../wiki/regionUtils#createpathregions) a new path: its shapes follow the new path and its Wall documents are rebuilt along it.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Path region to reshape. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Path region to reshape. |
 | `path` | `WallPath` | New path. |
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### spreadAroundCorners
+***
+
+### spreadAroundCorners()
 
 ```ts
-spreadAroundCorners: (region: RegionDocument, options?: object) => Promise<void>;
+function spreadAroundCorners(region: RegionDocument, options?: object): Promise<void>;
 ```
+
+Defined in: [utilities/regionUtils.mjs:213](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L213)
 
 Reshape a circular region so it spreads around wall corners. Token-attached regions are skipped.
 
@@ -631,7 +764,7 @@ Reshape a circular region so it spreads around wall corners. Token-attached regi
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `region` | `RegionDocument` | Region to reshape. |
+| `region` | [`RegionDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionDocument.html) | Region to reshape. |
 | `options?` | \{ `area?`: \{ `radius`: `number`; `x`: `number`; `y`: `number`; \}; `depth?`: `number`; \} | Additional options. |
 | `options.area?` | \{ `radius`: `number`; `x`: `number`; `y`: `number`; \} | Circle to spread from instead of the region's own shape, such as when the area moves. |
 | `options.area.radius` | `number` | - |
@@ -641,13 +774,17 @@ Reshape a circular region so it spreads around wall corners. Token-attached regi
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### subtractShapes
+***
+
+### subtractShapes()
 
 ```ts
-subtractShapes: (shapes: object[], cut: object[]) => object[] = regionShapes.subtractShapes;
+function subtractShapes(shapes: object[], cut: object[]): object[];
 ```
+
+Defined in: [lib/regionShapes.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L149)
 
 Cut one set of polygon shapes out of another.
 
@@ -662,11 +799,19 @@ Cut one set of polygon shapes out of another.
 
 `object`[]
 
-### tokensOnPath
+***
+
+### tokensOnPath()
 
 ```ts
-tokensOnPath: (scene: Scene, path: WallPath, options?: object) => Token[];
+function tokensOnPath(
+   scene: Scene, 
+   path: WallPath, 
+   options?: object
+): Token[];
 ```
+
+Defined in: [utilities/regionUtils.mjs:265](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/regionUtils.mjs#L265)
 
 Tokens on a scene whose footprint a path crosses or touches.
 
@@ -674,20 +819,24 @@ Tokens on a scene whose footprint a path crosses or touches.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene to search. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene to search. |
 | `path` | `WallPath` | Path to test. |
 | `options?` | \{ `visibleOnly?`: `boolean`; \} | Additional options. |
 | `options.visibleOnly?` | `boolean` | Only tokens the current user can see. |
 
 #### Returns
 
-`Token`[]
+[`Token`](https://foundryvtt.com/api/v14/classes/foundry.canvas.placeables.Token.html)[]
 
-### trimPath
+***
+
+### trimPath()
 
 ```ts
-trimPath: (points: object[], length: number) => object[] = regionShapes.trimPath;
+function trimPath(points: object[], length: number): object[];
 ```
+
+Defined in: [lib/regionShapes.mjs:158](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/lib/regionShapes.mjs#L158)
 
 Shorten a connected path by a length, removing it from the end.
 

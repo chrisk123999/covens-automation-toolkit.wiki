@@ -2,19 +2,19 @@
 
 # folderUtils
 
-```ts
-folderUtils: object;
-```
+Folder creation and contents.
 
-Defined in: [utilities/folderUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/folderUtils.mjs#L26)
+## Functions
 
-## Type Declaration
-
-### createFolder
+### createFolder()
 
 ```ts
-createFolder: (folderData: object) => Promise<any>;
+function createFolder(folderData: object): Promise<
+  | Folder
+| undefined>;
 ```
+
+Defined in: [utilities/folderUtils.mjs:11](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/folderUtils.mjs#L11)
 
 Create a folder through a GM, since players cannot create them.
 
@@ -26,15 +26,21 @@ Create a folder through a GM, since players cannot create them.
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Folder`](https://foundryvtt.com/api/v14/classes/foundry.documents.Folder.html)
+  \| `undefined`\>
 
 Undefined if the GM did not create it.
 
-### getActorsInFolder
+***
+
+### getActorsInFolder()
 
 ```ts
-getActorsInFolder: (folderName: string) => Promise<Actor[]>;
+function getActorsInFolder(folderName: string): Promise<Actor[]>;
 ```
+
+Defined in: [utilities/folderUtils.mjs:20](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/folderUtils.mjs#L20)
 
 World actors in a folder with this name, followed by actors in same-named folders of every Actor compendium.
 
@@ -46,4 +52,4 @@ World actors in a folder with this name, followed by actors in same-named folder
 
 #### Returns
 
-`Promise`\<`Actor`[]\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html)[]\>

@@ -2,19 +2,19 @@
 
 # effectUtils
 
-```ts
-effectUtils: object;
-```
+Active effect creation, origins and concentration.
 
-Defined in: [utilities/effectUtils.mjs:263](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/effectUtils.mjs#L263)
+## Functions
 
-## Type Declaration
-
-### applyNoReactions
+### applyNoReactions()
 
 ```ts
-applyNoReactions: (actor: Actor5e, options?: object) => Promise<any>;
+function applyNoReactions(actor: Actor5e, options?: object): Promise<
+  | ActiveEffect
+| undefined>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:260](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L260)
 
 Apply the system's No Reactions effect, which midi and CAT read as the actor being unable to take reactions.
 
@@ -22,7 +22,7 @@ Apply the system's No Reactions effect, which midi and CAT read as the actor bei
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | `Actor5e` | Actor to apply it to. |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Actor to apply it to. |
 | `options?` | \{ `duration?`: `object`; `origin?`: `string`; `specialDuration?`: `string`[]; \} | Additional options. |
 | `options.duration?` | `object` | Effect duration. |
 | `options.origin?` | `string` | Uuid of the effect's origin. |
@@ -30,13 +30,25 @@ Apply the system's No Reactions effect, which midi and CAT read as the actor bei
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
+  \| `undefined`\>
 
-### createEffects
+***
+
+### createEffects()
 
 ```ts
-createEffects: (document: Document, effectDatas: object[], options?: object) => Promise<ActiveEffect[] | undefined>;
+function createEffects(
+   document: Document, 
+   effectDatas: object[], 
+   options?: object
+): Promise<
+  | ActiveEffect[]
+| undefined>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:26](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L26)
 
 Create effects on a document, delegating to a GM when the user lacks permission.
 
@@ -44,23 +56,36 @@ Create effects on a document, delegating to a GM when the user lacks permission.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `document` | `Document` | Document the effects are created on. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Document the effects are created on. |
 | `effectDatas` | `object`[] | Effect data to create. |
 | `options?` | \{ `catData?`: `any`; `effectOptions?`: `object`; `forceGM?`: `boolean`; `macros?`: `MacroGroup`[]; \} | Additional options. |
-| `options.catData?` | `any` | Applied to every effect in the batch. See CatEffectData |
+| `options.catData?` | `any` | Applied to every effect in the batch. See `CatEffectData` |
 | `options.effectOptions?` | `object` | Passed to the creation, such as `keepId`. |
 | `options.forceGM?` | `boolean` | Create through a GM even when the user has permission. |
 | `options.macros?` | `MacroGroup`[] | Entries may carry an `effectIdentifier` to target one effect in the batch. |
 
 #### Returns
 
-`Promise`\<`ActiveEffect`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
+  \| `undefined`\>
 
-### createItemEffect
+***
+
+### createItemEffect()
 
 ```ts
-createItemEffect: (actor: Actor, item: Item, effectId: string, options?: object) => Promise<ActiveEffect[] | undefined>;
+function createItemEffect(
+   actor: Actor, 
+   item: Item, 
+   effectId: string, 
+   options?: object
+): Promise<
+  | ActiveEffect[]
+| undefined>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L61)
 
 Create one of an item's effects on an actor, storing config values on the effect so they survive the item being consumed.
 
@@ -68,8 +93,8 @@ Create one of an item's effects on an actor, storing config values on the effect
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | `Actor` | Actor the effect is created on. |
-| `item` | `Item` | Item that owns the effect. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor the effect is created on. |
+| `item` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Item that owns the effect. |
 | `effectId` | `string` | Id of the effect on the item. |
 | `options?` | \{ `changeValues?`: `object`; `config?`: `object`; \} | Additional options. |
 | `options.changeValues?` | `object` | New values for the effect's changes, keyed by change key. |
@@ -77,13 +102,19 @@ Create one of an item's effects on an actor, storing config values on the effect
 
 #### Returns
 
-`Promise`\<`ActiveEffect`[] \| `undefined`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
+  \| `undefined`\>
 
-### durationToSeconds
+***
+
+### durationToSeconds()
 
 ```ts
-durationToSeconds: (duration: EffectDurationData) => number | undefined;
+function durationToSeconds(duration?: EffectDurationData): number | undefined;
 ```
+
+Defined in: [utilities/effectUtils.mjs:239](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L239)
 
 Convert effect duration data to seconds, using the world calendar. Open-ended durations return undefined.
 
@@ -97,11 +128,15 @@ Convert effect duration data to seconds, using the world calendar. Open-ended du
 
 `number` \| `undefined`
 
-### endConcentration
+***
+
+### endConcentration()
 
 ```ts
-endConcentration: (actor: Actor, item: Item) => Promise<void>;
+function endConcentration(actor: Actor, item: Item): Promise<void>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:158](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L158)
 
 End the concentration this actor holds for an item, if any.
 
@@ -109,18 +144,24 @@ End the concentration this actor holds for an item, if any.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | `Actor` | Actor holding the concentration. |
-| `item` | `Item` | Item being concentrated on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor holding the concentration. |
+| `item` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Item being concentrated on. |
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### getActor
+***
+
+### getActor()
 
 ```ts
-getActor: (effect: ActiveEffect) => any;
+function getActor(effect: ActiveEffect): 
+  | Actor
+  | undefined;
 ```
+
+Defined in: [utilities/effectUtils.mjs:167](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L167)
 
 Get the actor this effect sits on, whether it is applied to the actor or to one of its items.
 
@@ -128,17 +169,22 @@ Get the actor this effect sits on, whether it is applied to the actor or to one 
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | Effect to read from. |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read from. |
 
 #### Returns
 
-`any`
+  \| [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html)
+  \| `undefined`
 
-### getCastData
+***
+
+### getCastData()
 
 ```ts
-getCastData: (effect: ActiveEffect) => object | undefined;
+function getCastData(effect: ActiveEffect): object | undefined;
 ```
+
+Defined in: [utilities/effectUtils.mjs:12](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L12)
 
 Get the cast data stashed on this effect by CAT or midi.
 
@@ -146,17 +192,23 @@ Get the cast data stashed on this effect by CAT or midi.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | Effect to read from. |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read from. |
 
 #### Returns
 
 `object` \| `undefined`
 
-### getConcentrationEffect
+***
+
+### getConcentrationEffect()
 
 ```ts
-getConcentrationEffect: (actor: Actor, item: Item) => any;
+function getConcentrationEffect(actor: Actor, item: Item): 
+  | ActiveEffect
+  | undefined;
 ```
+
+Defined in: [utilities/effectUtils.mjs:149](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L149)
 
 Get the concentration effect this actor holds for an item.
 
@@ -164,18 +216,23 @@ Get the concentration effect this actor holds for an item.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor` | `Actor` | Actor holding the concentration. |
-| `item` | `Item` | Item being concentrated on. |
+| `actor` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Actor holding the concentration. |
+| `item` | [`Item`](https://foundryvtt.com/api/v14/classes/foundry.documents.Item.html) | Item being concentrated on. |
 
 #### Returns
 
-`any`
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
+  \| `undefined`
 
-### getConditions
+***
+
+### getConditions()
 
 ```ts
-getConditions: (effect: ActiveEffect) => Set<string>;
+function getConditions(effect: ActiveEffect): Set<string>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:72](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L72)
 
 Collect the status condition keys this effect applies through `macro.CE`, `macro.CUB` or `StatusEffect` changes.
 
@@ -183,19 +240,23 @@ Collect the status condition keys this effect applies through `macro.CE`, `macro
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | Effect to read from. |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read from. |
 
 #### Returns
 
-`Set`\<`string`\>
+[`Set`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)\<`string`\>
 
-### getImageConfig
+***
+
+### getImageConfig()
 
 ```ts
-getImageConfig: (options?: object) => object;
+function getImageConfig(options?: object): object;
 ```
 
-Macro config entries for the portrait and token images an effect applies. See pushImageChanges.
+Defined in: [utilities/effectUtils.mjs:211](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L211)
+
+Macro config entries for the portrait and token images an effect applies. See [pushImageChanges](../wiki/effectUtils#pushimagechanges).
 
 #### Parameters
 
@@ -210,11 +271,21 @@ Macro config entries for the portrait and token images an effect applies. See pu
 
 `object`
 
-### getOrigin
+***
+
+### getOrigin()
 
 ```ts
-getOrigin: (effect: ActiveEffect) => Promise<any>;
+function getOrigin(effect: ActiveEffect): Promise<
+  | Activity
+  | Item5e
+  | Actor5e
+  | ActiveEffect
+  | RegionBehavior
+| null>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:131](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L131)
 
 Retrieve the source Actor or Item, or null if it could not be determined.
 
@@ -222,17 +293,29 @@ Retrieve the source Actor or Item, or null if it could not be determined.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | - |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
+  \| [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)
+  \| [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)
+  \| [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)
+  \| [`RegionBehavior`](https://foundryvtt.com/api/v14/classes/foundry.documents.RegionBehavior.html)
+  \| `null`\>
 
-### getOriginActivity
+***
+
+### getOriginActivity()
 
 ```ts
-getOriginActivity: (effect: ActiveEffect) => Promise<any>;
+function getOriginActivity(effect: ActiveEffect): Promise<
+  | Activity
+| undefined>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:100](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L100)
 
 Resolve the activity that created this effect, preferring the stamped uuid.
 
@@ -240,53 +323,81 @@ Resolve the activity that created this effect, preferring the stamped uuid.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | Effect to read from. |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read from. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
+  \| `undefined`\>
 
-### getOriginActivitySync
+***
+
+### getOriginActivitySync()
 
 ```ts
-getOriginActivitySync: (effect: ActiveEffect) => any;
+function getOriginActivitySync(effect: ActiveEffect): 
+  | Activity
+  | undefined;
 ```
 
-Synchronous getOriginActivity, limited to documents already in memory.
+Defined in: [utilities/effectUtils.mjs:116](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L116)
+
+Synchronous [getOriginActivity](../wiki/effectUtils#getoriginactivity), limited to documents already in memory.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | Effect to read from. |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read from. |
 
 #### Returns
 
-`any`
+  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
+  \| `undefined`
 
-### getOriginSync
+***
+
+### getOriginSync()
 
 ```ts
-getOriginSync: (effect: ActiveEffect) => any;
+function getOriginSync(effect: ActiveEffect): 
+  | Activity
+  | Item5e
+  | Actor5e
+  | null;
 ```
 
-Synchronous getOrigin, limited to documents already in memory.
+Defined in: [utilities/effectUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L139)
+
+Synchronous [getOrigin](../wiki/effectUtils#getorigin), limited to documents already in memory.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | - |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read. |
 
 #### Returns
 
-`any`
+  \| [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)
+  \| [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs)
+  \| [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs)
+  \| `null`
 
-### getSceneEffects
+***
+
+### getSceneEffects()
 
 ```ts
-getSceneEffects: (scene: Scene, identifier: string, options?: object) => ActiveEffect[];
+function getSceneEffects(
+   scene: Scene, 
+   identifier: string, 
+   options?: object
+): ActiveEffect[];
 ```
+
+Defined in: [utilities/effectUtils.mjs:180](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L180)
 
 Get every effect with this identifier on the scene's token actors, optionally limited to effects originating from a document.
 
@@ -294,20 +405,28 @@ Get every effect with this identifier on the scene's token actors, optionally li
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `scene` | `Scene` | Scene to search. |
+| `scene` | [`Scene`](https://foundryvtt.com/api/v14/classes/foundry.documents.Scene.html) | Scene to search. |
 | `identifier` | `string` | Effect identifier to match. |
-| `options?` | \{ `origin?`: `any`; \} | - |
-| `options.origin?` | `any` | Only effects whose origin is this document or one of its embedded documents. |
+| `options?` | \{ `origin?`: [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html); \} | Additional options. |
+| `options.origin?` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | Only effects whose origin is this document or one of its embedded documents. |
 
 #### Returns
 
-`ActiveEffect`[]
+[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)[]
 
-### pushImageChanges
+***
+
+### pushImageChanges()
 
 ```ts
-pushImageChanges: (effectData: object, document: Document, options?: object) => object;
+function pushImageChanges(
+   effectData: object, 
+   document: Document, 
+   options?: object
+): object;
 ```
+
+Defined in: [utilities/effectUtils.mjs:226](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L226)
 
 Add the document's configured portrait and token images to effect data as override changes.
 
@@ -316,7 +435,7 @@ Add the document's configured portrait and token images to effect data as overri
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `effectData` | `object` | Effect data to write into, which is mutated. |
-| `document` | `Document` | The document carrying getImageConfig values. |
+| `document` | [`Document`](https://foundryvtt.com/api/v14/classes/foundry.abstract.Document.html) | The document carrying [getImageConfig](../wiki/effectUtils#getimageconfig) values. |
 | `options?` | \{ `identifier?`: `string`; \} | Additional options. |
 | `options.identifier?` | `string` | The image set to use. |
 
@@ -326,11 +445,15 @@ Add the document's configured portrait and token images to effect data as overri
 
 The same effect data.
 
-### resetDuration
+***
+
+### resetDuration()
 
 ```ts
-resetDuration: (effect: ActiveEffect) => Promise<ActiveEffect>;
+function resetDuration(effect: ActiveEffect): Promise<ActiveEffect>;
 ```
+
+Defined in: [utilities/effectUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/effectUtils.mjs#L188)
 
 Set the effect start time to the current world time or combat turn.
 
@@ -338,8 +461,8 @@ Set the effect start time to the current world time or combat turn.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `effect` | `ActiveEffect` | Effect to read from. |
+| `effect` | [`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html) | Effect to read from. |
 
 #### Returns
 
-`Promise`\<`ActiveEffect`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ActiveEffect`](https://foundryvtt.com/api/v14/classes/foundry.documents.ActiveEffect.html)\>

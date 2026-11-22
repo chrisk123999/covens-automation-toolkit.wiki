@@ -2,19 +2,17 @@
 
 # uiUtils
 
-```ts
-uiUtils: object;
-```
+Window placement and UI helpers.
 
-Defined in: [utilities/uiUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/uiUtils.mjs#L227)
+## Functions
 
-## Type Declaration
-
-### applyStoredWindowPosition
+### applyStoredWindowPosition()
 
 ```ts
-applyStoredWindowPosition: (options: object) => void;
+function applyStoredWindowPosition(options: object): void;
 ```
+
+Defined in: [utilities/uiUtils.mjs:54](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L54)
 
 Restore a remembered position onto a window's initial options, leaving auto-sized axes auto.
 
@@ -28,11 +26,15 @@ Restore a remembered position onto a window's initial options, leaving auto-size
 
 `void`
 
-### bringToFront
+***
+
+### bringToFront()
 
 ```ts
-bringToFront: (app: ApplicationV2) => void;
+function bringToFront(app: ApplicationV2): void;
 ```
+
+Defined in: [utilities/uiUtils.mjs:161](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L161)
 
 Raise an application above the other windows and mark it active.
 
@@ -40,17 +42,21 @@ Raise an application above the other windows and mark it active.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `app` | `ApplicationV2` | Application to raise. Ignored if it is not rendered. |
+| `app` | [`ApplicationV2`](https://foundryvtt.com/api/v14/classes/foundry.applications.api.ApplicationV2.html) | Application to raise. Ignored if it is not rendered. |
 
 #### Returns
 
 `void`
 
-### centerWindow
+***
+
+### centerWindow()
 
 ```ts
-centerWindow: (app: ApplicationV2, options?: object) => void;
+function centerWindow(app: ApplicationV2, options?: object): void;
 ```
+
+Defined in: [utilities/uiUtils.mjs:174](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L174)
 
 Center an application in the viewport.
 
@@ -58,7 +64,7 @@ Center an application in the viewport.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `app` | `ApplicationV2` | Application to center. Ignored if it is not rendered. |
+| `app` | [`ApplicationV2`](https://foundryvtt.com/api/v14/classes/foundry.applications.api.ApplicationV2.html) | Application to center. Ignored if it is not rendered. |
 | `options?` | \{ `height?`: `number`; `width?`: `number`; \} | Additional options. |
 | `options.height?` | `number` | Fallback height, used before the element has been laid out. |
 | `options.width?` | `number` | Fallback width, used before the element has been laid out. |
@@ -67,11 +73,15 @@ Center an application in the viewport.
 
 `void`
 
-### detachContext
+***
+
+### detachContext()
 
 ```ts
-detachContext: (app: ApplicationV2, options?: object) => object;
+function detachContext(app: ApplicationV2, options?: object): object;
 ```
+
+Defined in: [utilities/uiUtils.mjs:150](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L150)
 
 Header context for the detach button, so its label and glyph match the window's state.
 
@@ -79,7 +89,7 @@ Header context for the detach button, so its label and glyph match the window's 
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `app` | `ApplicationV2` | Application to act on. |
+| `app` | [`ApplicationV2`](https://foundryvtt.com/api/v14/classes/foundry.applications.api.ApplicationV2.html) | Application to act on. |
 | `options?` | `object` | Render options. |
 
 #### Returns
@@ -98,11 +108,19 @@ detachIcon: string;
 detachLabel: string;
 ```
 
-### enableWindowDrag
+***
+
+### enableWindowDrag()
 
 ```ts
-enableWindowDrag: (app: ApplicationV2, handleSelector?: string, options?: object) => void;
+function enableWindowDrag(
+   app: ApplicationV2, 
+   handleSelector?: string, 
+   options?: object
+): void;
 ```
+
+Defined in: [utilities/uiUtils.mjs:86](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L86)
 
 Let an application be dragged by an element that is not its header, bound to the app element so re-renders do not re-wire it.
 
@@ -110,7 +128,7 @@ Let an application be dragged by an element that is not its header, bound to the
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `app` | `ApplicationV2` | `undefined` | Application to make draggable. |
+| `app` | [`ApplicationV2`](https://foundryvtt.com/api/v14/classes/foundry.applications.api.ApplicationV2.html) | `undefined` | Application to make draggable. |
 | `handleSelector?` | `string` | `':scope > header'` | CSS selector for the drag handle within the app. |
 | `options?` | \{ `ignore?`: `string`; `resizable?`: `boolean`; \} | `{}` | Additional options. |
 | `options.ignore?` | `string` | `'button, a, input, select, textarea, [data-action], cat-multi-combobox, multi-select, .resize-handle'` | CSS selector for descendants that should not start a drag. |
@@ -120,11 +138,15 @@ Let an application be dragged by an element that is not its header, bound to the
 
 `void`
 
-### enrichHTML
+***
+
+### enrichHTML()
 
 ```ts
-enrichHTML: (html: string, rollData?: object) => Promise<string>;
+function enrichHTML(html: string, rollData?: object): Promise<string>;
 ```
+
+Defined in: [utilities/uiUtils.mjs:188](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L188)
 
 Resolve the enrichers in a block of html so it can be displayed.
 
@@ -137,15 +159,19 @@ Resolve the enrichers in a block of html so it can be displayed.
 
 #### Returns
 
-`Promise`\<`string`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`\>
 
 Enriched html content.
 
-### fadeOut
+***
+
+### fadeOut()
 
 ```ts
-fadeOut: (element: HTMLElement, timeout?: number) => Promise<void>;
+function fadeOut(element: HTMLElement, timeout?: number): Promise<void>;
 ```
+
+Defined in: [utilities/uiUtils.mjs:22](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L22)
 
 Play an element's closing transition and resolve once it finishes.
 
@@ -158,13 +184,17 @@ Play an element's closing transition and resolve once it finishes.
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-### fallbackIcon
+***
+
+### fallbackIcon()
 
 ```ts
-fallbackIcon: (value: string) => string | null;
+function fallbackIcon(value: string): string | null;
 ```
+
+Defined in: [utilities/uiUtils.mjs:10](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L10)
 
 The sidebar icon for whatever document type a uuid points at, for use when a document has no image.
 
@@ -180,11 +210,19 @@ The sidebar icon for whatever document type a uuid points at, for use when a doc
 
 Null when the uuid is missing or its type has no icon.
 
-### followAnchor
+***
+
+### followAnchor()
 
 ```ts
-followAnchor: (anchor: HTMLElement, popover: HTMLElement, onDetached: Function) => Function;
+function followAnchor(
+   anchor: HTMLElement, 
+   popover: HTMLElement, 
+   onDetached: Function
+): Function;
 ```
+
+Defined in: [utilities/uiUtils.mjs:206](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L206)
 
 Keep a popover under its anchor every frame until stopped.
 
@@ -194,19 +232,23 @@ Keep a popover under its anchor every frame until stopped.
 | ------ | ------ | ------ |
 | `anchor` | `HTMLElement` | Element to sit under. |
 | `popover` | `HTMLElement` | Element to position. |
-| `onDetached` | `Function` | Called when the anchor leaves the document. |
+| `onDetached` | [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) | Called when the anchor leaves the document. |
 
 #### Returns
 
-`Function`
+[`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function)
 
 Stops following.
 
-### isDetached
+***
+
+### isDetached()
 
 ```ts
-isDetached: (app: ApplicationV2, options?: object) => boolean;
+function isDetached(app: ApplicationV2, options?: object): boolean;
 ```
+
+Defined in: [utilities/uiUtils.mjs:139](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L139)
 
 Whether a window is detached, reading the pending state from the render options first.
 
@@ -214,70 +256,40 @@ Whether a window is detached, reading the pending state from the render options 
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `app` | `ApplicationV2` | Application to act on. |
+| `app` | [`ApplicationV2`](https://foundryvtt.com/api/v14/classes/foundry.applications.api.ApplicationV2.html) | Application to act on. |
 | `options?` | `object` | Render options. |
 
 #### Returns
 
 `boolean`
 
-### minimizeWindows
+***
+
+### minimizeWindows()
 
 ```ts
-minimizeWindows: () => Promise<Function>;
+function minimizeWindows(): Promise<Function>;
 ```
+
+Defined in: [utilities/uiUtils.mjs:227](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L227)
 
 Minimize every open window.
 
 #### Returns
 
-`Promise`\<`Function`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function)\>
 
 Restores them.
 
-### onToggleDetach
+***
+
+### showDC()
 
 ```ts
-onToggleDetach: (this: ApplicationV2) => Promise<any>;
+function showDC(actor?: Actor): boolean;
 ```
 
-The `toggleDetach` action handler every CAT window registers.
-
-#### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `this` | `ApplicationV2` | - |
-
-#### Returns
-
-`Promise`\<`any`\>
-
-### rememberWindowPosition
-
-```ts
-rememberWindowPosition: any;
-```
-
-Remember where a window was left, debounced so a drag writes once.
-
-#### Param
-
-**app**
-
-Application to act on.
-
-#### Param
-
-**position**
-
-Current application position.
-
-### showDC
-
-```ts
-showDC: (actor?: any) => boolean;
-```
+Defined in: [utilities/uiUtils.mjs:196](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L196)
 
 Evaluate dnd5e's challenge visibility setting.
 
@@ -285,17 +297,21 @@ Evaluate dnd5e's challenge visibility setting.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `actor?` | `any` | The actor imposing the roll. |
+| `actor?` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | The actor imposing the roll. |
 
 #### Returns
 
 `boolean`
 
-### storedWindowPosition
+***
+
+### storedWindowPosition()
 
 ```ts
-storedWindowPosition: (options: object) => object | undefined;
+function storedWindowPosition(options: object): object | undefined;
 ```
+
+Defined in: [utilities/uiUtils.mjs:37](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L37)
 
 Restore a window's remembered position.
 
@@ -311,11 +327,15 @@ Restore a window's remembered position.
 
 Stored {left, top, width, height}, if any.
 
-### toggleDetached
+***
+
+### toggleDetached()
 
 ```ts
-toggleDetached: (app: ApplicationV2) => Promise<any>;
+function toggleDetached(app: ApplicationV2): Promise<any>;
 ```
+
+Defined in: [utilities/uiUtils.mjs:111](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/uiUtils.mjs#L111)
 
 Detach an application into its own popout, or re-attach it when it is already detached.
 
@@ -323,8 +343,8 @@ Detach an application into its own popout, or re-attach it when it is already de
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `app` | `ApplicationV2` | Application to act on. |
+| `app` | [`ApplicationV2`](https://foundryvtt.com/api/v14/classes/foundry.applications.api.ApplicationV2.html) | Application to act on. |
 
 #### Returns
 
-`Promise`\<`any`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\>

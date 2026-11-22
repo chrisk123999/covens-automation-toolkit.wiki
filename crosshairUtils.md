@@ -2,19 +2,17 @@
 
 # crosshairUtils
 
-```ts
-crosshairUtils: object;
-```
+Crosshair aiming and path drawing.
 
-Defined in: [utilities/crosshairUtils.mjs:198](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/crosshairUtils.mjs#L198)
+## Functions
 
-## Type Declaration
-
-### aimCrosshair
+### aimCrosshair()
 
 ```ts
-aimCrosshair: (options?: object) => Promise<object>;
+function aimCrosshair(options?: object): Promise<object>;
 ```
+
+Defined in: [utilities/crosshairUtils.mjs:98](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/crosshairUtils.mjs#L98)
 
 Show a crosshair, optionally bounded to a range from a token.
 
@@ -22,32 +20,36 @@ Show a crosshair, optionally bounded to a range from a token.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `options?` | \{ `centerpoint?`: `object`; `checkOverlap?`: `boolean`; `crosshairsConfig?`: `object`; `customCallbacks?`: `object`; `drawBoundries?`: `boolean`; `fudgeDistance?`: `number`; `getElevation?`: `Function`; `ignoreWalls?`: `boolean`; `maxRange?`: `number`; `ringElevation?`: `number`; `token?`: `any`; `trackDistance?`: `boolean`; `validityFunctions?`: `Function`[]; \} | Additional options. |
+| `options?` | \{ `centerpoint?`: `object`; `checkOverlap?`: `boolean`; `crosshairsConfig?`: `object`; `customCallbacks?`: `object`; `drawBoundries?`: `boolean`; `fudgeDistance?`: `number`; `getElevation?`: [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function); `ignoreWalls?`: `boolean`; `maxRange?`: `number`; `ringElevation?`: `number`; `token?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); `trackDistance?`: `boolean`; `validityFunctions?`: [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function)[]; \} | Additional options. |
 | `options.centerpoint?` | `object` | Measure from here instead of the token's center, skipping width compensation. |
 | `options.checkOverlap?` | `boolean` | Reject a placement overlapping another token. |
-| `options.crosshairsConfig?` | `object` | Passed to Crosshairs.showCrosshairs, with `size` in feet. |
+| `options.crosshairsConfig?` | `object` | Passed to `Crosshairs.showCrosshairs`, with `size` in feet. |
 | `options.customCallbacks?` | `object` | Merged over the internal crosshair callbacks. |
 | `options.drawBoundries?` | `boolean` | Draw the range boundary. |
 | `options.fudgeDistance?` | `number` | Extra slack in feet, on top of the token's own width compensation. |
-| `options.getElevation?` | `Function` | Returns the destination elevation for the crosshair. |
+| `options.getElevation?` | [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function) | Returns the destination elevation for the crosshair. |
 | `options.ignoreWalls?` | `boolean` | Allow destinations that walls block from the token. |
 | `options.maxRange?` | `number` | Feet. Without one, the crosshair is unbounded and placed freely. |
 | `options.ringElevation?` | `number` | Elevation the range boundary is drawn at. |
-| `options.token?` | `any` | Origin of the range check, and the default icon. |
+| `options.token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Origin of the range check, and the default icon. |
 | `options.trackDistance?` | `boolean` | Show the live distance from the origin. |
-| `options.validityFunctions?` | `Function`[] | Receive the crosshair and `{x, y, elevation}`; a falsy return blocks the click. |
+| `options.validityFunctions?` | [`Function`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function)[] | Receive the crosshair and `{x, y, elevation}`; a falsy return blocks the click. |
 
 #### Returns
 
-`Promise`\<`object`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object`\>
 
 The crosshair result with `elevation`, from `getElevation` when given.
 
-### drawPath
+***
+
+### drawPath()
 
 ```ts
-drawPath: (config: object) => Promise<object | null>;
+function drawPath(config?: object): Promise<object | null>;
 ```
+
+Defined in: [utilities/crosshairUtils.mjs:184](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/crosshairUtils.mjs#L184)
 
 Draw a path, or place a ring, on the canvas and pick its active side. Open windows are minimized while drawing.
 Left-click adds a point, Shift skips grid snapping, right-click removes the last point (or cancels), clicking the first point closes the shape, double-click or Enter finishes an open path, Esc cancels. Rings follow the cursor and the mouse wheel changes their diameter.
@@ -56,21 +58,29 @@ Left-click adds a point, Shift skips grid snapping, right-click removes the last
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `config?` | \{ `maxRange?`: `number`; `token?`: `any`; \} | See PathCrosshairs.show. |
+| `config?` | \{ `maxRange?`: `number`; `token?`: [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html); \} | See `PathCrosshairs.show`. |
 | `config.maxRange?` | `number` | Feet every point must stay within, measured from the token. A border shows the range. |
-| `config.token?` | `any` | Origin of the range check. |
+| `config.token?` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Origin of the range check. |
 
 #### Returns
 
-`Promise`\<`object` \| `null`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| `null`\>
 
 Points, closed state, side and ring data, or null when cancelled.
 
-### horizontalReach
+***
+
+### horizontalReach()
 
 ```ts
-horizontalReach: (origin: object, range: number, elevation: number) => number;
+function horizontalReach(
+   origin: object, 
+   range: number, 
+   elevation: number
+): number;
 ```
+
+Defined in: [utilities/crosshairUtils.mjs:43](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/crosshairUtils.mjs#L43)
 
 Horizontal reach left at an elevation.
 

@@ -2,19 +2,17 @@
 
 # genericUtils
 
-```ts
-genericUtils: object;
-```
+General helpers over foundry.utils.
 
-Defined in: [utilities/genericUtils.mjs:118](https://github.com/chrisk123999/covens-automation-toolkit/blob/b96e82c169680c47c571cf795576d64f3754b08e/scripts/utilities/genericUtils.mjs#L118)
+## Functions
 
-## Type Declaration
-
-### dateStamp
+### dateStamp()
 
 ```ts
-dateStamp: () => string;
+function dateStamp(): string;
 ```
+
+Defined in: [utilities/genericUtils.mjs:119](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L119)
 
 Today's local date as YYYYMMDD, for export filenames.
 
@@ -22,11 +20,15 @@ Today's local date as YYYYMMDD, for export filenames.
 
 `string`
 
-### decimalToFraction
+***
+
+### decimalToFraction()
 
 ```ts
-decimalToFraction: (decimal: string | number) => string | number;
+function decimalToFraction(decimal: string | number): string | number;
 ```
+
+Defined in: [utilities/genericUtils.mjs:86](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L86)
 
 Render a decimal below one as a unit fraction, for challenge ratings.
 
@@ -40,11 +42,15 @@ Render a decimal below one as a unit fraction, for challenge ratings.
 
 `string` \| `number`
 
-### deepClone
+***
+
+### deepClone()
 
 ```ts
-deepClone: (object: object) => object;
+function deepClone(object: object): object;
 ```
+
+Defined in: [utilities/genericUtils.mjs:41](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L41)
 
 Foundry's deepClone, wrapped so macros need not reach into foundry.utils.
 
@@ -62,11 +68,15 @@ Foundry's deepClone, wrapped so macros need not reach into foundry.utils.
 
 foundry.utils.deepClone
 
-### duplicate
+***
+
+### duplicate()
 
 ```ts
-duplicate: (object: object) => object;
+function duplicate(object: object): object;
 ```
+
+Defined in: [utilities/genericUtils.mjs:32](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L32)
 
 Foundry's duplicate, wrapped so macros need not reach into foundry.utils.
 
@@ -84,11 +94,15 @@ Foundry's duplicate, wrapped so macros need not reach into foundry.utils.
 
 foundry.utils.duplicate
 
-### expandObject
+***
+
+### expandObject()
 
 ```ts
-expandObject: (obj: object) => object;
+function expandObject(obj: object): object;
 ```
+
+Defined in: [utilities/genericUtils.mjs:70](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L70)
 
 Foundry's expandObject, wrapped so macros need not reach into foundry.utils.
 
@@ -106,11 +120,15 @@ Foundry's expandObject, wrapped so macros need not reach into foundry.utils.
 
 foundry.utils.expandObject
 
-### getProperty
+***
+
+### getProperty()
 
 ```ts
-getProperty: (object: object, key: string) => any;
+function getProperty(object: object, key: string): any;
 ```
+
+Defined in: [utilities/genericUtils.mjs:23](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L23)
 
 Foundry's getProperty, wrapped so macros need not reach into foundry.utils.
 
@@ -129,11 +147,15 @@ Foundry's getProperty, wrapped so macros need not reach into foundry.utils.
 
 foundry.utils.getProperty
 
-### isEmpty
+***
+
+### isEmpty()
 
 ```ts
-isEmpty: (value: any) => boolean;
+function isEmpty(value: any): boolean;
 ```
+
+Defined in: [utilities/genericUtils.mjs:61](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L61)
 
 Foundry's isEmpty, wrapped so macros need not reach into foundry.utils.
 
@@ -151,11 +173,15 @@ Foundry's isEmpty, wrapped so macros need not reach into foundry.utils.
 
 foundry.utils.isEmpty
 
-### isNewerVersion
+***
+
+### isNewerVersion()
 
 ```ts
-isNewerVersion: (v1: string, v0: string) => boolean;
+function isNewerVersion(v1: string, v0: string): boolean;
 ```
+
+Defined in: [utilities/genericUtils.mjs:112](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L112)
 
 Foundry's isNewerVersion, wrapped so macros need not reach into foundry.utils.
 
@@ -176,11 +202,19 @@ Whether v1 is newer than v0.
 
 foundry.utils.isNewerVersion
 
-### mergeObject
+***
+
+### mergeObject()
 
 ```ts
-mergeObject: (original: object, other: object, options?: object) => object;
+function mergeObject(
+   original: object, 
+   other: object, 
+   options?: object
+): object;
 ```
+
+Defined in: [utilities/genericUtils.mjs:52](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L52)
 
 Foundry's mergeObject, wrapped so macros need not reach into foundry.utils.
 
@@ -200,11 +234,15 @@ Foundry's mergeObject, wrapped so macros need not reach into foundry.utils.
 
 foundry.utils.mergeObject
 
-### notify
+***
+
+### notify()
 
 ```ts
-notify: (message: string, options?: object) => object | undefined;
+function notify(message: string, options?: object): object | undefined;
 ```
+
+Defined in: [utilities/genericUtils.mjs:102](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L102)
 
 Show a UI notification, localizing the message by default.
 
@@ -226,11 +264,19 @@ Show a UI notification, localizing the message by default.
 
 The notification, when tracking progress.
 
-### setProperty
+***
+
+### setProperty()
 
 ```ts
-setProperty: (object: object, key: string, value: any) => boolean;
+function setProperty(
+   object: object, 
+   key: string, 
+   value: any
+): boolean;
 ```
+
+Defined in: [utilities/genericUtils.mjs:13](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L13)
 
 Foundry's setProperty, wrapped so macros need not reach into foundry.utils.
 
@@ -252,11 +298,15 @@ Whether the value changed.
 
 foundry.utils.setProperty
 
-### sleep
+***
+
+### sleep()
 
 ```ts
-sleep: (ms: number) => Promise<void>;
+function sleep(ms: number): Promise<void>;
 ```
+
+Defined in: [utilities/genericUtils.mjs:78](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b4a0f2a3ec5edcb442abb0fbb1136a6a6bb6d32/scripts/utilities/genericUtils.mjs#L78)
 
 Resolve after a delay.
 
@@ -268,4 +318,4 @@ Resolve after a delay.
 
 #### Returns
 
-`Promise`\<`void`\>
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
