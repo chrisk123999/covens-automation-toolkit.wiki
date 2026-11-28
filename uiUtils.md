@@ -6,7 +6,7 @@ Window placement, dragging and detaching for CAT's application windows, plus htm
 
 ## Functions
 
-### [applyStoredWindowPosition()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L70)
+### [applyStoredWindowPosition()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L70)
 
 ```ts
 function applyStoredWindowPosition(options: object): void;
@@ -35,7 +35,7 @@ _initializeApplicationOptions(options) {
 
 ***
 
-### [bringToFront()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L194)
+### [bringToFront()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L194)
 
 ```ts
 function bringToFront(app: ApplicationV2): void;
@@ -59,7 +59,7 @@ uiUtils.bringToFront(actor.sheet);
 
 ***
 
-### [centerWindow()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L209)
+### [centerWindow()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L209)
 
 ```ts
 function centerWindow(app: ApplicationV2, options?: object): void;
@@ -86,7 +86,7 @@ uiUtils.centerWindow(app, {width: 400, height: 300});
 
 ***
 
-### [detachContext()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L181)
+### [detachContext()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L181)
 
 ```ts
 function detachContext(app: ApplicationV2, options?: object): object;
@@ -123,7 +123,7 @@ Object.assign(context, uiUtils.detachContext(this, options));
 
 ***
 
-### [enableWindowDrag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L109)
+### [enableWindowDrag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L109)
 
 ```ts
 function enableWindowDrag(
@@ -158,7 +158,7 @@ _onRender(context, options) {
 
 ***
 
-### [enrichHTML()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L225)
+### [enrichHTML()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L225)
 
 ```ts
 function enrichHTML(html: string, rollData?: object): Promise<string>;
@@ -183,7 +183,7 @@ const description = await uiUtils.enrichHTML(item.system.description.value, item
 
 ***
 
-### [fadeOut()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L27)
+### [fadeOut()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L27)
 
 ```ts
 function fadeOut(element: HTMLElement, timeout?: number): Promise<void>;
@@ -208,7 +208,7 @@ await uiUtils.fadeOut(this.element);
 
 ***
 
-### [fallbackIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L13)
+### [fallbackIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L13)
 
 ```ts
 function fallbackIcon(value: string): string | null;
@@ -233,7 +233,7 @@ uiUtils.fallbackIcon(item.uuid); // CONFIG.Actor.sidebarIcon for an actor's item
 
 ***
 
-### [followAnchor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L249)
+### [followAnchor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L249)
 
 ```ts
 function followAnchor(
@@ -264,7 +264,7 @@ const stopFollow = uiUtils.followAnchor(input, list, () => list.remove());
 
 ***
 
-### [isDetached()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L168)
+### [isDetached()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L168)
 
 ```ts
 function isDetached(app: ApplicationV2, options?: object): boolean;
@@ -290,7 +290,7 @@ const detached = uiUtils.isDetached(this, options);
 
 ***
 
-### [minimizeWindows()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L274)
+### [minimizeWindows()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L274)
 
 ```ts
 function minimizeWindows(): Promise<Function>;
@@ -310,7 +310,7 @@ await restoreWindows();
 
 ***
 
-### [showDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L236)
+### [showDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L236)
 
 ```ts
 function showDC(actor?: Actor): boolean;
@@ -335,7 +335,7 @@ const label = uiUtils.showDC(token.actor) ? 'DC ' + dc : '';
 
 ***
 
-### [storedWindowPosition()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L46)
+### [storedWindowPosition()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L46)
 
 ```ts
 function storedWindowPosition(options: object): 
@@ -376,7 +376,7 @@ if (uiUtils.storedWindowPosition(this.options)) return;
 
 ***
 
-### [toggleDetached()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/uiUtils.mjs#L137)
+### [toggleDetached()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/uiUtils.mjs#L137)
 
 ```ts
 function toggleDetached(app: ApplicationV2): Promise<any>;

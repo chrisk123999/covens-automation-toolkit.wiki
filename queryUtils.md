@@ -6,7 +6,7 @@ GM and owner lookups, and queries that run CAT code on another user's client.
 
 ## Functions
 
-### [dialogUserIds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L85)
+### [dialogUserIds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L85)
 
 ```ts
 function dialogUserIds(userId: string): string[];
@@ -31,7 +31,7 @@ const userIds = queryUtils.dialogUserIds(queryUtils.firstOwner(actor, true));
 
 ***
 
-### [firstOwner()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L67)
+### [firstOwner()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L67)
 
 ```ts
 function firstOwner(document: Document, useId?: boolean): 
@@ -63,7 +63,7 @@ const confirmed = await dialogUtils.confirm(item.name, 'Use your reaction?', {us
 
 ***
 
-### [gmID()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L13)
+### [gmID()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L13)
 
 ```ts
 function gmID(): string | undefined;
@@ -82,7 +82,7 @@ const gmId = queryUtils.gmID();
 
 ***
 
-### [gmUser()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L37)
+### [gmUser()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L37)
 
 ```ts
 function gmUser(): 
@@ -102,7 +102,7 @@ await queryUtils.query('createFolder', queryUtils.gmUser(), {folderData});
 
 ***
 
-### [hasPermission()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L49)
+### [hasPermission()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L49)
 
 ```ts
 function hasPermission(document: Document, userId: string): boolean;
@@ -128,7 +128,7 @@ if (!queryUtils.hasPermission(item, game.user.id)) return;
 
 ***
 
-### [isTheGM()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L28)
+### [isTheGM()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L28)
 
 ```ts
 function isTheGM(): boolean;
@@ -146,7 +146,7 @@ if (!queryUtils.isTheGM()) return;
 
 ***
 
-### [query()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/queryUtils.mjs#L107)
+### [query()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/queryUtils.mjs#L107)
 
 ```ts
 function query(

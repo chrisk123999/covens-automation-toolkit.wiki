@@ -7,7 +7,7 @@ Animated Spell Effects: Cartoon, AA and BLFX.
 
 ## Functions
 
-### [aseCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L172)
+### [aseCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L172)
 
 ```ts
 function aseCheck(): boolean;
@@ -25,7 +25,7 @@ if (!animationUtils.aseCheck()) return;
 
 ***
 
-### [buildColorOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L110)
+### [buildColorOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L110)
 
 ```ts
 function buildColorOptions(colorMap: Record<string, string>, options?: object): Record<string, object>;
@@ -58,7 +58,33 @@ const options = animationUtils.buildColorOptions({orange: 'Orange', blue: 'Blue'
 
 ***
 
-### [colorMatrix()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L186)
+### [clearUnavailableSounds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L295)
+
+```ts
+function clearUnavailableSounds(config: object): object;
+```
+
+Empty the `sound` and `impactSound` values of a resolved animation config that fail [soundAvailable](../wiki/animationUtils#soundavailable). An
+animation that plays these sounds itself then skips them instead of making Sequencer log a missing file.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `config` | `object` | Resolved animation config values. |
+
+**Returns:** `object`. The same config object.
+
+#### Example
+
+```ts
+animationUtils.clearUnavailableSounds({sound: 'psfx.not.installed', impactSound: 'psfx.impacts.slashing.v1', color: 'red'});
+// {sound: '', impactSound: 'psfx.impacts.slashing.v1', color: 'red'}
+```
+
+***
+
+### [colorMatrix()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L186)
 
 ```ts
 function colorMatrix(animation: string, color: string): object;
@@ -103,7 +129,7 @@ new Sequence().effect().file('jb2a.impact.010.orange').atLocation(token).filter(
 
 ***
 
-### [deferredToAABLFX()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L235)
+### [deferredToAABLFX()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L235)
 
 ```ts
 function deferredToAABLFX(item?: Item5e): boolean;
@@ -128,7 +154,7 @@ if (animationUtils.deferredToAABLFX(workflow.item)) return;
 
 ***
 
-### [getAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L31)
+### [getAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L31)
 
 ```ts
 function getAnimation(reference: object, options?: object): object | undefined;
@@ -159,7 +185,7 @@ if (animation?.macros?.play) await animation.macros.play(token.document, target)
 
 ***
 
-### [getCredits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L128)
+### [getCredits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L128)
 
 ```ts
 function getCredits(author?: string): object;
@@ -201,7 +227,7 @@ animationUtils.getCredits('eskie').name; // 'Eskie'
 
 ***
 
-### [getModuleAnimationNotices()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L247)
+### [getModuleAnimationNotices()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L247)
 
 ```ts
 function getModuleAnimationNotices(item: Item5e): string[];
@@ -226,7 +252,7 @@ const notices = animationUtils.getModuleAnimationNotices(item);
 
 ***
 
-### [hasAutomatedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L203)
+### [hasAutomatedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L203)
 
 ```ts
 function hasAutomatedAnimation(item: Item5e): boolean;
@@ -251,7 +277,7 @@ if (animationUtils.hasAutomatedAnimation(item)) return;
 
 ***
 
-### [hasBossLootAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L224)
+### [hasBossLootAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L224)
 
 ```ts
 function hasBossLootAnimation(item: Item5e): boolean;
@@ -275,7 +301,7 @@ if (animationUtils.hasBossLootAnimation(item)) return;
 
 ***
 
-### [jb2aCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L159)
+### [jb2aCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L159)
 
 ```ts
 function jb2aCheck(): false | "patreon" | "free";
@@ -293,7 +319,7 @@ const path = animationUtils.jb2aCheck() === 'patreon' ? 'jb2a.fireball.explosion
 
 ***
 
-### [meetsRequirement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L50)
+### [meetsRequirement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L50)
 
 ```ts
 function meetsRequirement(requirement: string): boolean;
@@ -318,7 +344,39 @@ animationUtils.meetsRequirement('JB2A_DnD5e'); // true with free or Patreon JB2A
 
 ***
 
-### [preloadAnimations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L63)
+### [playSound()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L282)
+
+```ts
+function playSound(file: string, options?: object): 
+  | Promise<any>
+  | undefined;
+```
+
+Play an audio file or Sequencer database path for every connected client. Players with Enable Sound FX turned off
+hear nothing.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | `string` | Audio file path or Sequencer database path. |
+| `options?` | \{ `delay?`: `number`; `volume?`: `number`; \} | Additional options. |
+| `options.delay?` | `number` | Milliseconds before the sound starts. Defaults to 0. |
+| `options.volume?` | `number` | Volume from 0 to 1. Defaults to 0.8. |
+
+**Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`any`\> \| `undefined`. The `Sequence#play` promise, or undefined when nothing plays.
+
+#### Example
+
+```ts
+// A swing, then the hit 400ms later
+animationUtils.playSound('psfx.weapon-attacks.sword.v1');
+animationUtils.playSound('psfx.impacts.slashing.v1', {delay: 400});
+```
+
+***
+
+### [preloadAnimations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L63)
 
 ```ts
 function preloadAnimations(animations: string[], options?: object): Promise<boolean | undefined>;
@@ -345,7 +403,7 @@ await animationUtils.preloadAnimations(['jb2a.fireball.explosion.orange']);
 
 ***
 
-### [sequencerCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L142)
+### [sequencerCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L142)
 
 ```ts
 function sequencerCheck(): boolean;
@@ -364,7 +422,7 @@ if (!animationUtils.sequencerCheck()) return;
 
 ***
 
-### [simpleAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/animationUtils.mjs#L79)
+### [simpleAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L79)
 
 ```ts
 function simpleAttack(
@@ -395,4 +453,31 @@ fails. The sequence is not awaited.
 
 ```ts
 animationUtils.simpleAttack(workflow.token.document, target.document, 'jb2a.arrow.physical.white', {missed: !workflow.hitTargets.has(target)});
+```
+
+***
+
+### [soundAvailable()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L265)
+
+```ts
+function soundAvailable(file: string): boolean;
+```
+
+Check whether a sound can play on this client. Returns false for an empty value, when [sequencerCheck](../wiki/animationUtils#sequencercheck) fails,
+and for a Sequencer database path that no active module registers, such as a PSFX path without PSFX or a PSFX
+Patreon path with only free PSFX.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | `string` | Audio file path or Sequencer database path. |
+
+**Returns:** `boolean`. True when the sound can play.
+
+#### Example
+
+```ts
+animationUtils.soundAvailable('psfx.impacts.slashing.v1'); // true while PSFX is active
+animationUtils.soundAvailable('sounds/dice.wav'); // true
 ```

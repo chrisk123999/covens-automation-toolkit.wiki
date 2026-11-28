@@ -7,7 +7,7 @@ lookups default to the compendiums enabled in CAT's settings.
 
 ## Functions
 
-### [getDocumentByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L71)
+### [getDocumentByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L71)
 
 ```ts
 function getDocumentByIdentifier(
@@ -47,7 +47,7 @@ const itemData = await compendiumUtils.getDocumentByIdentifier('dnd5e.spells', '
 
 ***
 
-### [getDocumentByName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L120)
+### [getDocumentByName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L120)
 
 ```ts
 function getDocumentByName(
@@ -80,7 +80,7 @@ const goblin = await compendiumUtils.getDocumentByName('dnd5e.monsters', 'Goblin
 
 ***
 
-### [getDocumentsBySlug()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L137)
+### [getDocumentsBySlug()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L137)
 
 ```ts
 function getDocumentsBySlug(packId: string, slugs: string[]): Promise<Document[]>;
@@ -106,7 +106,7 @@ const familiars = await compendiumUtils.getDocumentsBySlug('dnd5e.monsters', ['b
 
 ***
 
-### [getDocumentUuidByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L347)
+### [getDocumentUuidByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L347)
 
 ```ts
 function getDocumentUuidByIdentifier(packId: string, identifier: string): Promise<string | undefined>;
@@ -132,7 +132,7 @@ const uuid = await compendiumUtils.getDocumentUuidByIdentifier('dnd5e.spells', '
 
 ***
 
-### [getEnabledCompendiumIds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L162)
+### [getEnabledCompendiumIds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L162)
 
 ```ts
 function getEnabledCompendiumIds(settingKey: string): string[];
@@ -156,7 +156,7 @@ const packIds = compendiumUtils.getEnabledCompendiumIds('spellCompendiums');
 
 ***
 
-### [getFilteredActors()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L318)
+### [getFilteredActors()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L318)
 
 ```ts
 function getFilteredActors(options?: object): Promise<object[]>;
@@ -188,7 +188,7 @@ const actor = await fromUuid(entries[0].uuid);
 
 ***
 
-### [getPackLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L199)
+### [getPackLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L199)
 
 ```ts
 function getPackLabel(pack: CompendiumCollection): string;
@@ -212,7 +212,7 @@ compendiumUtils.getPackLabel(pack); // "Monsters (Player's Handbook • Sources 
 
 ***
 
-### [getPackOrigin()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L186)
+### [getPackOrigin()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L186)
 
 ```ts
 function getPackOrigin(pack: CompendiumCollection): object;
@@ -249,7 +249,7 @@ compendiumUtils.getPackOrigin(pack); // {source: "Player's Handbook", folders: '
 
 ***
 
-### [getSpell()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L387)
+### [getSpell()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L389)
 
 ```ts
 function getSpell(identifier: string, options?: object): Promise<
@@ -259,21 +259,22 @@ function getSpell(identifier: string, options?: object): Promise<
 ```
 
 Fetch a spell by identifier from the enabled spell compendiums, in priority order. Returns an unsaved synthetic item
-built with [itemUtils.syntheticItem](../wiki/itemUtils#syntheticitem), or its source data with `object`. Warns when no spell compendium is
-enabled.
+built with [itemUtils.syntheticItem](../wiki/itemUtils#syntheticitem), or its source data with `object`. With `rules`, a copy written for that
+rules version is preferred over the first match. Warns when no spell compendium is enabled.
 
 #### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `identifier` | `string` | Identifier to match. |
-| `options?` | \{ `actor?`: [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html); `description?`: `string`; `flatAttack?`: `number`; `flatDC?`: `number`; `object?`: `boolean`; `packIds?`: `string`[]; `translate?`: `string`; \} | Additional options. |
+| `options?` | \{ `actor?`: [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html); `description?`: `string`; `flatAttack?`: `number`; `flatDC?`: `number`; `object?`: `boolean`; `packIds?`: `string`[]; `rules?`: `string`; `translate?`: `string`; \} | Additional options. |
 | `options.actor?` | [`Actor`](https://foundryvtt.com/api/v14/classes/foundry.documents.Actor.html) | Parent actor for the synthetic item. Ignored with `object`. |
 | `options.description?` | `string` | Replace the description. |
 | `options.flatAttack?` | `number` | Give every attack activity this flat attack bonus. |
 | `options.flatDC?` | `number` | Give every save activity this flat DC. |
 | `options.object?` | `boolean` | Return the spell's source data instead of an item. |
 | `options.packIds?` | `string`[] | Compendiums to search instead of the enabled spell compendiums. |
+| `options.rules?` | `string` | Rules version to prefer, `'2014'` or `'2024'`. |
 | `options.translate?` | `string` | Localization key used as the spell name and every effect name. |
 
 **Returns:** [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`object` \| [`Item5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/item.mjs) \| `undefined`\>. Undefined when no compendium has the spell.
@@ -282,11 +283,12 @@ enabled.
 
 ```ts
 const spell = await compendiumUtils.getSpell('command', {actor, flatDC: 15});
+const guidance = await compendiumUtils.getSpell('guidance', {object: true, rules: '2014'});
 ```
 
 ***
 
-### [getSpellUuid()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L363)
+### [getSpellUuid()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L363)
 
 ```ts
 function getSpellUuid(identifier: string, options?: object): Promise<string | undefined>;
@@ -313,7 +315,7 @@ const uuid = await compendiumUtils.getSpellUuid('misty-step');
 
 ***
 
-### [isSpellPack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L175)
+### [isSpellPack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L175)
 
 ```ts
 function isSpellPack(pack: CompendiumCollection): boolean;
@@ -337,7 +339,7 @@ const spellPacks = game.packs.filter(pack => pack.documentName === 'Item' && com
 
 ***
 
-### [selectActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L279)
+### [selectActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L279)
 
 ```ts
 function selectActor(options?: object): Promise<
@@ -376,7 +378,7 @@ const [beast] = await compendiumUtils.selectActor({creatureTypes: ['beast'], max
 
 ***
 
-### [selectFromCompendiumBrowser()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L32)
+### [selectFromCompendiumBrowser()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L32)
 
 ```ts
 function selectFromCompendiumBrowser(tab: string, options?: object): Promise<
@@ -417,7 +419,7 @@ const [weapon] = await compendiumUtils.selectFromCompendiumBrowser('equipment', 
 
 ***
 
-### [selectSpellFromLists()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b1a9f4064f8c7425597a187abe9c1913ffdd4e5/scripts/utilities/compendiumUtils.mjs#L226)
+### [selectSpellFromLists()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/compendiumUtils.mjs#L226)
 
 ```ts
 function selectSpellFromLists(listKeys: string[], options?: object): Promise<
