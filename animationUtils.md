@@ -7,7 +7,7 @@ Animated Spell Effects: Cartoon, AA and BLFX.
 
 ## Functions
 
-### [aseCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L172)
+### [aseCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L172)
 
 ```ts
 function aseCheck(): boolean;
@@ -25,7 +25,7 @@ if (!animationUtils.aseCheck()) return;
 
 ***
 
-### [buildColorOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L110)
+### [buildColorOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L110)
 
 ```ts
 function buildColorOptions(colorMap: Record<string, string>, options?: object): Record<string, object>;
@@ -58,7 +58,7 @@ const options = animationUtils.buildColorOptions({orange: 'Orange', blue: 'Blue'
 
 ***
 
-### [clearUnavailableSounds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L295)
+### [clearUnavailableSounds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L321)
 
 ```ts
 function clearUnavailableSounds(config: object): object;
@@ -84,7 +84,7 @@ animationUtils.clearUnavailableSounds({sound: 'psfx.not.installed', impactSound:
 
 ***
 
-### [colorMatrix()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L186)
+### [colorMatrix()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L186)
 
 ```ts
 function colorMatrix(animation: string, color: string): object;
@@ -129,7 +129,7 @@ new Sequence().effect().file('jb2a.impact.010.orange').atLocation(token).filter(
 
 ***
 
-### [deferredToAABLFX()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L235)
+### [deferredToAABLFX()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L235)
 
 ```ts
 function deferredToAABLFX(item?: Item5e): boolean;
@@ -154,7 +154,7 @@ if (animationUtils.deferredToAABLFX(workflow.item)) return;
 
 ***
 
-### [getAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L31)
+### [getAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L31)
 
 ```ts
 function getAnimation(reference: object, options?: object): object | undefined;
@@ -185,7 +185,7 @@ if (animation?.macros?.play) await animation.macros.play(token.document, target)
 
 ***
 
-### [getCredits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L128)
+### [getCredits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L128)
 
 ```ts
 function getCredits(author?: string): object;
@@ -227,7 +227,7 @@ animationUtils.getCredits('eskie').name; // 'Eskie'
 
 ***
 
-### [getModuleAnimationNotices()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L247)
+### [getModuleAnimationNotices()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L247)
 
 ```ts
 function getModuleAnimationNotices(item: Item5e): string[];
@@ -252,7 +252,7 @@ const notices = animationUtils.getModuleAnimationNotices(item);
 
 ***
 
-### [hasAutomatedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L203)
+### [hasAutomatedAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L203)
 
 ```ts
 function hasAutomatedAnimation(item: Item5e): boolean;
@@ -277,7 +277,7 @@ if (animationUtils.hasAutomatedAnimation(item)) return;
 
 ***
 
-### [hasBossLootAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L224)
+### [hasBossLootAnimation()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L224)
 
 ```ts
 function hasBossLootAnimation(item: Item5e): boolean;
@@ -301,7 +301,7 @@ if (animationUtils.hasBossLootAnimation(item)) return;
 
 ***
 
-### [jb2aCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L159)
+### [jb2aCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L159)
 
 ```ts
 function jb2aCheck(): false | "patreon" | "free";
@@ -319,7 +319,7 @@ const path = animationUtils.jb2aCheck() === 'patreon' ? 'jb2a.fireball.explosion
 
 ***
 
-### [meetsRequirement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L50)
+### [meetsRequirement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L50)
 
 ```ts
 function meetsRequirement(requirement: string): boolean;
@@ -344,7 +344,32 @@ animationUtils.meetsRequirement('JB2A_DnD5e'); // true with free or Patreon JB2A
 
 ***
 
-### [playSound()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L282)
+### [pickFile()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L277)
+
+```ts
+function pickFile(...files: string[]): string | undefined;
+```
+
+Pick the first Sequencer database path that exists. The path is returned as is, so Sequencer
+still picks a random variant when it has several.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| ...`files` | `string`[] | Sequencer database paths, most preferred first. |
+
+**Returns:** `string` \| `undefined`. The first path in the database, or undefined if none are.
+
+#### Example
+
+```ts
+const file = animationUtils.pickFile('jb2a.wall_of_force.horizontal.blue', 'jb2a.wall_of_force.horizontal.grey');
+```
+
+***
+
+### [playSound()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L308)
 
 ```ts
 function playSound(file: string, options?: object): 
@@ -376,7 +401,7 @@ animationUtils.playSound('psfx.impacts.slashing.v1', {delay: 400});
 
 ***
 
-### [preloadAnimations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L63)
+### [preloadAnimations()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L63)
 
 ```ts
 function preloadAnimations(animations: string[], options?: object): Promise<boolean | undefined>;
@@ -403,7 +428,32 @@ await animationUtils.preloadAnimations(['jb2a.fireball.explosion.orange']);
 
 ***
 
-### [sequencerCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L142)
+### [resolveFile()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L288)
+
+```ts
+function resolveFile(file: string): string | undefined;
+```
+
+Resolve a file path or Sequencer database path to a file path. Comma-separated database paths use the first one
+that exists.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `file` | `string` | File path, or comma-separated Sequencer database paths. |
+
+**Returns:** `string` \| `undefined`. The resolved file path, or undefined if none resolve.
+
+#### Example
+
+```ts
+animationUtils.resolveFile('jb2a.arcane_hand.rock, jb2a.arcane_hand.green');
+```
+
+***
+
+### [sequencerCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L142)
 
 ```ts
 function sequencerCheck(): boolean;
@@ -422,7 +472,7 @@ if (!animationUtils.sequencerCheck()) return;
 
 ***
 
-### [simpleAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L79)
+### [simpleAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L79)
 
 ```ts
 function simpleAttack(
@@ -457,7 +507,7 @@ animationUtils.simpleAttack(workflow.token.document, target.document, 'jb2a.arro
 
 ***
 
-### [soundAvailable()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/animationUtils.mjs#L265)
+### [soundAvailable()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/animationUtils.mjs#L265)
 
 ```ts
 function soundAvailable(file: string): boolean;

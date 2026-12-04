@@ -7,35 +7,35 @@ rolls and damage while it runs.
 
 ## Interfaces
 
-### [HitData](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/events/workflow.mjs#L53)
+### [HitData](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/events/workflow.mjs#L72)
 
 #### Properties
 
-##### [ac](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/events/workflow.mjs#L56)
+##### [ac](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/events/workflow.mjs#L75)
 
 ```ts
 ac: number;
 ```
 
-##### [hitOverriden](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/events/workflow.mjs#L55)
+##### [hitOverriden](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/events/workflow.mjs#L74)
 
 ```ts
 hitOverriden: boolean;
 ```
 
-##### [isHit](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/events/workflow.mjs#L57)
+##### [isHit](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/events/workflow.mjs#L76)
 
 ```ts
 isHit: boolean;
 ```
 
-##### [isHitEC](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/events/workflow.mjs#L58)
+##### [isHitEC](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/events/workflow.mjs#L77)
 
 ```ts
 isHitEC: boolean;
 ```
 
-##### [target](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/events/workflow.mjs#L54)
+##### [target](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/events/workflow.mjs#L73)
 
 ```ts
 target: TokenDocument;
@@ -43,7 +43,7 @@ target: TokenDocument;
 
 ## Functions
 
-### [addAttackRollPart()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L745)
+### [addAttackRollPart()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L746)
 
 ```ts
 function addAttackRollPart(workflow: object | Workflow, formula: string | number): void;
@@ -69,7 +69,7 @@ workflowUtils.addAttackRollPart(workflow, '-1d4');
 
 ***
 
-### [addMacroConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L576)
+### [addMacroConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L577)
 
 ```ts
 function addMacroConditions(workflow: object | Workflow, conditions: string | string[]): void;
@@ -95,7 +95,7 @@ workflowUtils.addMacroConditions(workflow, ['prone', 'restrained']);
 
 ***
 
-### [addTargetAC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L859)
+### [addTargetAC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L860)
 
 ```ts
 function addTargetAC(
@@ -126,7 +126,7 @@ workflowUtils.addTargetAC(workflow, target.actor, 5);
 
 ***
 
-### [applyDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L931)
+### [applyDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L932)
 
 ```ts
 function applyDamage(
@@ -161,7 +161,7 @@ await workflowUtils.applyDamage([target.document], 10, 'bludgeoning');
 
 ***
 
-### [applyWorkflowDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L895)
+### [applyWorkflowDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L896)
 
 ```ts
 function applyWorkflowDamage(
@@ -201,7 +201,7 @@ workflowUtils.applyWorkflowDamage(token, roll, 'fire', [target.document], {sourc
 
 ***
 
-### [bonusAC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L1061)
+### [bonusAC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L1062)
 
 ```ts
 function bonusAC(
@@ -239,7 +239,7 @@ workflowUtils.bonusAC(workflow, hitData, 5, {document: item});
 
 ***
 
-### [bonusAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L733)
+### [bonusAttack()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L734)
 
 ```ts
 function bonusAttack(workflow: Workflow, formula: string | number): Promise<void>;
@@ -265,7 +265,7 @@ await workflowUtils.bonusAttack(workflow, '1d4');
 
 ***
 
-### [bonusDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L647)
+### [bonusDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L648)
 
 ```ts
 function bonusDamage(
@@ -300,7 +300,7 @@ await workflowUtils.bonusDamage(workflow, '2d8', {damageType: 'radiant', source:
 
 ***
 
-### [changeHit()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L1094)
+### [changeHit()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L1095)
 
 ```ts
 function changeHit(
@@ -338,7 +338,7 @@ workflowUtils.changeHit(workflow, hitData, false, {document: item});
 
 ***
 
-### [completeActivityUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L80)
+### [completeActivityUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L81)
 
 ```ts
 function completeActivityUse(
@@ -364,7 +364,7 @@ target is spent except combat-only ones outside combat; cast activities skip thi
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
 | `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` or `false` spends all or none of the activity's consumption. An array of indices spends only those consumption targets. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `false` | Skip the attack and damage prompts. Defaults to false. |
+| `options.fast?` | `boolean` | `false` | Roll the attack automatically and skip the damage prompt. Defaults to false. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
 | `options.options?` | `object` | `{}` | Merged over midi's options. Its `asUser` is filled in when missing. |
 | `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
@@ -380,7 +380,7 @@ const workflow = await workflowUtils.completeActivityUse(activity, [target.docum
 
 ***
 
-### [completeItemUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L237)
+### [completeItemUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L238)
 
 ```ts
 function completeItemUse(
@@ -405,7 +405,7 @@ first active player owner with the GM as fallback.
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
 | `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. Defaults to true. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `false` | Skip the attack and damage prompts. Defaults to false. |
+| `options.fast?` | `boolean` | `false` | Roll the attack automatically and skip the damage prompt. Defaults to false. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
 | `options.options?` | `object` | `{}` | Merged over midi's options. Its `asUser` is filled in when missing. |
 | `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
@@ -421,7 +421,7 @@ await workflowUtils.completeItemUse(item, [target.document], {consumeResources: 
 
 ***
 
-### [damageMultiplier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L1152)
+### [damageMultiplier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L1153)
 
 ```ts
 function damageMultiplier(ditem: object, damageTypes?: object[]): void;
@@ -447,7 +447,7 @@ workflowUtils.damageMultiplierThisRoll(ditem, [{type: 'fire', multiplier: 'resis
 
 ***
 
-### [expandAttackCriticalRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L875)
+### [expandAttackCriticalRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L876)
 
 ```ts
 function expandAttackCriticalRange(workflow: object | Workflow, amount?: number): void;
@@ -473,7 +473,7 @@ workflowUtils.expandAttackCriticalRange(workflow);
 
 ***
 
-### [getActionType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L23)
+### [getActionType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L24)
 
 ```ts
 function getActionType(workflow: Workflow): string | undefined;
@@ -497,7 +497,7 @@ if (workflowUtils.getActionType(workflow) !== 'mwak') return;
 
 ***
 
-### [getCastLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L672)
+### [getCastLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L673)
 
 ```ts
 function getCastLevel(workflow: Workflow): number | undefined;
@@ -522,7 +522,7 @@ const extraDice = workflowUtils.getCastLevel(workflow) - 1;
 
 ***
 
-### [getConfigActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L630)
+### [getConfigActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L631)
 
 ```ts
 function getConfigActivity(config: object): Promise<
@@ -548,7 +548,7 @@ const activity = await workflowUtils.getConfigActivity(config);
 
 ***
 
-### [getDamageDealt()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L915)
+### [getDamageDealt()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L916)
 
 ```ts
 function getDamageDealt(workflow: Workflow, token?: TokenDocument): number;
@@ -574,7 +574,7 @@ const dealt = workflowUtils.getDamageDealt(workflow, target.document);
 
 ***
 
-### [getDamageTypes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L661)
+### [getDamageTypes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L662)
 
 ```ts
 function getDamageTypes(damageRolls: Roll[]): Set<string>;
@@ -598,7 +598,7 @@ if (!workflowUtils.getDamageTypes(workflow.damageRolls).has('fire')) return;
 
 ***
 
-### [getMacroConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L589)
+### [getMacroConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L590)
 
 ```ts
 function getMacroConditions(workflow: object | Workflow): Set<string>;
@@ -622,7 +622,7 @@ if (workflowUtils.getMacroConditions(workflow).has('frightened')) return;
 
 ***
 
-### [getPreTargetingTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L618)
+### [getPreTargetingTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L619)
 
 ```ts
 function getPreTargetingTargets(config: object): TokenDocument[];
@@ -647,7 +647,7 @@ const targets = workflowUtils.getPreTargetingTargets(config);
 
 ***
 
-### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L688)
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L689)
 
 ```ts
 function getRange(workflow: Workflow): number | undefined;
@@ -674,7 +674,7 @@ const nearby = tokenUtils.findNearby(workflow.token.document, range, {dispositio
 
 ***
 
-### [getSaveSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L602)
+### [getSaveSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L603)
 
 ```ts
 function getSaveSource(config: object): 
@@ -716,7 +716,7 @@ if (source?.item.type !== 'spell') return;
 
 ***
 
-### [getScaledDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L1119)
+### [getScaledDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L1120)
 
 ```ts
 function getScaledDuration(workflow: Workflow): number;
@@ -742,7 +742,7 @@ workflowUtils.getScaledDuration(workflow); // 28800
 
 ***
 
-### [getWorkflowProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L565)
+### [getWorkflowProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L566)
 
 ```ts
 function getWorkflowProperty(workflow: object | Workflow, path: string): any;
@@ -767,12 +767,12 @@ if (workflowUtils.getWorkflowProperty(workflow, 'divineSmite.used')) return;
 
 ***
 
-### [grantRollModifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L1037)
+### [grantRollModifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L1038)
 
 ```ts
 function grantRollModifier(
    options: object | Workflow, 
-   type: "adv" | "dis" | "succeed" | "fail", 
+   type: "fail" | "adv" | "dis" | "succeed", 
    tokenID: string, 
    attributionID: string, 
    attributionDisplay?: string
@@ -787,7 +787,7 @@ Pass an options object to carry the modifier into a synthetic roll.
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
 | `options` | `object` \| `Workflow` | `undefined` | Workflow in progress, or an options object for a synthetic roll. |
-| `type` | `"adv"` \| `"dis"` \| `"succeed"` \| `"fail"` | `undefined` | Modifier to grant. |
+| `type` | `"fail"` \| `"adv"` \| `"dis"` \| `"succeed"` | `undefined` | Modifier to grant. |
 | `tokenID` | `string` | `undefined` | Id of the token the modifier applies to. |
 | `attributionID` | `string` | `undefined` | Key for midi's roll attribution. |
 | `attributionDisplay?` | `string` | `attributionID` | Localized label shown on the chat card. Defaults to `attributionID`. |
@@ -807,7 +807,7 @@ await workflowUtils.syntheticItemRoll(grappleItem, [target], {options});
 
 ***
 
-### [isAttackType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L37)
+### [isAttackType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L38)
 
 ```ts
 function isAttackType(workflow: Workflow, type?: 
@@ -842,7 +842,7 @@ if (!workflowUtils.isAttackType(workflow, 'meleeWeaponAttack')) return;
 
 ***
 
-### [isSustainedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L512)
+### [isSustainedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L513)
 
 ```ts
 function isSustainedRoll(workflow: Workflow): boolean;
@@ -867,7 +867,7 @@ if (workflowUtils.isSustainedRoll(workflow)) return;
 
 ***
 
-### [modifyDamageAppliedFlat()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L415)
+### [modifyDamageAppliedFlat()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L416)
 
 ```ts
 function modifyDamageAppliedFlat(
@@ -904,7 +904,7 @@ workflowUtils.modifyDamageAppliedFlat(ditem, roll.total, {type: 'radiant', multi
 
 ***
 
-### [negateDamageItemDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L394)
+### [negateDamageItemDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L395)
 
 ```ts
 function negateDamageItemDamage(ditem: object): void;
@@ -929,7 +929,7 @@ workflowUtils.negateDamageItemDamage(ditem);
 
 ***
 
-### [preventZeroHP()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L977)
+### [preventZeroHP()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L978)
 
 ```ts
 function preventZeroHP(ditem: object, options?: object): void;
@@ -961,7 +961,7 @@ workflowUtils.preventZeroHP(ditem);
 
 ***
 
-### [refundUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L483)
+### [refundUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L484)
 
 ```ts
 function refundUse(workflow: Workflow): Promise<boolean>;
@@ -986,7 +986,7 @@ if (!workflow.targets.size) await workflowUtils.refundUse(workflow);
 
 ***
 
-### [removeAttackDisadvantage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L842)
+### [removeAttackDisadvantage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L843)
 
 ```ts
 function removeAttackDisadvantage(workflow: Workflow, source: string): void;
@@ -1012,7 +1012,7 @@ workflowUtils.removeAttackDisadvantage(workflow, 'nearbyFoe');
 
 ***
 
-### [removeTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L959)
+### [removeTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L960)
 
 ```ts
 function removeTargets(
@@ -1042,7 +1042,7 @@ await workflowUtils.removeTargets(workflow, [workflow.token.document]);
 
 ***
 
-### [rerollDamageDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L760)
+### [rerollDamageDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L761)
 
 ```ts
 function rerollDamageDice(
@@ -1074,7 +1074,7 @@ if (selection) await workflowUtils.rerollDamageDice(workflow, selection, item);
 
 ***
 
-### [rerollKeepDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L808)
+### [rerollKeepDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L809)
 
 ```ts
 function rerollKeepDamage(
@@ -1107,7 +1107,7 @@ await workflowUtils.rerollKeepDamage(workflow, item, {keep: 'higher'});
 
 ***
 
-### [restoreActionEconomy()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L498)
+### [restoreActionEconomy()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L499)
 
 ```ts
 function restoreActionEconomy(workflow: Workflow): Promise<void>;
@@ -1131,7 +1131,7 @@ await workflowUtils.restoreActionEconomy(workflow);
 
 ***
 
-### [rollConfiguredSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L1136)
+### [rollConfiguredSource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L1137)
 
 ```ts
 function rollConfiguredSource(
@@ -1163,7 +1163,7 @@ await workflowUtils.rollConfiguredSource(bonus, config, [token]);
 
 ***
 
-### [setActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L722)
+### [setActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L723)
 
 ```ts
 function setActivity(workflow: Workflow, activityData: object): void;
@@ -1191,7 +1191,7 @@ workflowUtils.setActivity(workflow, activityData);
 
 ***
 
-### [setDamageItemDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L537)
+### [setDamageItemDamage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L538)
 
 ```ts
 function setDamageItemDamage(
@@ -1222,7 +1222,7 @@ workflowUtils.setDamageItemDamage(ditem, Math.floor(ditem.totalDamage / 2));
 
 ***
 
-### [setItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L708)
+### [setItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L709)
 
 ```ts
 function setItem(workflow: Workflow, item: Item5e): void;
@@ -1249,7 +1249,7 @@ workflowUtils.setItem(workflow, clone);
 
 ***
 
-### [setNotSustainedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L525)
+### [setNotSustainedRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L526)
 
 ```ts
 function setNotSustainedRoll(workflow: object | Workflow): void;
@@ -1275,7 +1275,7 @@ await workflowUtils.syntheticItemRoll(item, [target.document], {options});
 
 ***
 
-### [setWorkflowProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L554)
+### [setWorkflowProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L555)
 
 ```ts
 function setWorkflowProperty(
@@ -1307,7 +1307,7 @@ workflowUtils.setWorkflowProperty(workflow, 'divineSmite.used', true);
 
 ***
 
-### [specialItemUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L359)
+### [specialItemUse()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L360)
 
 ```ts
 function specialItemUse(
@@ -1344,7 +1344,7 @@ await workflowUtils.specialItemUse(weapon, [target.document], item, {activity: w
 
 ***
 
-### [spendScaledCost()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L205)
+### [spendScaledCost()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L206)
 
 ```ts
 function spendScaledCost(
@@ -1375,7 +1375,7 @@ await workflowUtils.spendScaledCost(item, 'spend-dice', diceCount);
 
 ***
 
-### [syntheticActivityDataRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L174)
+### [syntheticActivityDataRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L175)
 
 ```ts
 function syntheticActivityDataRoll(
@@ -1402,7 +1402,7 @@ result's token sets are restored; with `fast` on, the query times out after midi
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
 | `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` or `false` spends all or none of the activity's consumption. An array of indices spends only those consumption targets. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
+| `options.fast?` | `boolean` | `true` | Roll the attack automatically and skip the damage prompt. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
 | `options.options?` | `object` | `{}` | Merged over midi's options. |
 | `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
@@ -1420,7 +1420,7 @@ await workflowUtils.syntheticActivityDataRoll(activityData, item, [target.docume
 
 ***
 
-### [syntheticActivityRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L144)
+### [syntheticActivityRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L145)
 
 ```ts
 function syntheticActivityRoll(
@@ -1443,7 +1443,7 @@ function syntheticActivityRoll(
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
 | `options.consumeResources?` | `boolean` \| `number`[] | `undefined` | `true` or `false` spends all or none of the activity's consumption. An array of indices spends only those consumption targets. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
+| `options.fast?` | `boolean` | `true` | Roll the attack automatically and skip the damage prompt. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
 | `options.options?` | `object` | `{}` | Merged over midi's options. |
 | `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
@@ -1460,7 +1460,7 @@ await workflowUtils.syntheticActivityRoll(activity, Array.from(workflow.targets)
 
 ***
 
-### [syntheticItemDataRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L322)
+### [syntheticItemDataRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L323)
 
 ```ts
 function syntheticItemDataRoll(
@@ -1487,7 +1487,7 @@ the result's token sets are restored; with `fast` on, the query times out after 
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
 | `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. Defaults to true. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
+| `options.fast?` | `boolean` | `true` | Roll the attack automatically and skip the damage prompt. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
 | `options.options?` | `object` | `{}` | Merged over midi's options. |
 | `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
@@ -1505,7 +1505,7 @@ await workflowUtils.syntheticItemDataRoll(itemData, actor, [target.document]);
 
 ***
 
-### [syntheticItemRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L294)
+### [syntheticItemRoll()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L295)
 
 ```ts
 function syntheticItemRoll(
@@ -1528,7 +1528,7 @@ function syntheticItemRoll(
 | `options.config?` | `object` | `{}` | Merged over the usage config. |
 | `options.consumeResources?` | `boolean` | `true` | Spend the resources the activity consumes. Defaults to true. |
 | `options.dialog?` | `object` | `{}` | Usage dialog configuration. |
-| `options.fast?` | `boolean` | `true` | Skip the attack and damage prompts. Defaults to true. |
+| `options.fast?` | `boolean` | `true` | Roll the attack automatically and skip the damage prompt. Defaults to true. |
 | `options.message?` | `object` | `{}` | Chat message configuration. |
 | `options.options?` | `object` | `{}` | Merged over midi's options. |
 | `options.spellSlot?` | `boolean` | `true` | Spend a spell slot. Defaults to true. |
@@ -1545,7 +1545,7 @@ if (!workflow?.failedSaves.size) return;
 
 ***
 
-### [updateTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/77958c0bb8310a2cd94de887c691055f37aa3769/scripts/utilities/workflowUtils.mjs#L944)
+### [updateTargets()](https://github.com/chrisk123999/covens-automation-toolkit/blob/3b211df9c4d6fce524ba4fe057b00193c7a2d6bf/scripts/utilities/workflowUtils.mjs#L945)
 
 ```ts
 function updateTargets(
