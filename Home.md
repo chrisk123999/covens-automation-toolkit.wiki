@@ -2,7 +2,8 @@
 Coven's Automation Toolkit is an API module that provides framework and utilities for high-automation games using Midi-QOL. This module is intended for module developers and macro writers to use to make premade automations. This module does not provide premade automations, however this module is a dependency for other modules that do. However, CAT does provide the interface to apply and configure automations provided from premade modules. This interface is called the Cat Kit.
 
 ## The Cat Kit 
-CAT adds a button to the title bar/3-dot menu of document sheets called the Cat Shield [CATSHIELD ICON HERE]. This button is used to access the Cat Kit, an interface to apply automations and configure available settings for those automations. The Cat Kit is available on Activities, Actors, Effects, Items, and Regions, and the features available vary by document type.
+CAT adds a button to the title bar/3-dot menu of document sheets called the Cat Shield
+<img width="30" height="30" alt="shield-cat-solid" src="https://github.com/user-attachments/assets/45ad97ed-d252-4437-9b53-790f37d4606f" />. This button is used to access the Cat Kit, an interface to apply automations and configure available settings for those automations. The Cat Kit is available on Activities, Actors, Effects, Items, and Regions, and the features available vary by document type.
 
 ### On Items
 
