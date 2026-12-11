@@ -6,11 +6,11 @@ Activity reads and data copies: save DCs, cast data, conditions, damage, ranges,
 
 ## Interfaces
 
-### [DamageData](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L65)
+### [DamageData](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L65)
 
 #### Properties
 
-##### [bonus?](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L68)
+##### [bonus?](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L68)
 
 ```ts
 bonus?: string | number;
@@ -18,7 +18,7 @@ bonus?: string | number;
 
 What bonus to add to the roll
 
-##### [denomination?](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L67)
+##### [denomination?](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L67)
 
 ```ts
 denomination?: string | number;
@@ -26,7 +26,7 @@ denomination?: string | number;
 
 How many faces on the dice
 
-##### [number?](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L66)
+##### [number?](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L66)
 
 ```ts
 number?: string | number;
@@ -36,7 +36,7 @@ The number of dice to roll
 
 ## Functions
 
-### [checkCosts()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L372)
+### [checkCosts()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L372)
 
 ```ts
 function checkCosts(activity: BaseActivityData, scaling?: number): boolean;
@@ -61,7 +61,7 @@ if (!activityUtils.checkCosts(activity)) return;
 
 ***
 
-### [correctSpellLink()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L360)
+### [correctSpellLink()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L360)
 
 ```ts
 function correctSpellLink(activity: BaseActivityData, spell: Item): Promise<
@@ -89,7 +89,7 @@ await activityUtils.correctSpellLink(castActivity, actor.items.getName('Fireball
 
 ***
 
-### [getCheckDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L187)
+### [getCheckDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L187)
 
 ```ts
 function getCheckDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
@@ -114,7 +114,7 @@ const activityData = activityUtils.getCheckDCModifiedActivityData(activity, 15);
 
 ***
 
-### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L46)
+### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L46)
 
 ```ts
 function getConditions(activity: Activity): Set<string>;
@@ -139,7 +139,7 @@ if (activityUtils.getConditions(workflow.activity).has('frightened')) return;
 
 ***
 
-### [getConsumptionModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L157)
+### [getConsumptionModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L157)
 
 ```ts
 function getConsumptionModifiedActivityData(
@@ -171,7 +171,7 @@ const activityData = activityUtils.getConsumptionModifiedActivityData(activity, 
 
 ***
 
-### [getDamageModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L85)
+### [getDamageModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L85)
 
 ```ts
 function getDamageModifiedActivityData(
@@ -206,7 +206,7 @@ const activityData = activityUtils.getDamageModifiedActivityData(activity, '2d8'
 
 ***
 
-### [getDefaultDamageRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L335)
+### [getDefaultDamageRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L335)
 
 ```ts
 function getDefaultDamageRolls(activity: BaseActivityData, options?: object): DamageRoll[];
@@ -235,7 +235,7 @@ const formula = activityUtils.getDefaultDamageRolls(activity, {attackMode: 'twoH
 
 ***
 
-### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L271)
+### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L271)
 
 ```ts
 function getDependencies(activity: Activity): Set<string>;
@@ -259,7 +259,7 @@ const usesItem = actor.items.get(activityUtils.getDependencies(activity).first()
 
 ***
 
-### [getDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L229)
+### [getDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L229)
 
 ```ts
 function getDuration(activity: Activity): number | undefined;
@@ -284,7 +284,7 @@ activityUtils.getDuration(activity); // 60 for a 1 minute duration
 
 ***
 
-### [getEffectDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L217)
+### [getEffectDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L217)
 
 ```ts
 function getEffectDuration(activity: Activity): EffectDurationData;
@@ -308,7 +308,7 @@ const effectData = documentUtils.getEffectData(item, effectId, {duration: activi
 
 ***
 
-### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L243)
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L243)
 
 ```ts
 function getRange(activity: Activity, options?: object): number | undefined;
@@ -335,7 +335,7 @@ const range = activityUtils.getRange(activity, {token: workflow.token.document})
 
 ***
 
-### [getRecoveryPools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L289)
+### [getRecoveryPools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L289)
 
 ```ts
 function getRecoveryPools(activity: Activity): object[];
@@ -361,7 +361,7 @@ const [{document, uses}] = activityUtils.getRecoveryPools(activity);
 
 ***
 
-### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L16)
+### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L16)
 
 ```ts
 function getSaveDC(activity: Activity): number;
@@ -386,7 +386,7 @@ const saveDC = activityUtils.getSaveDC(workflow.activity);
 
 ***
 
-### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L29)
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L29)
 
 ```ts
 function getSavedCastData(activity: Activity): object;
@@ -435,7 +435,7 @@ const {castLevel, baseLevel} = activityUtils.getSavedCastData(activity);
 
 ***
 
-### [getSaveDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L172)
+### [getSaveDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L172)
 
 ```ts
 function getSaveDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
@@ -460,7 +460,7 @@ const activityData = activityUtils.getSaveDCModifiedActivityData(activity, itemU
 
 ***
 
-### [getTemplateSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L259)
+### [getTemplateSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L259)
 
 ```ts
 function getTemplateSize(activity: Activity): number | undefined;
@@ -484,7 +484,7 @@ activityUtils.getTemplateSize(activity); // 20 for a 20 ft radius sphere
 
 ***
 
-### [hasDefaultIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L307)
+### [hasDefaultIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L307)
 
 ```ts
 function hasDefaultIcon(activity: Activity): boolean;
@@ -502,7 +502,7 @@ Whether the activity still uses its type's default icon.
 
 ***
 
-### [hasDefaultName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L316)
+### [hasDefaultName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L316)
 
 ```ts
 function hasDefaultName(activity: Activity): boolean;
@@ -520,7 +520,7 @@ Whether the activity still uses its type's default name.
 
 ***
 
-### [syntheticActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/activityUtils.mjs#L203)
+### [syntheticActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/activityUtils.mjs#L203)
 
 ```ts
 function syntheticActivity(activityData: object, item: Item): Activity;

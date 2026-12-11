@@ -7,7 +7,7 @@ a `Summon` with its owner, source item and duration.
 
 ## Functions
 
-### [createSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L53)
+### [createSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L53)
 
 ```ts
 function createSummon(
@@ -62,7 +62,7 @@ await summonUtils.placeSummon(summon, 30);
 
 ***
 
-### [deleteSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L154)
+### [deleteSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L154)
 
 ```ts
 function deleteSummon(summon: Summon, options?: object): Promise<void>;
@@ -91,7 +91,7 @@ await Promise.all(summonUtils.getSummonsBySource(item).map(summon => summonUtils
 
 ***
 
-### [getSummonData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L189)
+### [getSummonData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L189)
 
 ```ts
 function getSummonData(actor: Actor5e): Summon | undefined;
@@ -115,7 +115,7 @@ const owner = summonUtils.getSummonData(target.actor)?.owner;
 
 ***
 
-### [getSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L179)
+### [getSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L179)
 
 ```ts
 function getSummons(actor: Actor5e): Summon[];
@@ -139,7 +139,7 @@ const placed = summonUtils.getSummons(actor).filter(summon => summon.token);
 
 ***
 
-### [getSummonsByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L258)
+### [getSummonsByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L258)
 
 ```ts
 function getSummonsByIdentifier(identifier: string, options?: object): Summon[];
@@ -166,7 +166,7 @@ const [familiar] = summonUtils.getSummonsByIdentifier('find-familiar', {actor});
 
 ***
 
-### [getSummonsBySource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L200)
+### [getSummonsBySource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L200)
 
 ```ts
 function getSummonsBySource(document: Document): Summon[];
@@ -191,7 +191,7 @@ const summons = summonUtils.getSummonsBySource(activity);
 
 ***
 
-### [makeDependentOnParent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L270)
+### [makeDependentOnParent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L270)
 
 ```ts
 function makeDependentOnParent(actor: Actor5e, documents: Document[]): Promise<void>;
@@ -217,7 +217,7 @@ await summonUtils.makeDependentOnParent(summonToken.actor, [region]);
 
 ***
 
-### [placeAllSourceSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L235)
+### [placeAllSourceSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L235)
 
 ```ts
 function placeAllSourceSummons(
@@ -252,7 +252,7 @@ await summonUtils.placeAllSourceSummons(activity, 30, {token});
 
 ***
 
-### [placeSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L118)
+### [placeSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L118)
 
 ```ts
 function placeSummon(
@@ -292,7 +292,7 @@ if (!summonToken) return;
 
 ***
 
-### [placeSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L218)
+### [placeSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L218)
 
 ```ts
 function placeSummons(
@@ -328,7 +328,7 @@ const tokens = await summonUtils.placeSummons(summons, 60, {token});
 
 ***
 
-### [recallAllSourceSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L245)
+### [recallAllSourceSummons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L245)
 
 ```ts
 function recallAllSourceSummons(document: Document): Promise<void[]>;
@@ -352,7 +352,7 @@ await summonUtils.recallAllSourceSummons(activity);
 
 ***
 
-### [removeSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L169)
+### [removeSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L169)
 
 ```ts
 function removeSummon(summon: Summon, options?: object): Promise<void>;
@@ -381,7 +381,7 @@ if (summon) await summonUtils.removeSummon(summon);
 
 ***
 
-### [spawnSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/7ee9ecd28f636c40c9d49edb1d79cc33c790d451/scripts/utilities/summonUtils.mjs#L139)
+### [spawnSummon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/378d4bf9c1b52bbe22919579290396d9d1168604/scripts/utilities/summonUtils.mjs#L139)
 
 ```ts
 function spawnSummon(
