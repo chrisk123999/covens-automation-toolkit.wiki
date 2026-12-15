@@ -7,7 +7,7 @@ and diagonal rule.
 
 ## Functions
 
-### [aimCrosshair()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/crosshairUtils.mjs#L127)
+### [aimCrosshair()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/crosshairUtils.mjs#L127)
 
 ```ts
 function aimCrosshair(options?: object): Promise<object>;
@@ -51,7 +51,7 @@ const {x, y} = result;
 
 ***
 
-### [drawPath()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/crosshairUtils.mjs#L236)
+### [drawPath()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/crosshairUtils.mjs#L236)
 
 ```ts
 function drawPath(config?: object): Promise<object | null>;
@@ -84,7 +84,7 @@ await regionUtils.createPathRegions(canvas.scene, path, {thickness: 1, walls: 's
 
 ***
 
-### [horizontalReach()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/crosshairUtils.mjs#L52)
+### [horizontalReach()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/crosshairUtils.mjs#L52)
 
 ```ts
 function horizontalReach(
