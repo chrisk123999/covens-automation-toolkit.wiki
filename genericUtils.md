@@ -6,7 +6,7 @@ Wrappers over `foundry.utils` for macros, plus notifications, delays and small f
 
 ## Functions
 
-### [dateStamp()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L147)
+### [dateStamp()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L147)
 
 ```ts
 function dateStamp(): string;
@@ -24,7 +24,7 @@ const filename = 'cat-export-' + genericUtils.dateStamp() + '.json';
 
 ***
 
-### [decimalToFraction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L107)
+### [decimalToFraction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L107)
 
 ```ts
 function decimalToFraction(decimal: string | number): string | number;
@@ -50,7 +50,7 @@ genericUtils.decimalToFraction(3); // 3
 
 ***
 
-### [deepClone()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L48)
+### [deepClone()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L48)
 
 ```ts
 function deepClone(object: object): object;
@@ -78,7 +78,7 @@ const effectData = genericUtils.deepClone(effect.toObject());
 
 ***
 
-### [duplicate()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L37)
+### [duplicate()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L37)
 
 ```ts
 function duplicate(object: object): object;
@@ -101,7 +101,7 @@ foundry.utils.duplicate
 
 ***
 
-### [expandObject()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L85)
+### [expandObject()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L85)
 
 ```ts
 function expandObject(obj: object): object;
@@ -129,7 +129,7 @@ genericUtils.expandObject({'system.uses.spent': 1}); // {system: {uses: {spent: 
 
 ***
 
-### [getProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L27)
+### [getProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L27)
 
 ```ts
 function getProperty(object: object, key: string): any;
@@ -158,7 +158,7 @@ genericUtils.getProperty(actor, 'system.attributes.hp.value');
 
 ***
 
-### [isEmpty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L74)
+### [isEmpty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L74)
 
 ```ts
 function isEmpty(value: any): boolean;
@@ -187,7 +187,7 @@ if (genericUtils.isEmpty(updates)) return;
 
 ***
 
-### [isNewerVersion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L138)
+### [isNewerVersion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L138)
 
 ```ts
 function isNewerVersion(v1: string, v0: string): boolean;
@@ -216,7 +216,7 @@ genericUtils.isNewerVersion(game.system.version, '5.0.0');
 
 ***
 
-### [mergeObject()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L62)
+### [mergeObject()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L62)
 
 ```ts
 function mergeObject(
@@ -251,7 +251,7 @@ const itemData = genericUtils.mergeObject(item.toObject(), {name: 'Flame Blade'}
 
 ***
 
-### [notify()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L126)
+### [notify()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L126)
 
 ```ts
 function notify(message: string, options?: object): object;
@@ -282,7 +282,7 @@ genericUtils.notify(item.name + ' has no uses left.', {localize: false});
 
 ***
 
-### [setProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L15)
+### [setProperty()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L15)
 
 ```ts
 function setProperty(
@@ -316,7 +316,7 @@ genericUtils.setProperty(effectData, 'flags.dae.stackable', 'noneName');
 
 ***
 
-### [sleep()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/genericUtils.mjs#L95)
+### [sleep()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/genericUtils.mjs#L95)
 
 ```ts
 function sleep(ms: number): Promise<void>;

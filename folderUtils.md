@@ -6,7 +6,7 @@ Folder creation and folder contents across the world and Actor compendiums.
 
 ## Functions
 
-### [createFolder()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/folderUtils.mjs#L14)
+### [createFolder()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/folderUtils.mjs#L14)
 
 ```ts
 function createFolder(folderData: object): Promise<
@@ -33,7 +33,7 @@ const folder = await folderUtils.createFolder({name: 'CAT Summons', type: 'Actor
 
 ***
 
-### [getActorsInFolder()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/folderUtils.mjs#L26)
+### [getActorsInFolder()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/folderUtils.mjs#L26)
 
 ```ts
 function getActorsInFolder(folderName: string): Promise<Actor[]>;

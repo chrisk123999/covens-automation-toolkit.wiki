@@ -6,7 +6,7 @@ Active effect creation, origins, conditions, durations and concentration.
 
 ## Functions
 
-### [applyNoReactions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L329)
+### [applyNoReactions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L329)
 
 ```ts
 function applyNoReactions(actor: Actor5e, options?: object): Promise<
@@ -37,7 +37,7 @@ await effectUtils.applyNoReactions(target.actor, {origin: workflow.activity.uuid
 
 ***
 
-### [createEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L35)
+### [createEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L35)
 
 ```ts
 function createEffects(
@@ -74,7 +74,7 @@ const [effect] = await effectUtils.createEffects(target.actor, [effectData], {ru
 
 ***
 
-### [createItemEffect()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L75)
+### [createItemEffect()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L75)
 
 ```ts
 function createItemEffect(
@@ -112,7 +112,7 @@ await effectUtils.createItemEffect(actor, item, effectId, {changeValues: {'syste
 
 ***
 
-### [durationToSeconds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L305)
+### [durationToSeconds()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L305)
 
 ```ts
 function durationToSeconds(duration?: EffectDurationData): number | undefined;
@@ -137,7 +137,7 @@ effectUtils.durationToSeconds({value: 10, units: 'minutes'}); // 600
 
 ***
 
-### [endConcentration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L190)
+### [endConcentration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L190)
 
 ```ts
 function endConcentration(actor: Actor, item: Item): Promise<void>;
@@ -163,7 +163,7 @@ await effectUtils.endConcentration(actor, item);
 
 ***
 
-### [getActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L202)
+### [getActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L202)
 
 ```ts
 function getActor(effect: ActiveEffect): 
@@ -190,7 +190,7 @@ const actor = effectUtils.getActor(effect);
 
 ***
 
-### [getCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L16)
+### [getCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L16)
 
 ```ts
 function getCastData(effect: ActiveEffect): object | undefined;
@@ -214,7 +214,7 @@ const castLevel = effectUtils.getCastData(effect)?.castLevel;
 
 ***
 
-### [getConcentrationEffect()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L178)
+### [getConcentrationEffect()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L178)
 
 ```ts
 function getConcentrationEffect(actor: Actor, item: Item): 
@@ -241,7 +241,7 @@ const concentrationEffect = effectUtils.getConcentrationEffect(workflow.actor, w
 
 ***
 
-### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L90)
+### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L90)
 
 ```ts
 function getConditions(effect: ActiveEffect): Set<string>;
@@ -266,7 +266,7 @@ if (effectUtils.getConditions(effect).has('prone')) return;
 
 ***
 
-### [getImageConfig()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L270)
+### [getImageConfig()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L270)
 
 ```ts
 function getImageConfig(options?: object): object;
@@ -294,7 +294,7 @@ effectUtils.getImageConfig({identifier: 'wildShape'}); // keys wildShapeTokenImg
 
 ***
 
-### [getOrigin()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L155)
+### [getOrigin()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L155)
 
 ```ts
 function getOrigin(effect: ActiveEffect): Promise<
@@ -324,7 +324,7 @@ const origin = await effectUtils.getOrigin(effect);
 
 ***
 
-### [getOriginActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L120)
+### [getOriginActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L120)
 
 ```ts
 function getOriginActivity(effect: ActiveEffect): Promise<
@@ -352,7 +352,7 @@ const saveDC = activityUtils.getSaveDC(activity);
 
 ***
 
-### [getOriginActivitySync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L138)
+### [getOriginActivitySync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L138)
 
 ```ts
 function getOriginActivitySync(effect: ActiveEffect): 
@@ -378,7 +378,7 @@ const originActor = effectUtils.getOriginActivitySync(effect)?.actor;
 
 ***
 
-### [getOriginSync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L166)
+### [getOriginSync()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L166)
 
 ```ts
 function getOriginSync(effect: ActiveEffect): 
@@ -407,7 +407,7 @@ const originItem = effectUtils.getOriginSync(effect)?.item;
 
 ***
 
-### [getSceneEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L233)
+### [getSceneEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L233)
 
 ```ts
 function getSceneEffects(
@@ -438,7 +438,7 @@ const marked = effectUtils.getSceneEffects(token.parent, 'huntersMark', {origin:
 
 ***
 
-### [isFromActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L215)
+### [isFromActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L215)
 
 ```ts
 function isFromActor(effect: ActiveEffect, sourceActor: Actor): boolean;
@@ -463,7 +463,7 @@ const mine = actorUtils.getEffects(target.actor).filter(effect => effectUtils.is
 
 ***
 
-### [pushImageChanges()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L289)
+### [pushImageChanges()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L289)
 
 ```ts
 function pushImageChanges(
@@ -496,7 +496,7 @@ await effectUtils.createEffects(actor, [effectData]);
 
 ***
 
-### [resetDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/effectUtils.mjs#L244)
+### [resetDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/effectUtils.mjs#L244)
 
 ```ts
 function resetDuration(effect: ActiveEffect): Promise<ActiveEffect>;

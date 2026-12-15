@@ -7,7 +7,7 @@ the scene's grid units, grid spaces and canvas pixels.
 
 ## Functions
 
-### [convertDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L15)
+### [convertDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L15)
 
 ```ts
 function convertDistance(scene: Scene, distanceFt: number): number;
@@ -33,7 +33,7 @@ distanceUtils.convertDistance(canvas.scene, 30); // 30 on a feet scene, 9 on a m
 
 ***
 
-### [formatDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L72)
+### [formatDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L72)
 
 ```ts
 function formatDistance(scene: Scene, distanceFt: number): string;
@@ -59,7 +59,7 @@ distanceUtils.formatDistance(canvas.scene, 30); // '30 ft' on a feet scene, '9 m
 
 ***
 
-### [fromGridSpaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L127)
+### [fromGridSpaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L127)
 
 ```ts
 function fromGridSpaces(scene: Scene, spaces: number): number;
@@ -85,7 +85,7 @@ distanceUtils.fromGridSpaces(canvas.scene, 6); // 30
 
 ***
 
-### [isWithinRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L60)
+### [isWithinRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L60)
 
 ```ts
 function isWithinRange(
@@ -117,7 +117,7 @@ if (!distanceUtils.isWithinRange(token.parent, distance, 30)) return;
 
 ***
 
-### [lengthToFeet()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L88)
+### [lengthToFeet()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L88)
 
 ```ts
 function lengthToFeet(value: string | number, units: string): number | undefined;
@@ -144,7 +144,7 @@ distanceUtils.lengthToFeet(value, units); // 30 for '9' and 'm', undefined for '
 
 ***
 
-### [measureDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L141)
+### [measureDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L141)
 
 ```ts
 function measureDistance(scene: Scene, waypoints: Point[]): number;
@@ -172,7 +172,7 @@ distanceUtils.measureDistance(canvas.scene, [{x: 0, y: 0}, {x: size * 3, y: size
 
 ***
 
-### [toFeet()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L28)
+### [toFeet()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L28)
 
 ```ts
 function toFeet(scene: Scene, distance: number): number;
@@ -198,7 +198,7 @@ distanceUtils.toFeet(canvas.scene, 9); // 30
 
 ***
 
-### [toGridSpaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L115)
+### [toGridSpaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L115)
 
 ```ts
 function toGridSpaces(scene: Scene, distanceFt: number): number;
@@ -225,7 +225,7 @@ distanceUtils.toGridSpaces(canvas.scene, 7); // 1.4
 
 ***
 
-### [toPixels()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L102)
+### [toPixels()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L102)
 
 ```ts
 function toPixels(scene: Scene, distanceFt: number): number;
@@ -252,7 +252,7 @@ distanceUtils.toPixels(canvas.scene, 30); // 690
 
 ***
 
-### [toRangeUnits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/22afbd20365da07a08df45a89d535c8fc06eb2ab/scripts/utilities/distanceUtils.mjs#L44)
+### [toRangeUnits()](https://github.com/chrisk123999/covens-automation-toolkit/blob/9d6d77adb455725404552e6738958078cee994ab/scripts/utilities/distanceUtils.mjs#L44)
 
 ```ts
 function toRangeUnits(scene: Scene, rangeFt: number): number;
