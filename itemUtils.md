@@ -6,7 +6,7 @@ Item lookups, creation, enchantments, hidden activities and CAT description bloc
 
 ## Functions
 
-### [addDamageBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L538)
+### [addDamageBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L538)
 
 ```ts
 function addDamageBonus(itemData: object, bonus: string | number): void;
@@ -33,7 +33,7 @@ itemUtils.addDamageBonus(itemData, '1d6');
 
 ***
 
-### [attachCastActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L560)
+### [attachCastActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L560)
 
 ```ts
 function attachCastActivity(
@@ -73,7 +73,7 @@ await itemUtils.attachCastActivity(item, activityData, spell, effect, {caster: a
 
 ***
 
-### [canCast()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L475)
+### [canCast()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L475)
 
 ```ts
 function canCast(item: Item5e): boolean;
@@ -99,7 +99,7 @@ const castable = actor.items.filter(item => itemUtils.canCast(item));
 
 ***
 
-### [canUseMastery()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L605)
+### [canUseMastery()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L605)
 
 ```ts
 function canUseMastery(item: Item5e, mastery?: string): boolean;
@@ -125,7 +125,7 @@ if (!itemUtils.canUseMastery(workflow.item, 'topple')) return;
 
 ***
 
-### [createItems()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L129)
+### [createItems()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L129)
 
 ```ts
 function createItems(
@@ -157,7 +157,7 @@ const [created] = await itemUtils.createItems(actor, [itemData], {favorite: true
 
 ***
 
-### [deleteWorldItemsByFlag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L162)
+### [deleteWorldItemsByFlag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L162)
 
 ```ts
 function deleteWorldItemsByFlag(
@@ -188,7 +188,7 @@ await itemUtils.deleteWorldItemsByFlag('cat', 'sourceUuid', item.uuid);
 
 ***
 
-### [enchantItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L90)
+### [enchantItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L90)
 
 ```ts
 function enchantItem(
@@ -228,7 +228,7 @@ await itemUtils.enchantItem(weapon, effectData);
 
 ***
 
-### [getActivityByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L49)
+### [getActivityByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L49)
 
 ```ts
 function getActivityByIdentifier(item: Item5e, identifier: string): 
@@ -256,7 +256,7 @@ const activity = itemUtils.getActivityByIdentifier(item, 'dismiss');
 
 ***
 
-### [getAdvancementSourceItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L317)
+### [getAdvancementSourceItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L317)
 
 ```ts
 function getAdvancementSourceItem(item: Item5e, options?: object): any;
@@ -284,7 +284,7 @@ const subclassItem = itemUtils.getAdvancementSourceItem(item, {subclass: true});
 
 ***
 
-### [getAdvancementSourceKey()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L299)
+### [getAdvancementSourceKey()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L299)
 
 ```ts
 function getAdvancementSourceKey(item: Item5e): string | undefined;
@@ -310,7 +310,7 @@ if (itemUtils.getAdvancementSourceKey(item) !== 'class:wizard') return;
 
 ***
 
-### [getBaseWeaponLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L583)
+### [getBaseWeaponLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L583)
 
 ```ts
 function getBaseWeaponLabel(key: string): string | undefined;
@@ -334,7 +334,7 @@ const label = itemUtils.getBaseWeaponLabel(item.system.type.baseItem);
 
 ***
 
-### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L460)
+### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L460)
 
 ```ts
 function getDependencies(item: Item5e): Set<string>;
@@ -352,7 +352,7 @@ Collect the dependency ids of every activity on an item from [activityUtils.getD
 
 ***
 
-### [getDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L449)
+### [getDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L449)
 
 ```ts
 function getDescriptionBlock(html: string): string;
@@ -376,7 +376,7 @@ const notes = itemUtils.getDescriptionBlock(source.system.description.value);
 
 ***
 
-### [getEquipmentState()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L339)
+### [getEquipmentState()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L339)
 
 ```ts
 function getEquipmentState(item: Item5e): boolean;
@@ -401,7 +401,7 @@ if (!itemUtils.getEquipmentState(item)) return;
 
 ***
 
-### [getItemDamageTypes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L354)
+### [getItemDamageTypes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L354)
 
 ```ts
 function getItemDamageTypes(item: Item5e): Set<string>;
@@ -426,7 +426,7 @@ if (itemUtils.getItemDamageTypes(item).has('fire')) return;
 
 ***
 
-### [getMasteryLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L593)
+### [getMasteryLabel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L593)
 
 ```ts
 function getMasteryLabel(mastery: string): string;
@@ -450,7 +450,7 @@ const label = itemUtils.getMasteryLabel(item.system.mastery);
 
 ***
 
-### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L619)
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L619)
 
 ```ts
 function getRange(item: Item5e): object;
@@ -493,7 +493,7 @@ const {value, long} = itemUtils.getRange(item);
 
 ***
 
-### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L19)
+### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L19)
 
 ```ts
 function getSaveDC(item: Item5e): number;
@@ -518,7 +518,7 @@ const dc = itemUtils.getSaveDC(item);
 
 ***
 
-### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L32)
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L32)
 
 ```ts
 function getSavedCastData(item: Item5e): object;
@@ -567,7 +567,7 @@ const {castLevel, saveDC} = itemUtils.getSavedCastData(item);
 
 ***
 
-### [getSpellAttackBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L518)
+### [getSpellAttackBonus()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L518)
 
 ```ts
 function getSpellAttackBonus(item: Item5e): number | undefined;
@@ -593,7 +593,7 @@ const attackBonus = itemUtils.getSpellAttackBonus(item);
 
 ***
 
-### [getWorldItemsByFlag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L145)
+### [getWorldItemsByFlag()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L145)
 
 ```ts
 function getWorldItemsByFlag(
@@ -624,7 +624,7 @@ const copies = itemUtils.getWorldItemsByFlag('cat', 'sourceUuid', item.uuid);
 
 ***
 
-### [isMagical()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L630)
+### [isMagical()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L630)
 
 ```ts
 function isMagical(item?: any): boolean;
@@ -648,7 +648,7 @@ if (itemUtils.isMagical(workflow.item)) return;
 
 ***
 
-### [isSpell()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L641)
+### [isSpell()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L641)
 
 ```ts
 function isSpell(item?: any): boolean;
@@ -673,7 +673,7 @@ if (!itemUtils.isSpell(workflow.item)) return;
 
 ***
 
-### [rehideActivities()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L254)
+### [rehideActivities()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L254)
 
 ```ts
 function rehideActivities(
@@ -709,7 +709,7 @@ await itemUtils.rehideActivities(item, ['dismiss'], {favorite: true});
 
 ***
 
-### [replaceDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L430)
+### [replaceDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L430)
 
 ```ts
 function replaceDescriptionBlock(html: string, content: string): string;
@@ -735,7 +735,7 @@ const description = itemUtils.replaceDescriptionBlock(item.system.description.va
 
 ***
 
-### [resolveDescriptionEnrichers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L381)
+### [resolveDescriptionEnrichers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L381)
 
 ```ts
 function resolveDescriptionEnrichers(html: string, item: Item5e): string;
@@ -762,7 +762,7 @@ const description = itemUtils.resolveDescriptionEnrichers(item.system.descriptio
 
 ***
 
-### [setDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L415)
+### [setDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L415)
 
 ```ts
 function setDescriptionBlock(item: Item5e, content: string): Promise<void>;
@@ -788,7 +788,7 @@ await itemUtils.setDescriptionBlock(item, '<p>Automated by CAT.</p>');
 
 ***
 
-### [stripDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L367)
+### [stripDescriptionBlock()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L367)
 
 ```ts
 function stripDescriptionBlock(html: string): string;
@@ -812,7 +812,7 @@ const description = itemUtils.stripDescriptionBlock(item.system.description.valu
 
 ***
 
-### [syntheticItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L63)
+### [syntheticItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L63)
 
 ```ts
 function syntheticItem(itemData: object, actor: Actor): Item5e;
@@ -840,7 +840,7 @@ const modifiedItem = itemUtils.syntheticItem(itemData, actor);
 
 ***
 
-### [unhideActivities()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68ce5cd65ad7907a978c6b338e0978e773f41c2d/scripts/utilities/itemUtils.mjs#L185)
+### [unhideActivities()](https://github.com/chrisk123999/covens-automation-toolkit/blob/c56c01a87da999d8f61f4e648ad1f0881367a02b/scripts/utilities/itemUtils.mjs#L185)
 
 ```ts
 function unhideActivities(
