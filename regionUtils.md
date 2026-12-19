@@ -8,7 +8,7 @@ panels, and the region flags CAT reads for visibility and spell wards.
 
 ## Functions
 
-### [addRegionTimer()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L586)
+### [addRegionTimer()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L586)
 
 ```ts
 function addRegionTimer(
@@ -42,7 +42,7 @@ await regionUtils.addRegionTimer(activity, region, 1);
 
 ***
 
-### [addWallPanels()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L493)
+### [addWallPanels()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L493)
 
 ```ts
 function addWallPanels(region: RegionDocument, options?: object): Promise<TokenDocument[]>;
@@ -75,7 +75,7 @@ const panels = await regionUtils.addWallPanels(region, {owner: actor, sourceActo
 
 ***
 
-### [breakWallPanel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L522)
+### [breakWallPanel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L522)
 
 ```ts
 function breakWallPanel(actor: Actor5e): Promise<void>;
@@ -101,7 +101,7 @@ await regionUtils.breakWallPanel(target.actor);
 
 ***
 
-### [containsPoint()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/lib/regionShapes.mjs#L88)
+### [containsPoint()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/lib/regionShapes.mjs#L88)
 
 ```ts
 function containsPoint(shapes: object[], point: Point): boolean;
@@ -127,7 +127,7 @@ const inside = regionUtils.containsPoint(region.shapes, token.object.center);
 
 ***
 
-### [createPathRegions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L363)
+### [createPathRegions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L363)
 
 ```ts
 function createPathRegions(
@@ -182,7 +182,7 @@ const {region} = await regionUtils.createPathRegions(canvas.scene, path, {thickn
 
 ***
 
-### [createRegionLight()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L668)
+### [createRegionLight()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L668)
 
 ```ts
 function createRegionLight(region: RegionDocument, config?: object): Promise<
@@ -212,7 +212,7 @@ await regionUtils.createRegionLight(region, {bright: 20, dim: 40, color: '#ffaa0
 
 ***
 
-### [deletePathWalls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L570)
+### [deletePathWalls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L570)
 
 ```ts
 function deletePathWalls(region: RegionDocument): Promise<void>;
@@ -236,7 +236,7 @@ await regionUtils.deletePathWalls(region);
 
 ***
 
-### [getActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L24)
+### [getActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L24)
 
 ```ts
 function getActivity(region: RegionDocument): 
@@ -265,7 +265,7 @@ const item = activity?.item;
 
 ***
 
-### [getArea()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L249)
+### [getArea()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L249)
 
 ```ts
 function getArea(region: RegionDocument): object;
@@ -309,7 +309,7 @@ const radiusFt = distanceUtils.toFeet(canvas.scene, radius / canvas.scene.dimens
 
 ***
 
-### [getCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L49)
+### [getCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L49)
 
 ```ts
 function getCastData(region: RegionDocument): 
@@ -347,7 +347,7 @@ const {castLevel, saveDC} = regionUtils.getCastData(region) ?? {};
 
 ***
 
-### [getIntersections()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L95)
+### [getIntersections()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L95)
 
 ```ts
 function getIntersections(
@@ -383,7 +383,7 @@ const points = regionUtils.getIntersections(region, token.object.center, target.
 
 ***
 
-### [getPlacedRegions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L38)
+### [getPlacedRegions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L38)
 
 ```ts
 function getPlacedRegions(scene: Scene, document: 
@@ -411,7 +411,7 @@ await documentUtils.deleteEmbeddedDocuments(canvas.scene, 'Region', regions.map(
 
 ***
 
-### [getRegionMovementTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L187)
+### [getRegionMovementTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L187)
 
 ```ts
 function getRegionMovementTokens(region: RegionDocument, locationData: object): object;
@@ -467,7 +467,7 @@ const {entered, exited} = regionUtils.getRegionMovementTokens(region, locationDa
 
 ***
 
-### [getShapeAnchor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L162)
+### [getShapeAnchor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L162)
 
 ```ts
 function getShapeAnchor(shape: object): Point;
@@ -492,7 +492,7 @@ const before = regionUtils.getShapeAnchor(region.shapes[0]);
 
 ***
 
-### [hasOverlap()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L131)
+### [hasOverlap()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L131)
 
 ```ts
 function hasOverlap(region: RegionDocument, otherRegion: RegionDocument): boolean;
@@ -517,7 +517,7 @@ const overlapping = canvas.scene.regions.filter(other => other !== region && reg
 
 ***
 
-### [intersection()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/lib/regionShapes.mjs#L204)
+### [intersection()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/lib/regionShapes.mjs#L204)
 
 ```ts
 function intersection(region: RegionDocument, otherRegion: RegionDocument): object[][];
@@ -545,7 +545,7 @@ if (!overlap.length) return;
 
 ***
 
-### [isAntimagic()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L604)
+### [isAntimagic()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L604)
 
 ```ts
 function isAntimagic(region: RegionDocument): boolean;
@@ -569,7 +569,7 @@ const fields = canvas.scene.regions.filter(region => regionUtils.isAntimagic(reg
 
 ***
 
-### [isBetweenTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L77)
+### [isBetweenTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L77)
 
 ```ts
 function isBetweenTokens(
@@ -601,7 +601,7 @@ const blocked = canvas.scene.regions.some(region => regionUtils.isObscured(regio
 
 ***
 
-### [isMagical()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L614)
+### [isMagical()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L614)
 
 ```ts
 function isMagical(region?: RegionDocument): boolean;
@@ -625,7 +625,7 @@ const magicalRegions = canvas.scene.regions.filter(region => regionUtils.isMagic
 
 ***
 
-### [isMagicalDarkness()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L151)
+### [isMagicalDarkness()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L151)
 
 ```ts
 function isMagicalDarkness(region: RegionDocument): boolean | undefined;
@@ -649,7 +649,7 @@ if (regionUtils.isMagicalDarkness(region)) return;
 
 ***
 
-### [isObscured()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L141)
+### [isObscured()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L141)
 
 ```ts
 function isObscured(region: RegionDocument): boolean | undefined;
@@ -673,7 +673,7 @@ const obscured = canvas.scene.regions.filter(region => regionUtils.isObscured(re
 
 ***
 
-### [isSpellWard()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L636)
+### [isSpellWard()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L636)
 
 ```ts
 function isSpellWard(region: RegionDocument): boolean;
@@ -697,7 +697,7 @@ const wards = canvas.scene.regions.filter(region => regionUtils.isSpellWard(regi
 
 ***
 
-### [isSpellWarded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L650)
+### [isSpellWarded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L650)
 
 ```ts
 function isSpellWarded(
@@ -730,7 +730,7 @@ if (regionUtils.isSpellWarded(target, item, castLevel, token)) return;
 
 ***
 
-### [isSuppressed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L626)
+### [isSuppressed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L626)
 
 ```ts
 function isSuppressed(region: RegionDocument, token: TokenDocument): boolean;
@@ -755,7 +755,7 @@ if (regionUtils.isSuppressed(region, workflow.token.document)) return;
 
 ***
 
-### [pathBand()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/lib/regionShapes.mjs#L59)
+### [pathBand()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/lib/regionShapes.mjs#L59)
 
 ```ts
 function pathBand(path: WallPath, thickness: number): object[];
@@ -782,7 +782,7 @@ await documentUtils.update(region, {shapes});
 
 ***
 
-### [pathSegments()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/lib/regionShapes.mjs#L71)
+### [pathSegments()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/lib/regionShapes.mjs#L71)
 
 ```ts
 function pathSegments(path: WallPath): [Point, Point][];
@@ -808,7 +808,7 @@ segments.length; // 3
 
 ***
 
-### [rayIntersectsRegion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L63)
+### [rayIntersectsRegion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L63)
 
 ```ts
 function rayIntersectsRegion(region: RegionDocument, ray: object): boolean;
@@ -836,7 +836,7 @@ if (regionUtils.rayIntersectsRegion(region, {A: token.object.center, B: target.o
 
 ***
 
-### [reshapePathRegion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L556)
+### [reshapePathRegion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L556)
 
 ```ts
 function reshapePathRegion(region: RegionDocument, path: WallPath): Promise<void>;
@@ -863,7 +863,7 @@ if (path) await regionUtils.reshapePathRegion(region, path);
 
 ***
 
-### [spreadAroundCorners()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L272)
+### [spreadAroundCorners()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L272)
 
 ```ts
 function spreadAroundCorners(region: RegionDocument, options?: object): Promise<void>;
@@ -896,7 +896,7 @@ await regionUtils.spreadAroundCorners(region);
 
 ***
 
-### [subtractShapes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/lib/regionShapes.mjs#L166)
+### [subtractShapes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/lib/regionShapes.mjs#L166)
 
 ```ts
 function subtractShapes(shapes: object[], cut: object[]): object[];
@@ -922,7 +922,7 @@ await documentUtils.update(region, {shapes});
 
 ***
 
-### [tokensOnPath()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/regionUtils.mjs#L328)
+### [tokensOnPath()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/regionUtils.mjs#L328)
 
 ```ts
 function tokensOnPath(
@@ -955,7 +955,7 @@ const crossed = regionUtils.tokensOnPath(canvas.scene, path, {visibleOnly: true}
 
 ***
 
-### [trimPath()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/lib/regionShapes.mjs#L177)
+### [trimPath()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/lib/regionShapes.mjs#L177)
 
 ```ts
 function trimPath(points: Point[], length: number): Point[];

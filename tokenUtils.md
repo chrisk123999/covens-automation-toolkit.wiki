@@ -7,7 +7,7 @@ Token measurement, vision, light, forced movement and grapples. Distances in and
 
 ## Type Aliases
 
-### [MovementAction](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L10)
+### [MovementAction](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L10)
 
 ```ts
 type MovementAction = 
@@ -30,7 +30,7 @@ type MovementAction =
 
 ## Functions
 
-### [aimDestination()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L373)
+### [aimDestination()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L404)
 
 ```ts
 function aimDestination(token: TokenDocument, options?: object): Promise<object | undefined>;
@@ -66,7 +66,7 @@ if (!destination) return;
 
 ***
 
-### [aimDestinationAs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L430)
+### [aimDestinationAs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L461)
 
 ```ts
 function aimDestinationAs(
@@ -98,7 +98,7 @@ const destination = await tokenUtils.aimDestinationAs(userId, target, {range: 10
 
 ***
 
-### [canSee()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L716)
+### [canSee()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L747)
 
 ```ts
 function canSee(sourceToken: TokenDocument, targetToken: TokenDocument): boolean;
@@ -123,7 +123,7 @@ if (!tokenUtils.canSee(token, target)) return;
 
 ***
 
-### [canSeePoint()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L220)
+### [canSeePoint()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L251)
 
 ```ts
 function canSeePoint(
@@ -159,7 +159,7 @@ if (!tokenUtils.canSeePoint(token, center, {level: target.level})) return;
 
 ***
 
-### [canSense()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L741)
+### [canSense()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L772)
 
 ```ts
 function canSense(
@@ -190,7 +190,7 @@ if (!tokenUtils.canSense(token, target, ['blindsight', 'seeInvisibility'])) retu
 
 ***
 
-### [checkCover()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L76)
+### [checkCover()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L102)
 
 ```ts
 function checkCover(
@@ -224,7 +224,7 @@ if (cover >= 999) return;
 
 ***
 
-### [displaceToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L572)
+### [displaceToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L603)
 
 ```ts
 function displaceToken(token: TokenDocument, options?: object): Promise<undefined>;
@@ -260,7 +260,7 @@ await tokenUtils.displaceToken(target, {sourceToken: token, range: 5});
 
 ***
 
-### [findNearby()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L141)
+### [findNearby()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L169)
 
 ```ts
 function findNearby(
@@ -271,7 +271,8 @@ function findNearby(
 ```
 
 Find tokens with actors within range of a token through midi-qol. Searches the tokens on the viewed canvas, skips
-tokens behind walls and drops hidden tokens. The range is rounded to whole grid spaces on gridded scenes.
+tokens behind walls and drops hidden tokens unless `includeHidden` is set. The range is rounded to whole grid spaces
+on gridded scenes.
 
 #### Parameters
 
@@ -279,8 +280,9 @@ tokens behind walls and drops hidden tokens. The range is rounded to whole grid 
 | ------ | ------ | ------ |
 | `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token measured from. |
 | `range` | `number` | Range in feet. |
-| `options?` | \{ `disposition?`: `"all"` \| `"ally"` \| `"neutral"` \| `"enemy"`; `includeIncapacitated?`: `boolean`; `includeToken?`: `boolean`; \} | Additional options. |
+| `options?` | \{ `disposition?`: `"all"` \| `"ally"` \| `"neutral"` \| `"enemy"`; `includeHidden?`: `boolean`; `includeIncapacitated?`: `boolean`; `includeToken?`: `boolean`; \} | Additional options. |
 | `options.disposition?` | `"all"` \| `"ally"` \| `"neutral"` \| `"enemy"` | Disposition relative to `token`, so `enemy` finds hostile tokens for a friendly `token`. Defaults to `all`. |
+| `options.includeHidden?` | `boolean` | Include tokens hidden by the GM. Defaults to false. |
 | `options.includeIncapacitated?` | `boolean` | Include incapacitated tokens. Defaults to true. |
 | `options.includeToken?` | `boolean` | Include `token` itself. Defaults to false. |
 
@@ -294,7 +296,7 @@ const enemies = tokenUtils.findNearby(token, 30, {disposition: 'enemy', includeI
 
 ***
 
-### [floorBelow()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L305)
+### [floorBelow()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L336)
 
 ```ts
 function floorBelow(token: TokenDocument): object;
@@ -333,7 +335,7 @@ await token.move([{x: token.x, y: token.y, elevation, level, action: 'displace'}
 
 ***
 
-### [getChargeMovementId()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L885)
+### [getChargeMovementId()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L916)
 
 ```ts
 function getChargeMovementId(
@@ -366,7 +368,7 @@ if (movementId) await item.setFlag('my-module', 'movementId', movementId);
 
 ***
 
-### [getCombatData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L116)
+### [getCombatData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L142)
 
 ```ts
 function getCombatData(token: TokenDocument): object;
@@ -422,7 +424,7 @@ genericUtils.setProperty(effectData, 'flags.cat.combatData', tokenUtils.getComba
 
 ***
 
-### [getDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L40)
+### [getDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L40)
 
 ```ts
 function getDistance(
@@ -457,7 +459,7 @@ if (distance < 0 || distance > 30) return;
 
 ***
 
-### [getGrappled()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L784)
+### [getGrappled()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L815)
 
 ```ts
 function getGrappled(token: TokenDocument): TokenDocument[];
@@ -482,7 +484,7 @@ if (!grappled.length) return;
 
 ***
 
-### [getLightLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L811)
+### [getLightLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L842)
 
 ```ts
 function getLightLevel(token: TokenDocument): "bright" | "dim" | "dark";
@@ -507,7 +509,7 @@ if (tokenUtils.getLightLevel(token) === 'bright') return;
 
 ***
 
-### [getLinearDistanceMoved()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L849)
+### [getLinearDistanceMoved()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L880)
 
 ```ts
 function getLinearDistanceMoved(token: TokenDocument, options?: object): number;
@@ -534,7 +536,7 @@ if (tokenUtils.getLinearDistanceMoved(token, {toward: targetToken}) < 20) return
 
 ***
 
-### [getNonSightModes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L725)
+### [getNonSightModes()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L756)
 
 ```ts
 function getNonSightModes(): string[];
@@ -552,7 +554,7 @@ const sensed = tokenUtils.canSense(token, target, tokenUtils.getNonSightModes())
 
 ***
 
-### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L23)
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L23)
 
 ```ts
 function getSavedCastData(token: TokenDocument): object | undefined;
@@ -577,7 +579,40 @@ const castLevel = castData?.castLevel ?? 1;
 
 ***
 
-### [grapple()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L773)
+### [getWeaponAttacksInReach()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L57)
+
+```ts
+function getWeaponAttacksInReach(
+   token: TokenDocument, 
+   target: TokenDocument, 
+   options?: object
+): Activity[];
+```
+
+The attack activities of a token's equipped weapons that reach a target.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `token` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Attacking token. |
+| `target` | [`TokenDocument`](https://foundryvtt.com/api/v14/classes/foundry.documents.TokenDocument.html) | Token to reach. |
+| `options?` | \{ `melee?`: `boolean`; `unarmed?`: `boolean`; \} | Additional options. |
+| `options.melee?` | `boolean` | Only melee weapons, and only their melee attacks. |
+| `options.unarmed?` | `boolean` | Include the actor's Unarmed Strike. |
+
+**Returns:** [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs)[]
+
+#### Example
+
+```ts
+const attacks = tokenUtils.getWeaponAttacksInReach(token, target, {melee: true});
+if (!attacks.length) return;
+```
+
+***
+
+### [grapple()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L804)
 
 ```ts
 function grapple(
@@ -617,7 +652,7 @@ await tokenUtils.grapple(workflow.token.document, target, {activity: workflow.ac
 
 ***
 
-### [grappleShoveSizeCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L800)
+### [grappleShoveSizeCheck()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L831)
 
 ```ts
 function grappleShoveSizeCheck(
@@ -650,7 +685,7 @@ if (!await tokenUtils.grappleShoveSizeCheck(token, target, 'shove-prone')) retur
 
 ***
 
-### [heightAboveFloor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L327)
+### [heightAboveFloor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L358)
 
 ```ts
 function heightAboveFloor(token: TokenDocument): number;
@@ -674,7 +709,7 @@ const fallDistance = tokenUtils.heightAboveFloor(token);
 
 ***
 
-### [isEnemy()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L101)
+### [isEnemy()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L127)
 
 ```ts
 function isEnemy(
@@ -706,7 +741,7 @@ const enemies = tokenUtils.findNearby(token, 10).filter(nearby => tokenUtils.isE
 
 ***
 
-### [isOccupied()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L639)
+### [isOccupied()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L670)
 
 ```ts
 function isOccupied(token: TokenDocument, position: Point): boolean;
@@ -725,7 +760,7 @@ Whether another visible token overlaps the space a token would take at a positio
 
 ***
 
-### [isWithinDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L59)
+### [isWithinDistance()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L85)
 
 ```ts
 function isWithinDistance(
@@ -761,7 +796,7 @@ if (!tokenUtils.isWithinDistance(token, target, 5)) return;
 
 ***
 
-### [measureMovement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L899)
+### [measureMovement()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L930)
 
 ```ts
 function measureMovement(token: TokenDocument, waypoints: Point[]): number;
@@ -786,7 +821,7 @@ const cost = tokenUtils.measureMovement(token, [{x: token.x, y: token.y}, destin
 
 ***
 
-### [movementSpent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L834)
+### [movementSpent()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L865)
 
 ```ts
 function movementSpent(token: TokenDocument, getRemaining?: boolean): number;
@@ -811,7 +846,7 @@ const remaining = tokenUtils.movementSpent(token, true);
 
 ***
 
-### [moveToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L157)
+### [moveToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L188)
 
 ```ts
 function moveToken(
@@ -835,7 +870,7 @@ Move a token along a path, delegating to a GM when the user lacks permission.
 
 ***
 
-### [reachableSurfaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L273)
+### [reachableSurfaces()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L304)
 
 ```ts
 function reachableSurfaces(
@@ -881,7 +916,7 @@ if (!reachable.size) return;
 
 ***
 
-### [slideToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L663)
+### [slideToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L694)
 
 ```ts
 function slideToken(token: TokenDocument, options?: object): Promise<undefined>;
@@ -913,7 +948,7 @@ await tokenUtils.slideToken(target, {sourceToken: token, distance: -10}); // pul
 
 ***
 
-### [swapTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L612)
+### [swapTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L643)
 
 ```ts
 function swapTokens(
@@ -950,7 +985,7 @@ await tokenUtils.swapTokens(token, target);
 
 ***
 
-### [teleportToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/tokenUtils.mjs#L472)
+### [teleportToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/tokenUtils.mjs#L503)
 
 ```ts
 function teleportToken(token: TokenDocument, options?: object): Promise<undefined>;

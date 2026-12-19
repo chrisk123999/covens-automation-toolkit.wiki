@@ -8,7 +8,7 @@ membership.
 
 ## Functions
 
-### [addExhaustion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L592)
+### [addExhaustion()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L605)
 
 ```ts
 function addExhaustion(actor: Actor5e, amount?: number): Promise<any>;
@@ -34,7 +34,7 @@ await actorUtils.addExhaustion(target.actor);
 
 ***
 
-### [addFavorites()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L725)
+### [addFavorites()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L738)
 
 ```ts
 function addFavorites(actor: Actor, entities: (
@@ -62,7 +62,7 @@ await actorUtils.addFavorites(actor, [item]);
 
 ***
 
-### [applyConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L371)
+### [applyConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L371)
 
 ```ts
 function applyConditions(
@@ -96,7 +96,7 @@ await actorUtils.applyConditions(target.actor, ['prone']);
 
 ***
 
-### [checkTrait()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L206)
+### [checkTrait()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L206)
 
 ```ts
 function checkTrait(
@@ -126,7 +126,7 @@ if (actorUtils.checkTrait(actor, 'ci', 'frightened')) return;
 
 ***
 
-### [confirmBonusAction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L633)
+### [confirmBonusAction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L646)
 
 ```ts
 function confirmBonusAction(
@@ -161,7 +161,7 @@ if (!await actorUtils.confirmBonusAction(actor, item.name, 'Use your bonus actio
 
 ***
 
-### [createActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L671)
+### [createActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L684)
 
 ```ts
 function createActor(actorData: object): Promise<Actor5e>;
@@ -185,7 +185,32 @@ const summon = await actorUtils.createActor(sourceActor.toObject());
 
 ***
 
-### [getBestAbility()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L143)
+### [getAvailableSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L414)
+
+```ts
+function getAvailableSpellSlots(actor: Actor5e, level: number): number;
+```
+
+How many slots of a level an actor has left, pact slots included.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | - |
+| `level` | `number` | - |
+
+**Returns:** `number`
+
+#### Example
+
+```ts
+if (!actorUtils.getAvailableSpellSlots(actor, 3)) return;
+```
+
+***
+
+### [getBestAbility()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L143)
 
 ```ts
 function getBestAbility(actor: Actor5e, abilities?: string[]): string;
@@ -211,7 +236,7 @@ const ability = actorUtils.getBestAbility(actor, ['str', 'dex']);
 
 ***
 
-### [getBestSave()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L158)
+### [getBestSave()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L158)
 
 ```ts
 function getBestSave(actor: Actor5e, abilities?: string[]): string;
@@ -237,7 +262,7 @@ const save = actorUtils.getBestSave(actor, ['con', 'wis']);
 
 ***
 
-### [getBestSkill()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L173)
+### [getBestSkill()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L173)
 
 ```ts
 function getBestSkill(actor: Actor5e, skills?: string[]): string;
@@ -263,7 +288,7 @@ const skill = actorUtils.getBestSkill(actor, ['ath', 'acr']);
 
 ***
 
-### [getBestTool()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L188)
+### [getBestTool()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L188)
 
 ```ts
 function getBestTool(actor: Actor5e, tools?: string[]): string;
@@ -289,7 +314,7 @@ const tool = actorUtils.getBestTool(actor, ['thief', 'tinker']);
 
 ***
 
-### [getCastableSpells()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L526)
+### [getCastableSpells()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L539)
 
 ```ts
 function getCastableSpells(actor: Actor5e, options?: object): Item[];
@@ -316,7 +341,7 @@ const spells = actorUtils.getCastableSpells(actor, {identifiers: ['shield', 'abs
 
 ***
 
-### [getCR()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L703)
+### [getCR()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L716)
 
 ```ts
 function getCR(actor: Actor): number;
@@ -341,7 +366,7 @@ actorUtils.getCR(actor); // 5
 
 ***
 
-### [getEffectByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L128)
+### [getEffectByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L128)
 
 ```ts
 function getEffectByIdentifier(
@@ -377,7 +402,7 @@ if (effect) await documentUtils.deleteDocument(effect);
 
 ***
 
-### [getEffectByStatusID()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L278)
+### [getEffectByStatusID()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L278)
 
 ```ts
 function getEffectByStatusID(actor: Actor5e, id: string): 
@@ -405,7 +430,7 @@ const prone = actorUtils.getEffectByStatusID(actor, 'prone');
 
 ***
 
-### [getEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L20)
+### [getEffects()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L20)
 
 ```ts
 function getEffects(actor: Actor5e, options?: object): ActiveEffect[];
@@ -432,7 +457,7 @@ const effects = actorUtils.getEffects(actor, {includeItemEffects: true});
 
 ***
 
-### [getEncounterMembers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L58)
+### [getEncounterMembers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L58)
 
 ```ts
 function getEncounterMembers(actor: Actor5e): Promise<Actor5e[]>;
@@ -457,7 +482,7 @@ const members = await actorUtils.getEncounterMembers(encounter);
 
 ***
 
-### [getEncounters()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L69)
+### [getEncounters()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L69)
 
 ```ts
 function getEncounters(actor: Actor5e): Actor5e[];
@@ -481,7 +506,7 @@ const encounters = actorUtils.getEncounters(actor);
 
 ***
 
-### [getEquippedWeapons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L660)
+### [getEquippedWeapons()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L673)
 
 ```ts
 function getEquippedWeapons(actor: Actor5e): Item[];
@@ -505,7 +530,7 @@ const weapons = actorUtils.getEquippedWeapons(actor);
 
 ***
 
-### [getEquivalentSpellSlotName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L397)
+### [getEquivalentSpellSlotName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L397)
 
 ```ts
 function getEquivalentSpellSlotName(
@@ -537,7 +562,7 @@ const slotKey = actorUtils.getEquivalentSpellSlotName(actor, 3, {canCast: true})
 
 ***
 
-### [getFirstToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L112)
+### [getFirstToken()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L112)
 
 ```ts
 function getFirstToken(actor: Actor5e): 
@@ -564,7 +589,7 @@ if (!token) return;
 
 ***
 
-### [getGroups()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L34)
+### [getGroups()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L34)
 
 ```ts
 function getGroups(actor: Actor5e): Actor5e[];
@@ -588,7 +613,7 @@ const party = actorUtils.getGroups(actor)[0];
 
 ***
 
-### [getItemByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L335)
+### [getItemByIdentifier()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L335)
 
 ```ts
 function getItemByIdentifier(
@@ -601,8 +626,8 @@ function getItemByIdentifier(
   | undefined;
 ```
 
-Find the item on an actor with the given identifier, or every match with `multiple`. An unknown `type` searches every
-item.
+Find the item on an actor with the given identifier, or every match with `multiple`. Items carrying an alias of the
+automation registered under that identifier also match.
 
 #### Parameters
 
@@ -624,7 +649,7 @@ const rage = actorUtils.getItemByIdentifier(actor, 'rage', {type: 'feat'});
 
 ***
 
-### [getItemByIdentifiers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L353)
+### [getItemByIdentifiers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L350)
 
 ```ts
 function getItemByIdentifiers(
@@ -637,8 +662,8 @@ function getItemByIdentifiers(
   | undefined;
 ```
 
-Find the item on an actor matching any of several identifiers, or every match with `multiple`. An unknown `type`
-searches every item.
+Find the item on an actor matching any of several identifiers, or every match with `multiple`. Exact matches come
+before items carrying an alias of a matching automation.
 
 #### Parameters
 
@@ -660,7 +685,7 @@ const channelDivinity = actorUtils.getItemByIdentifiers(actor, ['channel-divinit
 
 ***
 
-### [getLevelOrCR()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L713)
+### [getLevelOrCR()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L726)
 
 ```ts
 function getLevelOrCR(actor: Actor): number;
@@ -684,7 +709,7 @@ const level = actorUtils.getLevelOrCR(target.actor);
 
 ***
 
-### [getMaxCastLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L687)
+### [getMaxCastLevel()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L700)
 
 ```ts
 function getMaxCastLevel(actor: Actor): number;
@@ -708,7 +733,7 @@ const maxLevel = actorUtils.getMaxCastLevel(actor);
 
 ***
 
-### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L46)
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L46)
 
 ```ts
 function getSavedCastData(actor: Actor5e): 
@@ -746,7 +771,7 @@ const castLevel = actorUtils.getSavedCastData(actor)?.castLevel;
 
 ***
 
-### [getSense()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L264)
+### [getSense()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L264)
 
 ```ts
 function getSense(actor: Actor5e, sense: string): number;
@@ -771,7 +796,7 @@ const darkvision = actorUtils.getSense(actor, 'darkvision');
 
 ***
 
-### [getSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L228)
+### [getSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L228)
 
 ```ts
 function getSize(actor: Actor, returnString?: boolean): string | number | undefined;
@@ -796,7 +821,7 @@ if (actorUtils.getSize(target.actor) > actorUtils.getSize(actor) + 1) return;
 
 ***
 
-### [getSpeed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L252)
+### [getSpeed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L252)
 
 ```ts
 function getSpeed(actor: Actor5e, type?: string): number;
@@ -821,7 +846,7 @@ const flySpeed = actorUtils.getSpeed(actor, 'fly');
 
 ***
 
-### [getSpellSlotKey()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L415)
+### [getSpellSlotKey()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L428)
 
 ```ts
 function getSpellSlotKey(actor: Actor, level: string | number): string | undefined;
@@ -847,7 +872,7 @@ actorUtils.getSpellSlotKey(actor, 2); // 'spell2'
 
 ***
 
-### [getStatusSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L291)
+### [getStatusSources()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L291)
 
 ```ts
 function getStatusSources(actor: Actor5e, ids: string[]): ActiveEffect[];
@@ -873,7 +898,7 @@ const sources = actorUtils.getStatusSources(actor, ['grappled', 'restrained']);
 
 ***
 
-### [getTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L100)
+### [getTokens()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L100)
 
 ```ts
 function getTokens(actor: Actor5e): TokenDocument[];
@@ -897,7 +922,7 @@ const tokens = actorUtils.getTokens(actor);
 
 ***
 
-### [getVehicles()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L83)
+### [getVehicles()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L83)
 
 ```ts
 function getVehicles(actor: Actor5e, options?: object): Actor5e[];
@@ -924,7 +949,7 @@ const ships = actorUtils.getVehicles(actor, {positions: ['crew']});
 
 ***
 
-### [hasAntimagic()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L539)
+### [hasAntimagic()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L552)
 
 ```ts
 function hasAntimagic(actor?: any): boolean;
@@ -948,7 +973,7 @@ if (actorUtils.hasAntimagic(target.actor)) return;
 
 ***
 
-### [hasNoReactions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L558)
+### [hasNoReactions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L571)
 
 ```ts
 function hasNoReactions(actor: Actor5e): boolean;
@@ -966,7 +991,7 @@ Whether the actor has the system's No Reactions effect, matched by its compendiu
 
 ***
 
-### [hasSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L217)
+### [hasSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L217)
 
 ```ts
 function hasSpellSlots(actor: Actor, atLeast?: number): boolean;
@@ -991,7 +1016,7 @@ if (!actorUtils.hasSpellSlots(actor, 1)) return;
 
 ***
 
-### [hasStatusFromActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L316)
+### [hasStatusFromActor()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L316)
 
 ```ts
 function hasStatusFromActor(
@@ -1022,7 +1047,7 @@ if (!actorUtils.hasStatusFromActor(target.actor, ['frightened'], actor)) return;
 
 ***
 
-### [hasTools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L801)
+### [hasTools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L814)
 
 ```ts
 function hasTools(
@@ -1054,7 +1079,7 @@ if (!actorUtils.hasTools(actor, ['thief'])) return;
 
 ***
 
-### [hasUsedBonusAction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L605)
+### [hasUsedBonusAction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L618)
 
 ```ts
 function hasUsedBonusAction(actor: Actor5e): boolean;
@@ -1078,7 +1103,7 @@ if (actorUtils.hasUsedBonusAction(actor)) return;
 
 ***
 
-### [hasUsedReaction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L550)
+### [hasUsedReaction()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L563)
 
 ```ts
 function hasUsedReaction(actor: Actor5e): boolean;
@@ -1103,7 +1128,7 @@ if (actorUtils.hasUsedReaction(target.actor)) return;
 
 ***
 
-### [isBloodied()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L777)
+### [isBloodied()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L790)
 
 ```ts
 function isBloodied(actor: Actor5e): boolean;
@@ -1127,7 +1152,7 @@ const bloodied = workflow.targets.filter(target => actorUtils.isBloodied(target.
 
 ***
 
-### [isMasteryEnabled()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L647)
+### [isMasteryEnabled()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L660)
 
 ```ts
 function isMasteryEnabled(actor: Actor5e): boolean;
@@ -1152,7 +1177,7 @@ if (!actorUtils.isMasteryEnabled(actor)) return;
 
 ***
 
-### [isWithinSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L240)
+### [isWithinSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L240)
 
 ```ts
 function isWithinSize(actor: Actor, size?: string): boolean;
@@ -1177,7 +1202,7 @@ if (!actorUtils.isWithinSize(target.actor, 'lg')) return;
 
 ***
 
-### [isWounded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L787)
+### [isWounded()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L800)
 
 ```ts
 function isWounded(actor: Actor5e): boolean;
@@ -1201,7 +1226,7 @@ const wounded = workflow.targets.filter(target => actorUtils.isWounded(target.ac
 
 ***
 
-### [recoverSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L451)
+### [recoverSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L464)
 
 ```ts
 function recoverSpellSlots(
@@ -1232,7 +1257,7 @@ await actorUtils.recoverSpellSlots(actor, 'pact', {amount: 2});
 
 ***
 
-### [removeFavorites()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L755)
+### [removeFavorites()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L768)
 
 ```ts
 function removeFavorites(actor: Actor, entities: (
@@ -1260,7 +1285,7 @@ await actorUtils.removeFavorites(actor, [item]);
 
 ***
 
-### [rollHitDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L510)
+### [rollHitDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L523)
 
 ```ts
 function rollHitDie(actor: Actor5e, options?: object): Promise<
@@ -1301,7 +1326,7 @@ if (hd.sizes?.filter(s => hd.bySize['d' + s]).size > 1) {
 
 ***
 
-### [setBonusActionUsed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L616)
+### [setBonusActionUsed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L629)
 
 ```ts
 function setBonusActionUsed(actor: Actor): Promise<void>;
@@ -1325,7 +1350,7 @@ await actorUtils.setBonusActionUsed(actor);
 
 ***
 
-### [setReactionUsed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L579)
+### [setReactionUsed()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L592)
 
 ```ts
 function setReactionUsed(actor: Actor): Promise<void>;
@@ -1349,7 +1374,7 @@ await actorUtils.setReactionUsed(actor);
 
 ***
 
-### [spendHitDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L471)
+### [spendHitDice()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L484)
 
 ```ts
 function spendHitDice(
@@ -1398,7 +1423,7 @@ const {roll} = await actorUtils.spendHitDice(actor, selections);
 
 ***
 
-### [spendSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L432)
+### [spendSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L445)
 
 ```ts
 function spendSpellSlots(
@@ -1430,7 +1455,7 @@ await actorUtils.spendSpellSlots(actor, workflow.castData.castLevel);
 
 ***
 
-### [typeOrRace()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/actorUtils.mjs#L568)
+### [typeOrRace()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/actorUtils.mjs#L581)
 
 ```ts
 function typeOrRace(actor: Actor): string;

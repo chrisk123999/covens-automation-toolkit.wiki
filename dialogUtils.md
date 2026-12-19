@@ -8,7 +8,7 @@ Answers Dialogs setting can hand a player's prompt to the GM.
 
 ## Functions
 
-### [abilityDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L110)
+### [abilityDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L110)
 
 ```ts
 function abilityDialog(
@@ -44,7 +44,7 @@ const ability = await dialogUtils.abilityDialog(item.name, 'Choose an ability', 
 
 ***
 
-### [buildBonusInputs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L397)
+### [buildBonusInputs()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L397)
 
 ```ts
 function buildBonusInputs(bonuses: DamageBonus[] | D20Bonus[], options?: object): Promise<
@@ -90,7 +90,7 @@ Undefined when there are no bonuses, committed bonuses or
 
 ***
 
-### [buttonDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L86)
+### [buttonDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L86)
 
 ```ts
 function buttonDialog(
@@ -127,7 +127,7 @@ if (!choice) return;
 
 ***
 
-### [clearRemembered()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L814)
+### [clearRemembered()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L944)
 
 ```ts
 function clearRemembered(scopeId?: string): void;
@@ -151,7 +151,7 @@ dialogUtils.clearRemembered(combat.id);
 
 ***
 
-### [confirm()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L902)
+### [confirm()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1032)
 
 ```ts
 function confirm(
@@ -187,7 +187,7 @@ if (!useSmite) return;
 
 ***
 
-### [confirmRecoverUses()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L987)
+### [confirmRecoverUses()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1117)
 
 ```ts
 function confirmRecoverUses(
@@ -222,7 +222,7 @@ if (!await dialogUtils.confirmRecoverUses(item, channelDivinity)) return;
 
 ***
 
-### [confirmUseExtraCost()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L935)
+### [confirmUseExtraCost()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1065)
 
 ```ts
 function confirmUseExtraCost(
@@ -257,7 +257,7 @@ if (!await dialogUtils.confirmUseExtraCost(item, 2, 'Sorcery Points')) return;
 
 ***
 
-### [confirmUseForRollTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L969)
+### [confirmUseForRollTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1099)
 
 ```ts
 function confirmUseForRollTotal(
@@ -293,7 +293,7 @@ if (!await dialogUtils.confirmUseForRollTotal(item, token.name, roll.total)) ret
 
 ***
 
-### [confirmUseItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L918)
+### [confirmUseItem()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1048)
 
 ```ts
 function confirmUseItem(document: Document, options?: object): Promise<boolean | null>;
@@ -321,7 +321,7 @@ if (!await dialogUtils.confirmUseItem(item, {userId: queryUtils.firstOwner(actor
 
 ***
 
-### [confirmUseRollTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L951)
+### [confirmUseRollTotal()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1081)
 
 ```ts
 function confirmUseRollTotal(
@@ -354,7 +354,7 @@ if (!await dialogUtils.confirmUseRollTotal(item, workflow.attackTotal)) return;
 
 ***
 
-### [distanceDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L134)
+### [distanceDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L134)
 
 ```ts
 function distanceDialog(
@@ -392,7 +392,7 @@ if (!distance) return;
 
 ***
 
-### [getSpellSlotOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L692)
+### [getSpellSlotOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L692)
 
 ```ts
 function getSpellSlotOptions(actor: Actor): object[];
@@ -418,7 +418,7 @@ const slot = await dialogUtils.selectDialog(item.name, 'Spend which slot?', {lab
 
 ***
 
-### [getTokenName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L25)
+### [getTokenName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L25)
 
 ```ts
 function getTokenName(token: TokenDocument, options?: object): string;
@@ -448,7 +448,7 @@ const labels = targets.map(target => dialogUtils.getTokenName(target, {counter})
 
 ***
 
-### [numberDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L153)
+### [numberDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L153)
 
 ```ts
 function numberDialog(
@@ -485,7 +485,7 @@ const amount = await dialogUtils.numberDialog(item.name, 'How many hit points?',
 
 ***
 
-### [queuedConfirmDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L1002)
+### [queuedConfirmDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1132)
 
 ```ts
 function queuedConfirmDialog(
@@ -517,7 +517,7 @@ const accept = await dialogUtils.queuedConfirmDialog(item.name, 'Accept the Bles
 
 ***
 
-### [runDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L48)
+### [runDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L48)
 
 ```ts
 function runDialog(
@@ -557,7 +557,7 @@ if (!result?.buttons) return;
 
 ***
 
-### [runQueuedDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L65)
+### [runQueuedDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L65)
 
 ```ts
 function runQueuedDialog(
@@ -589,7 +589,7 @@ answered.
 
 ***
 
-### [selectDamageType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L789)
+### [selectDamageType()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L917)
 
 ```ts
 function selectDamageType(
@@ -611,8 +611,9 @@ with the same key and types return it without a prompt until [clearRemembered](.
 | `damageTypes` | `string`[] | Damage type keys to choose between. |
 | `title` | `string` | Window title. |
 | `content` | `string` | Text shown above the buttons. |
-| `options?` | \{ `addNo?`: `boolean`; `remember?`: `"combat"` \| `"cast"`; `rememberKey?`: \{ `scopeId`: `string`; `uuid`: `string`; \}; `sort?`: `"alphabetical"` \| `null`; `userId?`: `string`; \} | Additional options. |
+| `options?` | \{ `addNo?`: `boolean`; `keep?`: `string`; `remember?`: `"combat"` \| `"cast"`; `rememberKey?`: \{ `scopeId`: `string`; `uuid`: `string`; \}; `sort?`: `"alphabetical"` \| `null`; `userId?`: `string`; \} | Additional options. |
 | `options.addNo?` | `boolean` | Append a No button that returns false. |
+| `options.keep?` | `string` | Append a Keep button for this current type that returns false, in place of No. |
 | `options.remember?` | `"combat"` \| `"cast"` | Offer to reuse the choice for the rest of this combat or cast. |
 | `options.rememberKey?` | \{ `scopeId`: `string`; `uuid`: `string`; \} | Key the remembered choice is stored under. |
 | `options.rememberKey.scopeId` | `string` | Combat or workflow id. |
@@ -632,7 +633,7 @@ if (!damageType) return;
 
 ***
 
-### [selectDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L184)
+### [selectDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L184)
 
 ```ts
 function selectDialog(
@@ -672,7 +673,7 @@ const choice = await dialogUtils.selectDialog(item.name, 'Choose an element', {l
 
 ***
 
-### [selectDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L1114)
+### [selectDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1244)
 
 ```ts
 function selectDie(
@@ -713,7 +714,7 @@ const results = choices.map(path => genericUtils.getProperty(workflow.damageRoll
 
 ***
 
-### [selectDocumentDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L246)
+### [selectDocumentDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L246)
 
 ```ts
 function selectDocumentDialog(
@@ -776,7 +777,7 @@ if (!weapon) return;
 
 ***
 
-### [selectHitDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L837)
+### [selectHitDie()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L967)
 
 ```ts
 function selectHitDie(
@@ -815,7 +816,7 @@ if (!choices) return;
 
 ***
 
-### [selectLanguage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L714)
+### [selectLanguage()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L714)
 
 ```ts
 function selectLanguage(
@@ -847,7 +848,63 @@ const language = await dialogUtils.selectLanguage(actor, item.name, 'Choose a la
 
 ***
 
-### [selectSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L744)
+### [selectScaling()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L781)
+
+```ts
+function selectScaling(
+   activity: BaseActivityData, 
+   title: string, 
+   content: string, 
+   options?: object
+): Promise<
+  | false
+  | {
+  consume?: {
+     resources: number[];
+     spellSlot: boolean;
+  };
+  scaling: number;
+  slot?: string;
+}
+| undefined>;
+```
+
+Prompt for how far to scale an activity and which of its costs to pay, without spending anything.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | - |
+| `title` | `string` | - |
+| `content` | `string` | - |
+| `options?` | \{ `userId?`: `string`; \} | - |
+| `options.userId?` | `string` | User the dialog is shown to. |
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`false` \| \{
+  `consume?`: \{
+     `resources`: `number`[];
+     `spellSlot`: `boolean`;
+  \};
+  `scaling`: `number`;
+  `slot?`: `string`;
+\} \| `undefined`\>
+
+False if cancelled, undefined if there is nothing to choose.
+
+#### Example
+
+```ts
+const choice = await dialogUtils.selectScaling(activity, item.name, 'Spend how many charges?');
+if (!choice) return;
+await workflowUtils.completeActivityUse(activity, targets, {config: {scaling: choice.scaling, consume: choice.consume}});
+```
+
+***
+
+### [selectSpellSlots()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L744)
 
 ```ts
 function selectSpellSlots(
@@ -889,7 +946,7 @@ const slots = await dialogUtils.selectSpellSlots(actor, item.name, 'Recover whic
 
 ***
 
-### [selectTargetDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/dialogUtils.mjs#L1051)
+### [selectTargetDialog()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/dialogUtils.mjs#L1181)
 
 ```ts
 function selectTargetDialog(

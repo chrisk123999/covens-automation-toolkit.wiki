@@ -8,7 +8,7 @@ as triggering a once-per-turn effect.
 
 ## Functions
 
-### [addTurnStamp()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/combatUtils.mjs#L45)
+### [addTurnStamp()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/combatUtils.mjs#L45)
 
 ```ts
 function addTurnStamp(
@@ -43,7 +43,7 @@ stamps = combatUtils.addTurnStamp(stamps, target.id, combatData);
 
 ***
 
-### [isOwnTurn()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/combatUtils.mjs#L63)
+### [isOwnTurn()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/combatUtils.mjs#L63)
 
 ```ts
 function isOwnTurn(token: TokenDocument): boolean;
@@ -67,7 +67,7 @@ if (!combatUtils.isOwnTurn(token)) return;
 
 ***
 
-### [isStampedThisTurn()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/combatUtils.mjs#L23)
+### [isStampedThisTurn()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/combatUtils.mjs#L23)
 
 ```ts
 function isStampedThisTurn(

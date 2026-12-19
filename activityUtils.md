@@ -7,11 +7,11 @@ Activity reads and data copies: save DCs, cast data, conditions, damage, ranges,
 
 ## Interfaces
 
-### [DamageData](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L65)
+### [DamageData](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L65)
 
 #### Properties
 
-##### [bonus?](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L68)
+##### [bonus?](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L68)
 
 ```ts
 bonus?: string | number;
@@ -19,7 +19,7 @@ bonus?: string | number;
 
 What bonus to add to the roll
 
-##### [denomination?](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L67)
+##### [denomination?](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L67)
 
 ```ts
 denomination?: string | number;
@@ -27,7 +27,7 @@ denomination?: string | number;
 
 How many faces on the dice
 
-##### [number?](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L66)
+##### [number?](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L66)
 
 ```ts
 number?: string | number;
@@ -37,7 +37,7 @@ The number of dice to roll
 
 ## Functions
 
-### [checkCosts()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L372)
+### [checkCosts()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L401)
 
 ```ts
 function checkCosts(activity: BaseActivityData, scaling?: number): boolean;
@@ -62,7 +62,7 @@ if (!activityUtils.checkCosts(activity)) return;
 
 ***
 
-### [correctSpellLink()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L360)
+### [correctSpellLink()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L389)
 
 ```ts
 function correctSpellLink(activity: BaseActivityData, spell: Item): Promise<
@@ -90,7 +90,46 @@ await activityUtils.correctSpellLink(castActivity, actor.items.getName('Fireball
 
 ***
 
-### [getCheckDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L187)
+### [getAvailableResource()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L414)
+
+```ts
+function getAvailableResource(consumption: ConsumptionTargetData, options: object): object;
+```
+
+How much of a consumption target's resource an actor has left.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `consumption` | `ConsumptionTargetData` | - |
+| `options` | \{ `actor`: [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs); `scaling?`: `number`; \} | - |
+| `options.actor` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | - |
+| `options.scaling?` | `number` | Scaling steps, for the spell slot level. |
+
+**Returns:** `object`
+
+##### available
+
+```ts
+available: number;
+```
+
+##### key
+
+```ts
+key: string | undefined;
+```
+
+#### Example
+
+```ts
+const {available} = activityUtils.getAvailableResource(activity.consumption.targets[0], {actor});
+```
+
+***
+
+### [getCheckDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L187)
 
 ```ts
 function getCheckDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
@@ -115,7 +154,7 @@ const activityData = activityUtils.getCheckDCModifiedActivityData(activity, 15);
 
 ***
 
-### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L46)
+### [getConditions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L46)
 
 ```ts
 function getConditions(activity: Activity): Set<string>;
@@ -140,7 +179,31 @@ if (activityUtils.getConditions(workflow.activity).has('frightened')) return;
 
 ***
 
-### [getConsumptionModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L157)
+### [getConsumedIdentifiers()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L287)
+
+```ts
+function getConsumedIdentifiers(activity: Activity): string[];
+```
+
+The identifiers of the items whose uses this activity consumes.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `activity` | [`Activity`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/activity/mixin.mjs) | Activity to read from. |
+
+**Returns:** `string`[]. Items that cannot be found give `undefined`.
+
+#### Example
+
+```ts
+if (activityUtils.getConsumedIdentifiers(activity).includes('channel-divinity')) return;
+```
+
+***
+
+### [getConsumptionModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L157)
 
 ```ts
 function getConsumptionModifiedActivityData(
@@ -172,7 +235,7 @@ const activityData = activityUtils.getConsumptionModifiedActivityData(activity, 
 
 ***
 
-### [getDamageModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L85)
+### [getDamageModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L85)
 
 ```ts
 function getDamageModifiedActivityData(
@@ -207,7 +270,43 @@ const activityData = activityUtils.getDamageModifiedActivityData(activity, '2d8'
 
 ***
 
-### [getDefaultDamageRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L335)
+### [getDefaultConsumption()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L479)
+
+```ts
+function getDefaultConsumption(activity: BaseActivityData): object;
+```
+
+The resources an activity spends by default.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | - |
+
+**Returns:** `object`. Whether a spell slot is spent, and the indexes of the consumption targets.
+
+##### resources
+
+```ts
+resources: number[];
+```
+
+##### spellSlot
+
+```ts
+spellSlot: boolean;
+```
+
+#### Example
+
+```ts
+const {resources} = activityUtils.getDefaultConsumption(activity);
+```
+
+***
+
+### [getDefaultDamageRolls()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L351)
 
 ```ts
 function getDefaultDamageRolls(activity: BaseActivityData, options?: object): DamageRoll[];
@@ -236,7 +335,7 @@ const formula = activityUtils.getDefaultDamageRolls(activity, {attackMode: 'twoH
 
 ***
 
-### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L271)
+### [getDependencies()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L271)
 
 ```ts
 function getDependencies(activity: Activity): Set<string>;
@@ -260,7 +359,7 @@ const usesItem = actor.items.get(activityUtils.getDependencies(activity).first()
 
 ***
 
-### [getDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L229)
+### [getDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L229)
 
 ```ts
 function getDuration(activity: Activity): number | undefined;
@@ -285,7 +384,7 @@ activityUtils.getDuration(activity); // 60 for a 1 minute duration
 
 ***
 
-### [getEffectDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L217)
+### [getEffectDuration()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L217)
 
 ```ts
 function getEffectDuration(activity: Activity): EffectDurationData;
@@ -309,7 +408,33 @@ const effectData = documentUtils.getEffectData(item, effectId, {duration: activi
 
 ***
 
-### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L243)
+### [getMaxScaling()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L449)
+
+```ts
+function getMaxScaling(activity: BaseActivityData, options?: object): number;
+```
+
+The highest scaling value an actor can pay for, or Infinity when nothing limits it.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | - |
+| `options?` | \{ `actor?`: [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs); \} | - |
+| `options.actor?` | [`Actor5e`](https://github.com/foundryvtt/dnd5e/blob/master/module/documents/actor/actor.mjs) | Defaults to the activity's actor. |
+
+**Returns:** `number`
+
+#### Example
+
+```ts
+const max = activityUtils.getMaxScaling(activity);
+```
+
+***
+
+### [getRange()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L243)
 
 ```ts
 function getRange(activity: Activity, options?: object): number | undefined;
@@ -336,7 +461,7 @@ const range = activityUtils.getRange(activity, {token: workflow.token.document})
 
 ***
 
-### [getRecoveryPools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L289)
+### [getRecoveryPools()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L305)
 
 ```ts
 function getRecoveryPools(activity: Activity): object[];
@@ -362,7 +487,7 @@ const [{document, uses}] = activityUtils.getRecoveryPools(activity);
 
 ***
 
-### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L16)
+### [getSaveDC()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L16)
 
 ```ts
 function getSaveDC(activity: Activity): number;
@@ -387,7 +512,7 @@ const saveDC = activityUtils.getSaveDC(workflow.activity);
 
 ***
 
-### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L29)
+### [getSavedCastData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L29)
 
 ```ts
 function getSavedCastData(activity: Activity): object;
@@ -436,7 +561,7 @@ const {castLevel, baseLevel} = activityUtils.getSavedCastData(activity);
 
 ***
 
-### [getSaveDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L172)
+### [getSaveDCModifiedActivityData()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L172)
 
 ```ts
 function getSaveDCModifiedActivityData(activity: Activity, dc: string | number): object | undefined;
@@ -461,7 +586,60 @@ const activityData = activityUtils.getSaveDCModifiedActivityData(activity, itemU
 
 ***
 
-### [getTemplateSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L259)
+### [getScaledFormula()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L375)
+
+```ts
+function getScaledFormula(activity: BaseActivityData, scaling: number): string;
+```
+
+The damage or healing formula at a scaling step.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | - |
+| `scaling` | `number` | Steps above the unscaled use. |
+
+**Returns:** `string`
+
+#### Example
+
+```ts
+const formula = activityUtils.getScaledFormula(activity, 2);
+```
+
+***
+
+### [getScalingOptions()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L492)
+
+```ts
+function getScalingOptions(activity: BaseActivityData, options?: object): object[];
+```
+
+The scaling choices for an activity.
+
+#### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `activity` | [`BaseActivityData`](https://github.com/foundryvtt/dnd5e/blob/master/module/data/activity/base-activity.mjs) | - |
+| `options?` | \{ `consume?`: \{ `resources`: `number`[]; `spellSlot`: `boolean`; \}; \} | - |
+| `options.consume?` | \{ `resources`: `number`[]; `spellSlot`: `boolean`; \} | Resources being spent. Others don't limit a spell's choices. |
+| `options.consume.resources` | `number`[] | - |
+| `options.consume.spellSlot` | `boolean` | - |
+
+**Returns:** `object`[]
+
+#### Example
+
+```ts
+const affordable = activityUtils.getScalingOptions(activity).filter(option => !option.disabled);
+```
+
+***
+
+### [getTemplateSize()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L259)
 
 ```ts
 function getTemplateSize(activity: Activity): number | undefined;
@@ -485,7 +663,7 @@ activityUtils.getTemplateSize(activity); // 20 for a 20 ft radius sphere
 
 ***
 
-### [hasDefaultIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L307)
+### [hasDefaultIcon()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L323)
 
 ```ts
 function hasDefaultIcon(activity: Activity): boolean;
@@ -503,7 +681,7 @@ Whether the activity still uses its type's default icon.
 
 ***
 
-### [hasDefaultName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L316)
+### [hasDefaultName()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L332)
 
 ```ts
 function hasDefaultName(activity: Activity): boolean;
@@ -521,7 +699,7 @@ Whether the activity still uses its type's default name.
 
 ***
 
-### [syntheticActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/68585eaa9e22f94ab31ee4ad7daa3470099c015c/scripts/utilities/activityUtils.mjs#L203)
+### [syntheticActivity()](https://github.com/chrisk123999/covens-automation-toolkit/blob/81c7ca37958cd28110b5932df6c8d5b9a18c2c28/scripts/utilities/activityUtils.mjs#L203)
 
 ```ts
 function syntheticActivity(activityData: object, item: Item): Activity;
